@@ -1,0 +1,180 @@
+import {
+  pgTable,
+  text,
+  timestamp,
+  boolean,
+  integer,
+  jsonb,
+  primaryKey,
+  uuid,
+} from "drizzle-orm/pg-core"
+import type { AdapterAccountType } from "next-auth/adapters"
+
+// ──────────────────────────────────────────────
+// Auth.js adapter tables
+// ──────────────────────────────────────────────
+
+export const users = pgTable("users", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text("name"),
+  email: text("email").unique(),
+  emailVerified: timestamp("email_verified", { mode: "date" }),
+  image: text("image"),
+  passwordHash: text("password_hash"),
+  bio: text("bio"),
+  profession: text("profession"),
+  plan: text("plan").notNull().default("free"), // free | pro | business
+  role: text("role").notNull().default("user"), // user | admin
+  onboardingCompleted: boolean("onboarding_completed").notNull().default(false),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+})
+
+export const accounts = pgTable(
+  "accounts",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    type: text("type").$type<AdapterAccountType>().notNull(),
+    provider: text("provider").notNull(),
+    providerAccountId: text("provider_account_id").notNull(),
+    refresh_token: text("refresh_token"),
+    access_token: text("access_token"),
+    expires_at: integer("expires_at"),
+    token_type: text("token_type"),
+    scope: text("scope"),
+    id_token: text("id_token"),
+    session_state: text("session_state"),
+  },
+  (account) => [
+    primaryKey({
+      columns: [account.provider, account.providerAccountId],
+    }),
+  ]
+)
+
+export const sessions = pgTable("sessions", {
+  sessionToken: text("session_token").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  expires: timestamp("expires", { mode: "date" }).notNull(),
+})
+
+export const verificationTokens = pgTable(
+  "verification_tokens",
+  {
+    identifier: text("identifier").notNull(),
+    token: text("token").notNull(),
+    expires: timestamp("expires", { mode: "date" }).notNull(),
+  },
+  (vt) => [primaryKey({ columns: [vt.identifier, vt.token] })]
+)
+
+// ──────────────────────────────────────────────
+// Portflow domain tables
+// ──────────────────────────────────────────────
+
+export const portfolios = pgTable("portfolios", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  username: text("username").unique().notNull(),
+  template: text("template").notNull().default("minimal"), // minimal | creative | business | developer | artist
+  themeColor: text("theme_color").notNull().default("#4F46E5"),
+  font: text("font").notNull().default("inter"), // inter | poppins | outfit
+  sectionsVisible: jsonb("sections_visible")
+    .$type<{
+      projects: boolean
+      skills: boolean
+      experience: boolean
+      contact: boolean
+    }>()
+    .notNull()
+    .default({ projects: true, skills: true, experience: true, contact: true }),
+  isPublished: boolean("is_published").notNull().default(false),
+  customDomain: text("custom_domain"),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+})
+
+export const projects = pgTable("projects", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id")
+    .notNull()
+    .references(() => portfolios.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  description: text("description"),
+  imageUrl: text("image_url"),
+  link: text("link"),
+  technologies: text("technologies").array().notNull().default([]),
+  order: integer("order").notNull().default(0),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+})
+
+export const skills = pgTable("skills", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id")
+    .notNull()
+    .references(() => portfolios.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  level: integer("level").notNull().default(80), // 0-100
+  category: text("category"),
+  order: integer("order").notNull().default(0),
+})
+
+export const experiences = pgTable("experiences", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id")
+    .notNull()
+    .references(() => portfolios.id, { onDelete: "cascade" }),
+  company: text("company").notNull(),
+  role: text("role").notNull(),
+  startDate: text("start_date").notNull(),
+  endDate: text("end_date"), // null = présent
+  description: text("description"),
+  order: integer("order").notNull().default(0),
+})
+
+export const analytics = pgTable("analytics", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id")
+    .notNull()
+    .references(() => portfolios.id, { onDelete: "cascade" }),
+  visitorIp: text("visitor_ip"),
+  country: text("country"),
+  userAgent: text("user_agent"),
+  visitedAt: timestamp("visited_at", { mode: "date" }).notNull().defaultNow(),
+})
+
+// ──────────────────────────────────────────────
+// Types
+// ──────────────────────────────────────────────
+
+export type User = typeof users.$inferSelect
+export type Portfolio = typeof portfolios.$inferSelect
+export type Project = typeof projects.$inferSelect
+export type Skill = typeof skills.$inferSelect
+export type Experience = typeof experiences.$inferSelect
+export type Analytics = typeof analytics.$inferSelect
+
+export type PortfolioData = {
+  user: User
+  portfolio: Portfolio
+  projects: Project[]
+  skills: Skill[]
+  experiences: Experience[]
+}
