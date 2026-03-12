@@ -9,8 +9,8 @@ import { updateProfileAction } from "@/actions/profile"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Loader2, Save, User } from "lucide-react"
+import { ImageUpload } from "@/components/ui/ImageUpload"
+import { Loader2, Save } from "lucide-react"
 import { toast } from "sonner"
 
 export default function ProfilePage() {
@@ -36,7 +36,6 @@ export default function ProfilePage() {
     })
   }
 
-  const name = form.watch("name")
   const image = form.watch("image")
 
   return (
@@ -50,25 +49,13 @@ export default function ProfilePage() {
         {/* Avatar */}
         <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
           <p className="text-sm font-semibold text-white/50 mb-4">Photo de profil</p>
-          <div className="flex items-center gap-5">
-            <Avatar className="w-16 h-16 ring-2 ring-white/10 shrink-0">
-              <AvatarImage src={image ?? ""} />
-              <AvatarFallback className="bg-indigo-900 text-indigo-200 text-xl font-bold">
-                {name?.[0]?.toUpperCase() ?? <User className="w-6 h-6" />}
-              </AvatarFallback>
-            </Avatar>
-            <div className="flex-1 space-y-2">
-              <Label className="text-white/40 text-xs">URL de l&apos;image</Label>
-              <Input
-                placeholder="https://exemple.com/photo.jpg"
-                {...form.register("image")}
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500"
-              />
-              {form.formState.errors.image && (
-                <p className="text-xs text-red-400">{form.formState.errors.image.message}</p>
-              )}
-            </div>
-          </div>
+          <ImageUpload
+            value={image ?? ""}
+            onChange={(url) => form.setValue("image", url)}
+            endpoint="avatar"
+            label="Photo de profil"
+            aspectRatio="square"
+          />
         </div>
 
         {/* Info */}

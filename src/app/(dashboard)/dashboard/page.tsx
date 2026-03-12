@@ -26,7 +26,7 @@ export default async function DashboardPage() {
     .where(eq(analytics.portfolioId, portfolio.id))
 
   const totalViews = viewsResult?.count ?? 0
-  const portfolioUrl = `${process.env.NEXT_PUBLIC_APP_URL}/${portfolio.username}`
+  const portfolioUrl = `/${portfolio.username}`
 
   const STATS = [
     { label: "Vues totales", value: totalViews.toLocaleString("fr-FR"), icon: Eye, color: "text-indigo-400", bg: "bg-indigo-500/10" },

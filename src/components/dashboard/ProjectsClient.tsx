@@ -13,13 +13,13 @@ import type { Project } from "@/db/schema"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
 import { GripVertical, Plus, Pencil, Trash2, ExternalLink, Loader2, X, Image as ImageIcon } from "lucide-react"
 import Image from "next/image"
+import { ImageUpload } from "@/components/ui/ImageUpload"
 
 interface ProjectFormData {
   title: string; description: string; imageUrl: string; link: string; technologies: string[]
@@ -190,19 +190,18 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
                 placeholder="Décrivez votre projet..." rows={3}
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Image (URL)</Label>
-                <Input value={form.imageUrl} onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
-                  placeholder="https://..."
-                  className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
-              </div>
-              <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Lien</Label>
-                <Input value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
-                  placeholder="https://github.com/..."
-                  className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
-              </div>
+            <ImageUpload
+              value={form.imageUrl}
+              onChange={(url) => setForm((f) => ({ ...f, imageUrl: url }))}
+              endpoint="projectImage"
+              label="Image du projet"
+              aspectRatio="video"
+            />
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Lien du projet</Label>
+              <Input value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
+                placeholder="https://github.com/..."
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-white/40 text-xs">Technologies</Label>
