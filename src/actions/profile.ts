@@ -7,6 +7,17 @@ import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { profileSchema, usernameSchema } from "@/lib/validations/profile"
 
+function dbError(err: unknown): string {
+  if (err instanceof Error) {
+    if (err.message.includes("connect") || err.message.includes("ECONNREFUSED"))
+      return "Impossible de contacter la base de données. Vérifiez que PostgreSQL est démarré."
+    if (err.message.includes("unique") || err.message.includes("duplicate"))
+      return "Cette valeur est déjà utilisée."
+    return err.message
+  }
+  return "Une erreur inattendue est survenue."
+}
+
 async function getUserId(): Promise<string> {
   const session = await auth()
   if (!session?.user?.id) throw new Error("Non authentifié")
@@ -19,24 +30,31 @@ export async function updateProfileAction(data: {
   bio?: string
   image?: string
 }) {
-  const userId = await getUserId()
-  const parsed = profileSchema.safeParse(data)
-  if (!parsed.success) return { error: parsed.error.issues[0].message }
+  try {
+    const userId = await getUserId()
+    const parsed = profileSchema.safeParse(data)
+    if (!parsed.success) return { error: parsed.error.issues[0].message }
 
-  await db.update(users).set(parsed.data).where(eq(users.id, userId))
-  revalidatePath("/dashboard/profile")
-  return { success: true }
+    await db.update(users).set(parsed.data).where(eq(users.id, userId))
+    revalidatePath("/dashboard/profile")
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }
 
 export async function checkUsernameAvailability(username: string) {
-  const parsed = usernameSchema.safeParse({ username })
-  if (!parsed.success) return { available: false, error: parsed.error.issues[0].message }
+  try {
+    const parsed = usernameSchema.safeParse({ username })
+    if (!parsed.success) return { available: false, error: parsed.error.issues[0].message }
 
-  const existing = await db.query.portfolios.findFirst({
-    where: eq(portfolios.username, username),
-  })
-
-  return { available: !existing }
+    const existing = await db.query.portfolios.findFirst({
+      where: eq(portfolios.username, username),
+    })
+    return { available: !existing }
+  } catch (err) {
+    return { available: false, error: dbError(err) }
+  }
 }
 
 export async function completeOnboardingAction(data: {
@@ -47,57 +65,56 @@ export async function completeOnboardingAction(data: {
   themeColor: string
   font: string
 }) {
-  const userId = await getUserId()
+  try {
+    const userId = await getUserId()
 
-  const profileParsed = profileSchema.safeParse(data.profile)
-  if (!profileParsed.success) return { error: profileParsed.error.issues[0].message }
+    const profileParsed = profileSchema.safeParse(data.profile)
+    if (!profileParsed.success) return { error: profileParsed.error.issues[0].message }
 
-  const usernameParsed = usernameSchema.safeParse({ username: data.username })
-  if (!usernameParsed.success) return { error: usernameParsed.error.issues[0].message }
+    const usernameParsed = usernameSchema.safeParse({ username: data.username })
+    if (!usernameParsed.success) return { error: usernameParsed.error.issues[0].message }
 
-  const existing = await db.query.portfolios.findFirst({
-    where: eq(portfolios.username, data.username),
-  })
-  if (existing) return { error: "Ce nom d'utilisateur est déjà pris" }
+    const existing = await db.query.portfolios.findFirst({
+      where: eq(portfolios.username, data.username),
+    })
+    if (existing) return { error: "Ce nom d'utilisateur est déjà pris" }
 
-  await db.update(users).set({
-    ...profileParsed.data,
-    onboardingCompleted: true,
-  }).where(eq(users.id, userId))
+    await db.update(users).set({
+      ...profileParsed.data,
+      onboardingCompleted: true,
+    }).where(eq(users.id, userId))
 
-  const [portfolio] = await db.insert(portfolios).values({
-    userId,
-    username: data.username,
-    template: data.template,
-    themeColor: data.themeColor,
-    font: data.font as "inter" | "poppins" | "outfit",
-  }).returning()
+    const [portfolio] = await db.insert(portfolios).values({
+      userId,
+      username: data.username,
+      template: data.template,
+      themeColor: data.themeColor,
+      font: data.font as "inter" | "poppins" | "outfit",
+    }).returning()
 
-  if (data.skills.length > 0) {
-    await db.insert(skills).values(
-      data.skills.map((skill, i) => ({
-        portfolioId: portfolio.id,
-        name: skill.name,
-        level: skill.level,
-        category: skill.category,
-        order: i,
-      }))
-    )
+    if (data.skills.length > 0) {
+      await db.insert(skills).values(
+        data.skills.map((skill, i) => ({
+          portfolioId: portfolio.id,
+          name: skill.name,
+          level: skill.level,
+          category: skill.category,
+          order: i,
+        }))
+      )
+    }
+
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
   }
-
-  return { success: true }
 }
 
 export async function updatePortfolioDesign(data: {
   template: string
   themeColor: string
   font: string
-  sectionsVisible: {
-    projects: boolean
-    skills: boolean
-    experience: boolean
-    contact: boolean
-  }
+  sectionsVisible: { projects: boolean; skills: boolean; experience: boolean; contact: boolean }
   designOptions?: {
     fontSize: "sm" | "md" | "lg"
     textAlign: "left" | "center"
@@ -106,39 +123,48 @@ export async function updatePortfolioDesign(data: {
     showDividers: boolean
   }
 }) {
-  const userId = await getUserId()
+  try {
+    const userId = await getUserId()
 
-  const portfolio = await db.query.portfolios.findFirst({
-    where: eq(portfolios.userId, userId),
-  })
-  if (!portfolio) return { error: "Portfolio introuvable" }
+    const portfolio = await db.query.portfolios.findFirst({
+      where: eq(portfolios.userId, userId),
+    })
+    if (!portfolio) return { error: "Portfolio introuvable" }
 
-  await db.update(portfolios).set({
-    template: data.template,
-    themeColor: data.themeColor,
-    font: data.font as "inter" | "poppins" | "outfit",
-    sectionsVisible: data.sectionsVisible,
-    ...(data.designOptions && { designOptions: data.designOptions }),
-    updatedAt: new Date(),
-  }).where(eq(portfolios.id, portfolio.id))
+    await db.update(portfolios).set({
+      template: data.template,
+      themeColor: data.themeColor,
+      font: data.font as "inter" | "poppins" | "outfit",
+      sectionsVisible: data.sectionsVisible,
+      ...(data.designOptions && { designOptions: data.designOptions }),
+      updatedAt: new Date(),
+    }).where(eq(portfolios.id, portfolio.id))
 
-  revalidatePath("/dashboard/design")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
+    revalidatePath("/dashboard/design")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }
 
 export async function togglePublishAction(isPublished: boolean) {
-  const userId = await getUserId()
+  try {
+    const userId = await getUserId()
 
-  const portfolio = await db.query.portfolios.findFirst({
-    where: eq(portfolios.userId, userId),
-  })
-  if (!portfolio) return { error: "Portfolio introuvable" }
+    const portfolio = await db.query.portfolios.findFirst({
+      where: eq(portfolios.userId, userId),
+    })
+    if (!portfolio) return { error: "Portfolio introuvable" }
 
-  await db.update(portfolios).set({ isPublished, updatedAt: new Date() })
-    .where(eq(portfolios.id, portfolio.id))
+    await db.update(portfolios)
+      .set({ isPublished, updatedAt: new Date() })
+      .where(eq(portfolios.id, portfolio.id))
 
-  revalidatePath("/dashboard")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
+    revalidatePath("/dashboard")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }

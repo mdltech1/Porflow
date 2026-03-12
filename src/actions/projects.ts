@@ -7,6 +7,17 @@ import { eq, and } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { projectSchema } from "@/lib/validations/project"
 
+function dbError(err: unknown): string {
+  if (err instanceof Error) {
+    if (err.message.includes("connect") || err.message.includes("ECONNREFUSED"))
+      return "Impossible de contacter la base de données."
+    if (err.message.includes("Portfolio introuvable"))
+      return "Portfolio introuvable. Complétez d'abord l'onboarding."
+    return err.message
+  }
+  return "Une erreur inattendue est survenue."
+}
+
 async function getPortfolio(userId: string) {
   const portfolio = await db.query.portfolios.findFirst({
     where: eq(portfolios.userId, userId),
@@ -16,105 +27,102 @@ async function getPortfolio(userId: string) {
 }
 
 export async function createProjectAction(data: {
-  title: string
-  description?: string
-  imageUrl?: string
-  link?: string
-  technologies: string[]
+  title: string; description?: string; imageUrl?: string
+  link?: string; technologies: string[]
 }) {
-  const session = await auth()
-  if (!session?.user?.id) return { error: "Non authentifié" }
+  try {
+    const session = await auth()
+    if (!session?.user?.id) return { error: "Non authentifié" }
 
-  const parsed = projectSchema.safeParse(data)
-  if (!parsed.success) return { error: parsed.error.issues[0].message }
+    const parsed = projectSchema.safeParse(data)
+    if (!parsed.success) return { error: parsed.error.issues[0].message }
 
-  const portfolio = await getPortfolio(session.user.id)
+    const portfolio = await getPortfolio(session.user.id)
+    const existing = await db.query.projects.findMany({ where: eq(projects.portfolioId, portfolio.id) })
 
-  // Get current count for order
-  const existing = await db.query.projects.findMany({
-    where: eq(projects.portfolioId, portfolio.id),
-  })
-
-  await db.insert(projects).values({
-    portfolioId: portfolio.id,
-    title: parsed.data.title,
-    description: parsed.data.description,
-    imageUrl: parsed.data.imageUrl || null,
-    link: parsed.data.link || null,
-    technologies: parsed.data.technologies,
-    order: existing.length,
-  })
-
-  revalidatePath("/dashboard/projects")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
-}
-
-export async function updateProjectAction(
-  id: string,
-  data: {
-    title: string
-    description?: string
-    imageUrl?: string
-    link?: string
-    technologies: string[]
-  }
-) {
-  const session = await auth()
-  if (!session?.user?.id) return { error: "Non authentifié" }
-
-  const parsed = projectSchema.safeParse(data)
-  if (!parsed.success) return { error: parsed.error.issues[0].message }
-
-  const portfolio = await getPortfolio(session.user.id)
-
-  await db
-    .update(projects)
-    .set({
+    await db.insert(projects).values({
+      portfolioId: portfolio.id,
       title: parsed.data.title,
       description: parsed.data.description,
       imageUrl: parsed.data.imageUrl || null,
       link: parsed.data.link || null,
       technologies: parsed.data.technologies,
+      order: existing.length,
     })
-    .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
 
-  revalidatePath("/dashboard/projects")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
+    revalidatePath("/dashboard/projects")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
+}
+
+export async function updateProjectAction(
+  id: string,
+  data: { title: string; description?: string; imageUrl?: string; link?: string; technologies: string[] }
+) {
+  try {
+    const session = await auth()
+    if (!session?.user?.id) return { error: "Non authentifié" }
+
+    const parsed = projectSchema.safeParse(data)
+    if (!parsed.success) return { error: parsed.error.issues[0].message }
+
+    const portfolio = await getPortfolio(session.user.id)
+
+    await db.update(projects).set({
+      title: parsed.data.title,
+      description: parsed.data.description,
+      imageUrl: parsed.data.imageUrl || null,
+      link: parsed.data.link || null,
+      technologies: parsed.data.technologies,
+    }).where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
+
+    revalidatePath("/dashboard/projects")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }
 
 export async function deleteProjectAction(id: string) {
-  const session = await auth()
-  if (!session?.user?.id) return { error: "Non authentifié" }
+  try {
+    const session = await auth()
+    if (!session?.user?.id) return { error: "Non authentifié" }
 
-  const portfolio = await getPortfolio(session.user.id)
+    const portfolio = await getPortfolio(session.user.id)
 
-  await db
-    .delete(projects)
-    .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
+    await db.delete(projects)
+      .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
 
-  revalidatePath("/dashboard/projects")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
+    revalidatePath("/dashboard/projects")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }
 
 export async function reorderProjectsAction(orderedIds: string[]) {
-  const session = await auth()
-  if (!session?.user?.id) return { error: "Non authentifié" }
+  try {
+    const session = await auth()
+    if (!session?.user?.id) return { error: "Non authentifié" }
 
-  const portfolio = await getPortfolio(session.user.id)
+    const portfolio = await getPortfolio(session.user.id)
 
-  await Promise.all(
-    orderedIds.map((id, index) =>
-      db
-        .update(projects)
-        .set({ order: index })
-        .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
+    await Promise.all(
+      orderedIds.map((id, index) =>
+        db.update(projects).set({ order: index })
+          .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
+      )
     )
-  )
 
-  revalidatePath("/dashboard/projects")
-  revalidatePath(`/${portfolio.username}`)
-  return { success: true }
+    revalidatePath("/dashboard/projects")
+    revalidatePath(`/${portfolio.username}`)
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
 }
