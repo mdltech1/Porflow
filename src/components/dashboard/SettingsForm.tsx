@@ -3,14 +3,11 @@
 import { useState, useTransition, useEffect } from "react"
 import { checkUsernameAvailability, togglePublishAction } from "@/actions/profile"
 import { updateUsernameAction } from "@/actions/settings"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { toast } from "sonner"
-import { Check, Loader2, AlertTriangle } from "lucide-react"
+import { Check, Loader2, AlertTriangle, Globe, AtSign } from "lucide-react"
 
 interface SettingsFormProps {
   currentUsername: string
@@ -25,14 +22,8 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
   const [isPublishPending, startPublishTransition] = useTransition()
 
   useEffect(() => {
-    if (username === currentUsername) {
-      setUsernameStatus("same")
-      return
-    }
-    if (username.length < 3) {
-      setUsernameStatus("idle")
-      return
-    }
+    if (username === currentUsername) { setUsernameStatus("same"); return }
+    if (username.length < 3) { setUsernameStatus("idle"); return }
     setUsernameStatus("checking")
     const timer = setTimeout(async () => {
       const result = await checkUsernameAvailability(username)
@@ -54,99 +45,94 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
     startPublishTransition(async () => {
       const result = await togglePublishAction(checked)
       if (result?.error) toast.error(result.error)
-      else {
-        setPublished(checked)
-        toast.success(checked ? "Portfolio publié !" : "Portfolio dépublié")
-      }
+      else { setPublished(checked); toast.success(checked ? "Portfolio publié !" : "Portfolio dépublié") }
     })
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Publication */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Publication</CardTitle>
-          <CardDescription>Rendez votre portfolio visible au public</CardDescription>
-        </CardHeader>
-        <CardContent className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-medium">Portfolio {published ? "publié" : "non publié"}</p>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {published
-                ? `Accessible sur portflow.site/${currentUsername}`
-                : "Seul vous pouvez le voir"}
-            </p>
+      <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+              <Globe className={`w-4 h-4 ${published ? "text-emerald-400" : "text-white/30"}`} />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-white/80">Publication</p>
+              <p className="text-xs text-white/30 mt-0.5">
+                {published
+                  ? `Accessible sur portflow.site/${currentUsername}`
+                  : "Seul vous pouvez voir votre portfolio"}
+              </p>
+            </div>
           </div>
           <Switch
             checked={published}
             onCheckedChange={handlePublishToggle}
             disabled={isPublishPending}
+            className="data-[state=checked]:bg-indigo-600"
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Username */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Nom d&apos;utilisateur</CardTitle>
-          <CardDescription>Votre URL publique : portflow.site/username</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label>Nom d&apos;utilisateur</Label>
-            <div className="flex gap-2">
-              <div className="flex flex-1 items-center">
-                <span className="bg-muted border border-r-0 rounded-l-md px-3 py-2 text-sm text-muted-foreground">
-                  portflow.site/
-                </span>
-                <Input
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase())}
-                  className="rounded-l-none"
-                />
-              </div>
-              <Button
-                onClick={handleUsernameUpdate}
-                disabled={isPending || usernameStatus !== "available"}
-                className="bg-indigo-600 hover:bg-indigo-700 shrink-0"
-              >
-                {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Changer"}
-              </Button>
-            </div>
-            {usernameStatus === "available" && (
-              <p className="text-sm text-green-600 flex items-center gap-1"><Check className="w-3 h-3" /> Disponible</p>
-            )}
-            {usernameStatus === "taken" && (
-              <p className="text-sm text-destructive">Ce nom est déjà pris</p>
-            )}
-            {usernameStatus === "invalid" && (
-              <p className="text-sm text-destructive">3-30 caractères, lettres minuscules et tirets uniquement</p>
-            )}
+      <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center shrink-0">
+            <AtSign className="w-4 h-4 text-indigo-400" />
           </div>
-        </CardContent>
-      </Card>
+          <div>
+            <p className="text-sm font-semibold text-white/80">Nom d&apos;utilisateur</p>
+            <p className="text-xs text-white/30 mt-0.5">Votre URL publique : portflow.site/username</p>
+          </div>
+        </div>
+
+        <div className="flex gap-2">
+          <div className="flex flex-1 items-center">
+            <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
+              portflow.site/
+            </span>
+            <Input
+              value={username}
+              onChange={(e) => setUsername(e.target.value.toLowerCase())}
+              className="rounded-l-none bg-white/5 border-white/8 text-white focus-visible:ring-indigo-500"
+            />
+          </div>
+          <button
+            onClick={handleUsernameUpdate}
+            disabled={isPending || usernameStatus !== "available"}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all disabled:opacity-30 shrink-0"
+          >
+            {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Changer"}
+          </button>
+        </div>
+
+        <div className="text-xs">
+          {usernameStatus === "checking" && <span className="text-white/30 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Vérification...</span>}
+          {usernameStatus === "available" && <span className="text-emerald-400 flex items-center gap-1"><Check className="w-3 h-3" /> Disponible</span>}
+          {usernameStatus === "taken" && <span className="text-red-400">Ce nom est déjà pris</span>}
+          {usernameStatus === "invalid" && <span className="text-red-400">3-30 caractères, lettres minuscules et tirets uniquement</span>}
+        </div>
+      </div>
 
       {/* Danger zone */}
-      <Card className="border-destructive/50">
-        <CardHeader>
-          <CardTitle className="text-base text-destructive flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4" />
-            Zone de danger
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium">Supprimer mon compte</p>
-              <p className="text-xs text-muted-foreground">Action irréversible — toutes vos données seront perdues</p>
+      <div className="border border-red-500/20 rounded-2xl p-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-red-500/10 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-4 h-4 text-red-400" />
             </div>
-            <Button variant="destructive" size="sm" disabled>
-              Supprimer
-            </Button>
+            <div>
+              <p className="text-sm font-semibold text-white/80">Supprimer le compte</p>
+              <p className="text-xs text-white/30 mt-0.5">Action irréversible — toutes vos données seront perdues</p>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+          <button disabled className="px-4 py-2 rounded-xl border border-red-500/30 text-red-400 text-xs font-medium opacity-50 cursor-not-allowed">
+            Supprimer
+          </button>
+        </div>
+      </div>
     </div>
   )
 }

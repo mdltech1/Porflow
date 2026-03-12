@@ -23,24 +23,20 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-[#0A0A0F]">
       <Sidebar
-        user={{
-          name: dbUser?.name,
-          email: dbUser?.email,
-          image: dbUser?.image,
-        }}
+        user={{ name: dbUser?.name, email: dbUser?.email, image: dbUser?.image }}
         username={portfolio?.username}
         plan={dbUser?.plan}
       />
 
-      <div className="pl-64">
+      <div className="pl-60">
         {/* Top bar */}
-        <header className="sticky top-0 z-20 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b px-6 py-3 flex items-center justify-end">
+        <header className="sticky top-0 z-20 bg-[#0A0A0F]/90 backdrop-blur border-b border-white/6 px-8 py-3.5 flex items-center justify-end">
           <ThemeToggle />
         </header>
 
-        <main className="p-6 max-w-5xl mx-auto">
+        <main className="p-8 max-w-5xl mx-auto">
           {children}
         </main>
       </div>

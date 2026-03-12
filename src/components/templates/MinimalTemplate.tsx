@@ -1,144 +1,178 @@
+"use client"
+
 import type { PortfolioData } from "@/db/schema"
 import Image from "next/image"
-import { ExternalLink, Mail, Github, Linkedin, Twitter } from "lucide-react"
+import { ArrowUpRight, Mail } from "lucide-react"
+import { motion } from "framer-motion"
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+})
+
+const inView = (delay = 0) => ({
+  initial: { opacity: 0, y: 32 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.55, delay, ease: "easeOut" as const },
+})
 
 export function MinimalTemplate({ user, portfolio, projects, skills, experiences }: PortfolioData) {
   const primary = portfolio.themeColor
   const sections = portfolio.sectionsVisible as { projects: boolean; skills: boolean; experience: boolean; contact: boolean }
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans">
-      {/* Hero */}
-      <section className="max-w-3xl mx-auto px-6 pt-24 pb-16">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          {user.image && (
-            <div className="w-20 h-20 rounded-full overflow-hidden shrink-0 relative">
-              <Image src={user.image} alt={user.name ?? ""} fill className="object-cover" />
-            </div>
-          )}
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight">{user.name}</h1>
-            {user.profession && (
-              <p className="text-lg mt-1" style={{ color: primary }}>{user.profession}</p>
-            )}
-            {user.bio && <p className="text-gray-600 mt-3 max-w-lg leading-relaxed">{user.bio}</p>}
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
+      <div className="max-w-5xl mx-auto px-6 lg:px-12">
+        <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-24 min-h-screen">
 
-      <div className="max-w-3xl mx-auto px-6 space-y-16 pb-24">
-        {/* Projects */}
-        {sections.projects && projects.length > 0 && (
-          <section>
-            <h2 className="text-xl font-semibold mb-6 pb-2 border-b" style={{ borderColor: primary }}>
-              Projets
-            </h2>
-            <div className="space-y-6">
-              {projects.map((p) => (
-                <div key={p.id} className="group">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-lg">{p.title}</h3>
-                        {p.link && (
-                          <a href={p.link} target="_blank" rel="noopener noreferrer"
-                            className="opacity-0 group-hover:opacity-100 transition-opacity">
-                            <ExternalLink className="w-4 h-4 text-gray-400" />
-                          </a>
-                        )}
-                      </div>
-                      {p.description && <p className="text-gray-600 mt-1 text-sm">{p.description}</p>}
-                      {p.technologies.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mt-2">
-                          {p.technologies.map((t) => (
-                            <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{t}</span>
-                          ))}
+          {/* Sidebar */}
+          <aside className="py-16 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col">
+            <motion.div {...fadeUp(0)} className="flex items-center gap-4 mb-8">
+              {user.image ? (
+                <div className="w-14 h-14 rounded-2xl overflow-hidden relative ring-1 ring-black/5 shrink-0">
+                  <Image src={user.image} alt={user.name ?? ""} fill className="object-cover" />
+                </div>
+              ) : (
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl font-bold shrink-0" style={{ backgroundColor: primary }}>
+                  {user.name?.[0]?.toUpperCase()}
+                </div>
+              )}
+              <div>
+                <h1 className="text-base font-bold text-gray-900 leading-tight">{user.name}</h1>
+                {user.profession && <p className="text-sm mt-0.5 font-medium" style={{ color: primary }}>{user.profession}</p>}
+              </div>
+            </motion.div>
+
+            {user.bio && (
+              <motion.p {...fadeUp(0.1)} className="text-sm text-gray-500 leading-relaxed mb-8">{user.bio}</motion.p>
+            )}
+
+            <motion.nav {...fadeUp(0.2)} className="space-y-0.5 mb-8 hidden lg:block">
+              {[
+                sections.projects && projects.length > 0 && { label: "Projets", href: "#projects" },
+                sections.skills && skills.length > 0 && { label: "Compétences", href: "#skills" },
+                sections.experience && experiences.length > 0 && { label: "Expérience", href: "#experience" },
+                sections.contact && user.email && { label: "Contact", href: "#contact" },
+              ].filter(Boolean).map((item) => item && (
+                <a key={item.href} href={item.href}
+                  className="flex items-center gap-3 py-2 text-sm text-gray-400 hover:text-gray-900 transition-colors group">
+                  <span className="w-6 h-px bg-gray-200 group-hover:w-10 group-hover:bg-gray-900 transition-all duration-300" />
+                  {item.label}
+                </a>
+              ))}
+            </motion.nav>
+
+            {sections.contact && user.email && (
+              <motion.div {...fadeUp(0.3)} className="mt-auto">
+                <a href={`mailto:${user.email}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl border border-gray-200 hover:border-gray-900 hover:bg-gray-50 transition-all text-gray-900">
+                  <Mail className="w-4 h-4" />
+                  Me contacter
+                </a>
+              </motion.div>
+            )}
+          </aside>
+
+          {/* Main content */}
+          <main className="py-16 space-y-20">
+
+            {sections.projects && projects.length > 0 && (
+              <section id="projects">
+                <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">Projets</motion.p>
+                <div className="space-y-1">
+                  {projects.map((p, i) => (
+                    <motion.a
+                      key={p.id}
+                      href={p.link ?? "#"}
+                      target={p.link ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      {...inView(i * 0.08)}
+                      whileHover={{ x: 4 }}
+                      className="group flex items-start gap-5 p-5 -mx-5 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100"
+                    >
+                      {p.imageUrl ? (
+                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 relative ring-1 ring-black/5">
+                          <Image src={p.imageUrl} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                      ) : (
+                        <div className="w-16 h-16 rounded-xl shrink-0 flex items-center justify-center text-xl font-black text-white"
+                          style={{ background: `linear-gradient(135deg, ${primary}99, ${primary})` }}>
+                          {p.title[0]}
                         </div>
                       )}
-                    </div>
-                    {p.imageUrl && (
-                      <div className="w-24 h-16 rounded-lg overflow-hidden shrink-0 relative">
-                        <Image src={p.imageUrl} alt={p.title} fill className="object-cover" />
+                      <div className="flex-1 min-w-0 pt-1">
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <h3 className="font-semibold text-gray-900 text-sm">{p.title}</h3>
+                          {p.link && <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />}
+                        </div>
+                        {p.description && <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 mb-2">{p.description}</p>}
+                        {p.technologies.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {p.technologies.map((t) => (
+                              <span key={t} className="text-xs px-2 py-0.5 bg-gray-100 text-gray-500 rounded-md">{t}</span>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    </motion.a>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Skills */}
-        {sections.skills && skills.length > 0 && (
-          <section>
-            <h2 className="text-xl font-semibold mb-6 pb-2 border-b" style={{ borderColor: primary }}>
-              Compétences
-            </h2>
-            <div className="grid grid-cols-2 gap-4">
-              {skills.map((s) => (
-                <div key={s.id}>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="font-medium">{s.name}</span>
-                    <span className="text-gray-400">{s.level}%</span>
-                  </div>
-                  <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all"
-                      style={{ width: `${s.level}%`, backgroundColor: primary }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Experience */}
-        {sections.experience && experiences.length > 0 && (
-          <section>
-            <h2 className="text-xl font-semibold mb-6 pb-2 border-b" style={{ borderColor: primary }}>
-              Expérience
-            </h2>
-            <div className="space-y-6">
-              {experiences.map((e) => (
-                <div key={e.id} className="flex gap-4">
-                  <div className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: primary }} />
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold">{e.role}</h3>
-                      <span className="text-gray-400">·</span>
-                      <span className="text-gray-600">{e.company}</span>
-                    </div>
-                    <p className="text-sm text-gray-400 mt-0.5">
-                      {e.startDate} — {e.endDate ?? "Présent"}
-                    </p>
-                    {e.description && <p className="text-gray-600 text-sm mt-1">{e.description}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Contact */}
-        {sections.contact && (
-          <section>
-            <h2 className="text-xl font-semibold mb-4 pb-2 border-b" style={{ borderColor: primary }}>
-              Contact
-            </h2>
-            {user.email && (
-              <a href={`mailto:${user.email}`} className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                <Mail className="w-4 h-4" />
-                {user.email}
-              </a>
+              </section>
             )}
-          </section>
-        )}
+
+            {sections.skills && skills.length > 0 && (
+              <section id="skills">
+                <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">Compétences</motion.p>
+                <motion.div
+                  initial="hidden" whileInView="visible" viewport={{ once: true }}
+                  variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
+                  className="flex flex-wrap gap-2"
+                >
+                  {skills.map((s) => (
+                    <motion.div
+                      key={s.id}
+                      variants={{ hidden: { opacity: 0, scale: 0.85 }, visible: { opacity: 1, scale: 1 } }}
+                      whileHover={{ scale: 1.05 }}
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-100 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-shadow cursor-default"
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: primary }} />
+                      <span className="text-sm font-medium text-gray-700">{s.name}</span>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </section>
+            )}
+
+            {sections.experience && experiences.length > 0 && (
+              <section id="experience">
+                <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">Expérience</motion.p>
+                <div className="space-y-8">
+                  {experiences.map((e, i) => (
+                    <motion.div key={e.id} {...inView(i * 0.1)} className="grid grid-cols-[110px_1fr] gap-6">
+                      <div className="text-xs text-gray-400 leading-relaxed pt-0.5">
+                        <div>{e.startDate}</div>
+                        <div className="text-gray-300">— {e.endDate ?? "Présent"}</div>
+                      </div>
+                      <div className="border-l border-gray-100 pl-6 relative">
+                        <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full border-2 border-white" style={{ backgroundColor: primary }} />
+                        <p className="font-semibold text-gray-900 text-sm leading-tight">{e.role}</p>
+                        <p className="text-sm font-medium mt-0.5" style={{ color: primary }}>{e.company}</p>
+                        {e.description && <p className="text-sm text-gray-400 mt-2 leading-relaxed">{e.description}</p>}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+          </main>
+        </div>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t py-6 text-center text-xs text-gray-400">
-        Créé avec <a href="/" className="hover:text-gray-600">Portflow</a>
+      <footer className="border-t border-gray-50 py-6 text-center text-xs text-gray-300">
+        Créé avec <a href="/" className="hover:text-gray-500 transition-colors">Portflow</a>
       </footer>
     </div>
   )

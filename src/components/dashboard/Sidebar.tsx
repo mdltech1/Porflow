@@ -5,17 +5,9 @@ import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
 import { cn } from "@/lib/utils"
 import {
-  LayoutDashboard,
-  User,
-  FolderKanban,
-  Palette,
-  BarChart3,
-  Settings,
-  LogOut,
-  ExternalLink,
-  Zap,
+  LayoutDashboard, User, FolderKanban, Palette,
+  BarChart3, Settings, LogOut, ExternalLink, Zap,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 
@@ -38,19 +30,19 @@ export function Sidebar({ user, username, plan }: SidebarProps) {
   const pathname = usePathname()
 
   return (
-    <aside className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-900 border-r flex flex-col z-30">
+    <aside className="fixed inset-y-0 left-0 w-60 bg-[#0F0F13] border-r border-white/6 flex flex-col z-30">
       {/* Logo */}
-      <div className="p-6 border-b">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
+      <div className="px-5 py-5 border-b border-white/6">
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center shadow-[0_0_12px_rgba(99,102,241,0.5)] group-hover:shadow-[0_0_18px_rgba(99,102,241,0.7)] transition-all">
+            <Zap className="w-3.5 h-3.5 text-white" />
           </div>
-          <span className="font-bold text-lg text-gray-900 dark:text-white">Portflow</span>
+          <span className="font-bold text-white text-sm tracking-tight">Portflow</span>
         </Link>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 p-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-0.5">
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = pathname === href
           return (
@@ -58,55 +50,52 @@ export function Sidebar({ user, username, plan }: SidebarProps) {
               key={href}
               href={href}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all",
                 active
-                  ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
-                  : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+                  ? "bg-white/8 text-white font-medium"
+                  : "text-white/40 hover:text-white/70 hover:bg-white/4"
               )}
             >
-              <Icon className="w-4 h-4 shrink-0" />
+              <Icon className={cn("w-4 h-4 shrink-0", active ? "text-indigo-400" : "")} />
               {label}
+              {active && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-400" />}
             </Link>
           )
         })}
       </nav>
 
       {/* Bottom */}
-      <div className="p-4 border-t space-y-3">
+      <div className="px-3 pb-4 space-y-2 border-t border-white/6 pt-4">
         {username && (
           <Link
             href={`/${username}`}
             target="_blank"
-            className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-white/30 hover:text-white/60 hover:bg-white/4 transition-all"
           >
-            <ExternalLink className="w-4 h-4" />
-            Voir mon portfolio
+            <ExternalLink className="w-3.5 h-3.5" />
+            portflow.site/{username}
           </Link>
         )}
 
-        {/* User info */}
-        <div className="flex items-center gap-3 px-3 py-2">
-          <Avatar className="w-8 h-8">
+        {/* User card */}
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/3 border border-white/5">
+          <Avatar className="w-7 h-7 shrink-0">
             <AvatarImage src={user.image ?? ""} />
-            <AvatarFallback className="bg-indigo-100 text-indigo-700 text-xs">
+            <AvatarFallback className="bg-indigo-900 text-indigo-200 text-xs font-bold">
               {user.name?.[0]?.toUpperCase() ?? "U"}
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate dark:text-white">{user.name}</p>
-            <Badge variant="secondary" className="text-xs px-1.5 py-0 capitalize">
-              {plan ?? "free"}
-            </Badge>
+            <p className="text-xs font-semibold text-white/80 truncate">{user.name}</p>
+            <p className="text-[10px] text-white/30 truncate capitalize">{plan ?? "free"}</p>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="w-8 h-8 shrink-0"
+          <button
             onClick={() => signOut({ callbackUrl: "/login" })}
+            className="text-white/20 hover:text-white/60 transition-colors p-1"
             title="Se déconnecter"
           >
-            <LogOut className="w-4 h-4" />
-          </Button>
+            <LogOut className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </aside>

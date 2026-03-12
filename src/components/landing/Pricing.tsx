@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Check } from "lucide-react"
+import { Check, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const PLANS = [
@@ -11,119 +10,122 @@ const PLANS = [
     name: "Gratuit",
     price: "0€",
     period: "pour toujours",
-    description: "Pour démarrer",
-    features: [
-      "1 portfolio",
-      "5 projets maximum",
-      "Sous-domaine portflow.site",
-      "3 templates",
-      "Analytics basiques",
-    ],
+    desc: "Pour démarrer sans risque",
     cta: "Commencer gratuitement",
-    href: "/signup",
-    featured: false,
+    ctaHref: "/signup",
+    highlight: false,
+    features: [
+      "1 portfolio publié",
+      "5 templates premium",
+      "Analytics de base",
+      "URL portflow.site/username",
+      "Sous-domaine Portflow",
+    ],
+    missing: ["Domaine custom", "Analytics avancés", "Suppression branding"],
   },
   {
     name: "Pro",
     price: "9€",
     period: "par mois",
-    description: "Pour les professionnels",
-    features: [
-      "1 portfolio",
-      "Projets illimités",
-      "Domaine personnalisé",
-      "5 templates",
-      "Analytics avancées",
-      "Suppression branding",
-    ],
-    cta: "Commencer l'essai Pro",
-    href: "/signup?plan=pro",
-    featured: true,
-  },
-  {
-    name: "Business",
-    price: "29€",
-    period: "par mois",
-    description: "Pour les équipes",
+    desc: "Pour les professionnels sérieux",
+    cta: "Essayer Pro — 14 jours gratuits",
+    ctaHref: "/signup",
+    highlight: true,
+    badge: "Populaire",
     features: [
       "Portfolios illimités",
-      "Projets illimités",
-      "Domaines personnalisés",
-      "Tous les templates",
-      "Analytics avancées",
+      "5 templates premium",
+      "Analytics avancés",
+      "Domaine custom",
+      "Sans branding Portflow",
       "Support prioritaire",
     ],
-    cta: "Contacter l'équipe",
-    href: "/signup?plan=business",
-    featured: false,
+    missing: [],
   },
 ]
 
 export function Pricing() {
   return (
-    <section className="py-24 bg-gray-50 dark:bg-gray-900">
+    <section id="pricing" className="bg-[#0A0A0F] py-28 border-t border-white/5">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            Des tarifs simples et transparents
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <p className="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Tarifs</p>
+          <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            Simple et <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-violet-400">transparent</span>
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-3 text-lg">
-            Commencez gratuitement, évoluez selon vos besoins
+          <p className="mt-4 text-white/40 max-w-md mx-auto">
+            Commencez gratuitement. Passez à Pro quand vous êtes prêt.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {PLANS.map((plan, i) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
+              transition={{ delay: i * 0.1 }}
               className={cn(
-                "bg-white dark:bg-gray-800 rounded-2xl p-7 border shadow-sm flex flex-col",
-                plan.featured && "border-indigo-600 shadow-indigo-100 dark:shadow-none relative"
+                "relative rounded-2xl p-7 border flex flex-col",
+                plan.highlight
+                  ? "bg-indigo-600/10 border-indigo-500/40 shadow-[0_0_40px_rgba(99,102,241,0.15)]"
+                  : "bg-white/3 border-white/8"
               )}
             >
-              {plan.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-semibold px-4 py-1 rounded-full">
-                  Populaire
+              {plan.badge && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold shadow-lg">
+                    <Zap className="w-3 h-3" /> {plan.badge}
+                  </span>
                 </div>
               )}
 
               <div className="mb-6">
-                <h3 className="font-bold text-lg text-gray-900 dark:text-white">{plan.name}</h3>
-                <p className="text-muted-foreground text-sm mt-0.5">{plan.description}</p>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-gray-900 dark:text-white">{plan.price}</span>
-                  <span className="text-muted-foreground text-sm">/{plan.period}</span>
+                <p className="text-sm font-semibold text-white/60">{plan.name}</p>
+                <div className="flex items-end gap-1.5 mt-1.5">
+                  <span className="text-4xl font-black text-white">{plan.price}</span>
+                  <span className="text-white/30 text-sm mb-1.5">{plan.period}</span>
                 </div>
+                <p className="text-xs text-white/30 mt-1">{plan.desc}</p>
               </div>
 
-              <ul className="space-y-3 flex-1 mb-7">
+              <ul className="space-y-2.5 mb-8 flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm text-gray-700 dark:text-gray-300">
-                    <Check className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-white/60">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    {f}
+                  </li>
+                ))}
+                {plan.missing.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-white/20 line-through">
+                    <Check className="w-4 h-4 text-white/15 shrink-0 mt-0.5" />
                     {f}
                   </li>
                 ))}
               </ul>
 
-              <Button
-                asChild
+              <Link href={plan.ctaHref}
                 className={cn(
-                  "w-full rounded-xl",
-                  plan.featured
-                    ? "bg-indigo-600 hover:bg-indigo-700"
-                    : "variant-outline"
-                )}
-                variant={plan.featured ? "default" : "outline"}
-              >
-                <Link href={plan.href}>{plan.cta}</Link>
-              </Button>
+                  "w-full py-2.5 rounded-xl text-sm font-semibold text-center transition-all",
+                  plan.highlight
+                    ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+                    : "border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5"
+                )}>
+                {plan.cta}
+              </Link>
             </motion.div>
           ))}
         </div>
+
+        <p className="text-center text-white/20 text-xs mt-8">
+          Aucune carte bancaire requise pour le plan gratuit · Résiliable à tout moment
+        </p>
       </div>
     </section>
   )

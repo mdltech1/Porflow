@@ -4,6 +4,9 @@ import type { Metadata } from "next"
 import { getFullPortfolioData } from "@/services/portfolio.service"
 import { trackVisit } from "@/services/analytics.service"
 import { PortfolioTemplate } from "@/components/templates"
+import { auth } from "@/auth"
+import Link from "next/link"
+import { Eye, Settings } from "lucide-react"
 
 const RESERVED = new Set([
   "dashboard", "login", "signup", "admin", "api",
@@ -46,20 +49,47 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   if (RESERVED.has(username)) notFound()
 
-  const data = await getFullPortfolioData(username)
+  const [data, session] = await Promise.all([
+    getFullPortfolioData(username),
+    auth(),
+  ])
 
-  if (!data || !data.portfolio.isPublished) notFound()
+  if (!data) notFound()
 
-  // Track visit (fire-and-forget)
-  const headersList = await headers()
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0] ??
-             headersList.get("x-real-ip") ?? undefined
-  const country = headersList.get("x-vercel-ip-country") ?? undefined
-  const userAgent = headersList.get("user-agent") ?? undefined
+  const isOwner = session?.user?.id === data.portfolio.userId
+  if (!data.portfolio.isPublished && !isOwner) notFound()
 
-  void trackVisit(data.portfolio.id, ip, country, userAgent)
+  // Track visit uniquement si publié et pas le propriétaire
+  if (data.portfolio.isPublished && !isOwner) {
+    const headersList = await headers()
+    const ip = headersList.get("x-forwarded-for")?.split(",")[0] ??
+               headersList.get("x-real-ip") ?? undefined
+    const country = headersList.get("x-vercel-ip-country") ?? undefined
+    const userAgent = headersList.get("user-agent") ?? undefined
+    void trackVisit(data.portfolio.id, ip, country, userAgent)
+  }
 
-  return <PortfolioTemplate data={data} />
+  return (
+    <div className="relative">
+      {isOwner && !data.portfolio.isPublished && (
+        <div className="sticky top-0 z-50 bg-amber-500/10 border-b border-amber-500/20 backdrop-blur">
+          <div className="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-amber-400 text-sm">
+              <Eye className="w-4 h-4 shrink-0" />
+              <span className="font-medium">Mode prévisualisation</span>
+              <span className="text-amber-400/60 hidden sm:inline">— Portfolio non publié</span>
+            </div>
+            <Link href="/dashboard/settings"
+              className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-medium transition-colors">
+              <Settings className="w-3.5 h-3.5" />
+              Publier
+            </Link>
+          </div>
+        </div>
+      )}
+      <PortfolioTemplate data={data} />
+    </div>
+  )
 }
 
 // ISR — revalidate every 60 seconds

@@ -5,25 +5,23 @@ import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
 import { completeOnboardingAction, checkUsernameAvailability } from "@/actions/profile"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
 import { toast } from "sonner"
-import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X } from "lucide-react"
+import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const TEMPLATES = [
-  { id: "minimal", name: "Minimal", desc: "Épuré et professionnel", color: "from-gray-50 to-white" },
-  { id: "creative", name: "Créatif", desc: "Couleurs vives et animations", color: "from-purple-50 to-pink-50" },
-  { id: "business", name: "Business", desc: "Formel et sérieux", color: "from-blue-50 to-indigo-50" },
-  { id: "developer", name: "Développeur", desc: "Terminal et code", color: "from-gray-900 to-gray-800 text-white" },
-  { id: "artist", name: "Artiste", desc: "Galerie visuelle", color: "from-amber-50 to-orange-50" },
+  { id: "minimal",   name: "Minimal",     desc: "Épuré, typographique",   bg: "bg-white",                     accent: "bg-gray-200" },
+  { id: "creative",  name: "Créatif",     desc: "Couleurs, animations",   bg: "bg-gradient-to-br from-pink-50 to-purple-100", accent: "bg-purple-300" },
+  { id: "business",  name: "Business",    desc: "Professionnel, sérieux",  bg: "bg-gradient-to-br from-slate-100 to-blue-50",  accent: "bg-blue-300" },
+  { id: "developer", name: "Développeur", desc: "Terminal, dark mode",    bg: "bg-gray-900",                  accent: "bg-emerald-500" },
+  { id: "artist",    name: "Artiste",     desc: "Galerie visuelle",       bg: "bg-amber-50",                  accent: "bg-amber-300" },
 ]
 
-const STEPS = ["Profil", "Compétences", "Username", "Template"]
+const PRESET_COLORS = ["#4F46E5","#7C3AED","#DB2777","#DC2626","#EA580C","#16A34A","#0891B2","#374151"]
+const STEPS = ["Profil", "Compétences", "URL", "Template"]
 
 export default function OnboardingPage() {
   const router = useRouter()
@@ -31,271 +29,223 @@ export default function OnboardingPage() {
   const [step, setStep] = useState(0)
   const [isPending, startTransition] = useTransition()
 
-  // Step 1 — Profile
   const [name, setName] = useState("")
   const [profession, setProfession] = useState("")
   const [bio, setBio] = useState("")
-
-  // Step 2 — Skills
   const [skills, setSkills] = useState<{ name: string; level: number }[]>([])
   const [skillInput, setSkillInput] = useState("")
-
-  // Step 3 — Username
   const [username, setUsername] = useState("")
-  const [usernameStatus, setUsernameStatus] = useState<"idle" | "checking" | "available" | "taken" | "invalid">("idle")
-
-  // Step 4 — Template
+  const [usernameStatus, setUsernameStatus] = useState<"idle"|"checking"|"available"|"taken"|"invalid">("idle")
   const [template, setTemplate] = useState("minimal")
   const [themeColor, setThemeColor] = useState("#4F46E5")
 
   useEffect(() => {
-    if (!username || username.length < 3) {
-      setUsernameStatus("idle")
-      return
-    }
+    if (!username || username.length < 3) { setUsernameStatus("idle"); return }
     setUsernameStatus("checking")
-    const timer = setTimeout(async () => {
-      const result = await checkUsernameAvailability(username)
-      if (result.error) {
-        setUsernameStatus("invalid")
-      } else {
-        setUsernameStatus(result.available ? "available" : "taken")
-      }
+    const t = setTimeout(async () => {
+      const r = await checkUsernameAvailability(username)
+      setUsernameStatus(r.error ? "invalid" : r.available ? "available" : "taken")
     }, 500)
-    return () => clearTimeout(timer)
+    return () => clearTimeout(t)
   }, [username])
 
   function addSkill() {
     if (!skillInput.trim()) return
-    setSkills((prev) => [...prev, { name: skillInput.trim(), level: 80 }])
+    setSkills((p) => [...p, { name: skillInput.trim(), level: 80 }])
     setSkillInput("")
   }
 
-  function removeSkill(index: number) {
-    setSkills((prev) => prev.filter((_, i) => i !== index))
-  }
-
-  function canProceed() {
-    if (step === 0) return name.trim().length >= 2
-    if (step === 1) return true
-    if (step === 2) return usernameStatus === "available"
-    if (step === 3) return true
-    return false
-  }
+  const canProceed = step === 0 ? name.trim().length >= 2
+    : step === 1 ? true
+    : step === 2 ? usernameStatus === "available"
+    : true
 
   function handleSubmit() {
     startTransition(async () => {
-      const result = await completeOnboardingAction({
-        profile: { name, profession, bio },
-        skills,
-        username,
-        template,
-        themeColor,
-        font: "inter",
-      })
-      if (result?.error) {
-        toast.error(result.error)
-        return
-      }
+      const result = await completeOnboardingAction({ profile: { name, profession, bio }, skills, username, template, themeColor, font: "inter" })
+      if (result?.error) { toast.error(result.error); return }
       toast.success("Portfolio créé !")
-      // Rafraîchir le JWT pour que onboardingCompleted = true
       await update({ onboardingCompleted: true })
       router.push("/dashboard")
     })
   }
 
-  const progress = ((step + 1) / STEPS.length) * 100
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-white dark:from-gray-900 dark:to-gray-800">
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Créons votre portfolio
-          </h1>
-          <p className="text-muted-foreground mt-2">
-            Étape {step + 1} sur {STEPS.length} — {STEPS[step]}
-          </p>
-          <Progress value={progress} className="mt-4 h-2" />
+    <div className="min-h-screen bg-[#0A0A0F] flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                            linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)`,
+          backgroundSize: "60px 60px",
+        }} />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-[120px] pointer-events-none"
+        style={{ background: "radial-gradient(circle, #6366f1, transparent)" }} />
+
+      <div className="relative w-full max-w-lg">
+        {/* Logo */}
+        <div className="flex items-center justify-center gap-2.5 mb-10">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)]">
+            <Zap className="w-4 h-4 text-white" />
+          </div>
+          <span className="font-bold text-white text-lg">Portflow</span>
         </div>
 
         {/* Step indicators */}
-        <div className="flex items-center justify-center gap-2 mb-8">
+        <div className="flex items-center justify-center gap-1.5 mb-8">
           {STEPS.map((s, i) => (
-            <div key={s} className="flex items-center gap-2">
-              <div
-                className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all",
-                  i < step
-                    ? "bg-indigo-600 text-white"
-                    : i === step
-                    ? "bg-indigo-600 text-white ring-4 ring-indigo-200"
-                    : "bg-gray-200 text-gray-500 dark:bg-gray-700"
-                )}
-              >
-                {i < step ? <Check className="w-4 h-4" /> : i + 1}
+            <div key={s} className="flex items-center gap-1.5">
+              <div className={cn(
+                "w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300",
+                i < step  ? "bg-indigo-600 text-white" :
+                i === step ? "bg-indigo-600 text-white ring-2 ring-indigo-400/40 ring-offset-2 ring-offset-[#0A0A0F]" :
+                             "bg-white/8 text-white/25"
+              )}>
+                {i < step ? <Check className="w-3.5 h-3.5" /> : i + 1}
               </div>
               {i < STEPS.length - 1 && (
-                <div className={cn("w-8 h-0.5", i < step ? "bg-indigo-600" : "bg-gray-200")} />
+                <div className={cn("w-8 h-px transition-colors duration-300", i < step ? "bg-indigo-600" : "bg-white/10")} />
               )}
             </div>
           ))}
         </div>
 
-        {/* Steps */}
+        {/* Card */}
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border p-8"
+            exit={{ opacity: 0, x: -16 }}
+            transition={{ duration: 0.18 }}
+            className="bg-white/3 border border-white/8 rounded-2xl p-8"
           >
-            {/* Step 0 — Profile */}
+            {/* Step 0 */}
             {step === 0 && (
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold">Vos informations</h2>
-                <div className="space-y-2">
-                  <Label>Nom complet *</Label>
-                  <Input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Jean Dupont"
-                  />
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-white">Vos informations</h2>
+                  <p className="text-sm text-white/35 mt-1">La base de votre portfolio</p>
                 </div>
-                <div className="space-y-2">
-                  <Label>Profession</Label>
-                  <Input
-                    value={profession}
-                    onChange={(e) => setProfession(e.target.value)}
-                    placeholder="Développeur Full-Stack"
-                  />
+                <div className="space-y-1.5">
+                  <Label className="text-white/40 text-xs">Nom complet *</Label>
+                  <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                 </div>
-                <div className="space-y-2">
-                  <Label>Bio</Label>
-                  <Textarea
-                    value={bio}
-                    onChange={(e) => setBio(e.target.value)}
-                    placeholder="Parlez de vous en quelques mots..."
-                    rows={4}
-                    maxLength={500}
-                  />
-                  <p className="text-xs text-muted-foreground text-right">{bio.length}/500</p>
+                <div className="space-y-1.5">
+                  <Label className="text-white/40 text-xs">Profession</Label>
+                  <Input value={profession} onChange={(e) => setProfession(e.target.value)} placeholder="Développeur Full-Stack"
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-white/40 text-xs">Bio</Label>
+                    <span className="text-xs text-white/20">{bio.length}/500</span>
+                  </div>
+                  <Textarea value={bio} onChange={(e) => setBio(e.target.value)}
+                    placeholder="Parlez de vous en quelques mots..." rows={3} maxLength={500}
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
                 </div>
               </div>
             )}
 
-            {/* Step 1 — Skills */}
+            {/* Step 1 */}
             {step === 1 && (
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold">Vos compétences</h2>
-                <p className="text-sm text-muted-foreground">Ajoutez vos compétences techniques et créatives</p>
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-white">Vos compétences</h2>
+                  <p className="text-sm text-white/35 mt-1">Optionnel — vous pouvez en ajouter plus tard</p>
+                </div>
                 <div className="flex gap-2">
-                  <Input
-                    value={skillInput}
-                    onChange={(e) => setSkillInput(e.target.value)}
+                  <Input value={skillInput} onChange={(e) => setSkillInput(e.target.value)}
                     placeholder="React, Figma, Python..."
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addSkill())}
-                  />
-                  <Button type="button" onClick={addSkill} size="icon">
-                    <Plus className="w-4 h-4" />
-                  </Button>
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                  <button type="button" onClick={addSkill}
+                    className="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 flex items-center justify-center shrink-0 transition-all">
+                    <Plus className="w-4 h-4 text-white" />
+                  </button>
                 </div>
-                <div className="flex flex-wrap gap-2 min-h-[60px]">
-                  {skills.map((skill, i) => (
-                    <Badge key={i} variant="secondary" className="px-3 py-1 text-sm gap-1">
-                      {skill.name}
-                      <button onClick={() => removeSkill(i)}>
+                <div className="flex flex-wrap gap-2 min-h-[48px]">
+                  {skills.length === 0 ? (
+                    <p className="text-sm text-white/20 self-center">Aucune compétence ajoutée</p>
+                  ) : skills.map((s, i) => (
+                    <span key={i} className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 bg-indigo-500/15 text-indigo-300 rounded-lg border border-indigo-500/20">
+                      {s.name}
+                      <button onClick={() => setSkills((p) => p.filter((_, j) => j !== i))} className="text-indigo-400/60 hover:text-indigo-300">
                         <X className="w-3 h-3" />
                       </button>
-                    </Badge>
+                    </span>
                   ))}
-                  {skills.length === 0 && (
-                    <p className="text-sm text-muted-foreground">Aucune compétence ajoutée</p>
-                  )}
                 </div>
               </div>
             )}
 
-            {/* Step 2 — Username */}
+            {/* Step 2 */}
             {step === 2 && (
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold">Choisissez votre URL</h2>
-                <p className="text-sm text-muted-foreground">
-                  Votre portfolio sera accessible à cette adresse
-                </p>
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-white">Votre URL publique</h2>
+                  <p className="text-sm text-white/35 mt-1">L&apos;adresse de votre portfolio</p>
+                </div>
                 <div className="space-y-2">
-                  <Label>Nom d'utilisateur *</Label>
-                  <div className="flex items-center gap-0">
-                    <span className="bg-muted border border-r-0 rounded-l-md px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">
+                  <Label className="text-white/40 text-xs">Nom d&apos;utilisateur *</Label>
+                  <div className="flex items-center">
+                    <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
                       portflow.site/
                     </span>
-                    <Input
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value.toLowerCase())}
+                    <Input value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())}
                       placeholder="jean-dupont"
-                      className="rounded-l-none"
-                    />
+                      className="rounded-l-none bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                   </div>
-                  <div className="text-sm">
-                    {usernameStatus === "checking" && (
-                      <span className="text-muted-foreground flex items-center gap-1">
-                        <Loader2 className="w-3 h-3 animate-spin" /> Vérification...
-                      </span>
-                    )}
-                    {usernameStatus === "available" && (
-                      <span className="text-green-600 flex items-center gap-1">
-                        <Check className="w-3 h-3" /> Disponible !
-                      </span>
-                    )}
-                    {usernameStatus === "taken" && (
-                      <span className="text-destructive">Ce nom est déjà pris</span>
-                    )}
-                    {usernameStatus === "invalid" && (
-                      <span className="text-destructive">3-30 caractères, lettres minuscules et tirets uniquement</span>
-                    )}
+                  <div className="text-xs h-4">
+                    {usernameStatus === "checking" && <span className="text-white/30 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" />Vérification...</span>}
+                    {usernameStatus === "available" && <span className="text-emerald-400 flex items-center gap-1"><Check className="w-3 h-3" />Disponible !</span>}
+                    {usernameStatus === "taken" && <span className="text-red-400">Ce nom est déjà pris</span>}
+                    {usernameStatus === "invalid" && <span className="text-red-400">3-30 caractères, lettres minuscules et tirets uniquement</span>}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Step 3 — Template */}
+            {/* Step 3 */}
             {step === 3 && (
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold">Choisissez un template</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-white">Choisissez un template</h2>
+                  <p className="text-sm text-white/35 mt-1">Vous pourrez le changer à tout moment</p>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {TEMPLATES.map((t) => (
-                    <button
-                      key={t.id}
-                      onClick={() => setTemplate(t.id)}
+                    <button key={t.id} onClick={() => setTemplate(t.id)}
                       className={cn(
-                        "p-4 rounded-xl border-2 text-left transition-all",
-                        template === t.id
-                          ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-950"
-                          : "border-gray-200 hover:border-gray-300 dark:border-gray-700"
-                      )}
-                    >
-                      <div className={cn("h-16 rounded-lg mb-3 bg-gradient-to-br", t.color)} />
-                      <div className="font-medium text-sm">{t.name}</div>
-                      <div className="text-xs text-muted-foreground">{t.desc}</div>
-                      {template === t.id && (
-                        <Check className="w-4 h-4 text-indigo-600 mt-2" />
-                      )}
+                        "p-3 rounded-xl border-2 text-left transition-all",
+                        template === t.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20"
+                      )}>
+                      <div className={cn("h-12 rounded-lg mb-2.5 overflow-hidden", t.bg)}>
+                        <div className="w-full h-full flex items-end justify-start p-2 gap-1">
+                          <div className={cn("w-8 h-1.5 rounded-full opacity-80", t.accent)} />
+                          <div className={cn("w-5 h-1.5 rounded-full opacity-50", t.accent)} />
+                        </div>
+                      </div>
+                      <p className="text-xs font-semibold text-white/80">{t.name}</p>
+                      <p className="text-[10px] text-white/30 mt-0.5">{t.desc}</p>
+                      {template === t.id && <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5" />}
                     </button>
                   ))}
                 </div>
                 <div className="space-y-2">
-                  <Label>Couleur principale</Label>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="color"
-                      value={themeColor}
-                      onChange={(e) => setThemeColor(e.target.value)}
-                      className="w-10 h-10 rounded cursor-pointer border"
-                    />
-                    <span className="text-sm font-mono">{themeColor}</span>
+                  <Label className="text-white/40 text-xs">Couleur principale</Label>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {PRESET_COLORS.map((c) => (
+                      <button key={c} onClick={() => setThemeColor(c)}
+                        className={cn("w-7 h-7 rounded-full border-2 transition-all hover:scale-110",
+                          themeColor === c ? "border-white scale-110" : "border-transparent")}
+                        style={{ backgroundColor: c }} />
+                    ))}
+                    <input type="color" value={themeColor} onChange={(e) => setThemeColor(e.target.value)}
+                      className="w-7 h-7 rounded-full cursor-pointer border border-white/20 bg-transparent" />
+                    <span className="text-xs font-mono text-white/30">{themeColor}</span>
                   </div>
                 </div>
               </div>
@@ -303,35 +253,24 @@ export default function OnboardingPage() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation */}
-        <div className="flex justify-between mt-6">
-          <Button
-            variant="outline"
-            onClick={() => setStep((s) => s - 1)}
-            disabled={step === 0}
-          >
-            <ChevronLeft className="w-4 h-4 mr-1" />
-            Précédent
-          </Button>
+        {/* Nav */}
+        <div className="flex items-center justify-between mt-5">
+          <button onClick={() => setStep((s) => s - 1)} disabled={step === 0}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/40 hover:text-white hover:border-white/20 text-sm font-medium transition-all disabled:opacity-20 disabled:cursor-not-allowed">
+            <ChevronLeft className="w-4 h-4" /> Précédent
+          </button>
 
           {step < STEPS.length - 1 ? (
-            <Button
-              onClick={() => setStep((s) => s + 1)}
-              disabled={!canProceed()}
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              Suivant
-              <ChevronRight className="w-4 h-4 ml-1" />
-            </Button>
+            <button onClick={() => setStep((s) => s + 1)} disabled={!canProceed}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+              Suivant <ChevronRight className="w-4 h-4" />
+            </button>
           ) : (
-            <Button
-              onClick={handleSubmit}
-              disabled={isPending}
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+            <button onClick={handleSubmit} disabled={isPending}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all disabled:opacity-50 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+              {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               Créer mon portfolio
-            </Button>
+            </button>
           )}
         </div>
       </div>

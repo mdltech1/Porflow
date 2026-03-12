@@ -18,10 +18,10 @@ export default async function DesignPage() {
   if (!data) redirect("/onboarding")
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Design & Template</h1>
-        <p className="text-muted-foreground mt-1">Personnalisez l&apos;apparence de votre portfolio</p>
+        <h1 className="text-2xl font-bold text-white">Design & Template</h1>
+        <p className="text-white/40 text-sm mt-1">Personnalisez l&apos;apparence de votre portfolio</p>
       </div>
       <DesignClient
         portfolio={data.portfolio}
