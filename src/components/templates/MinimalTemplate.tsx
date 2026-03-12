@@ -4,6 +4,8 @@ import type { PortfolioData } from "@/db/schema"
 import Image from "next/image"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { motion } from "framer-motion"
+import { getDesignTokens } from "@/lib/design-tokens"
+import { cn } from "@/lib/utils"
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -21,9 +23,11 @@ const inView = (delay = 0) => ({
 export function MinimalTemplate({ user, portfolio, projects, skills, experiences }: PortfolioData) {
   const primary = portfolio.themeColor
   const sections = portfolio.sectionsVisible as { projects: boolean; skills: boolean; experience: boolean; contact: boolean }
+  const d = getDesignTokens(portfolio.designOptions as Parameters<typeof getDesignTokens>[0])
 
   return (
-    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
+    <div className={cn("min-h-screen bg-white text-gray-900", d.align.text)}
+      style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
       <div className="max-w-5xl mx-auto px-6 lg:px-12">
         <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-24 min-h-screen">
 
@@ -76,10 +80,11 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
           </aside>
 
           {/* Main content */}
-          <main className="py-16 space-y-20">
+          <main className={cn("space-y-20", d.gap.section)}>
 
             {sections.projects && projects.length > 0 && (
               <section id="projects">
+                {d.dividers && <div className="h-px bg-gray-100 mb-8" />}
                 <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">Projets</motion.p>
                 <div className="space-y-1">
                   {projects.map((p, i) => (
@@ -90,28 +95,28 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                       rel="noopener noreferrer"
                       {...inView(i * 0.08)}
                       whileHover={{ x: 4 }}
-                      className="group flex items-start gap-5 p-5 -mx-5 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100"
+                      className={cn("group flex items-start gap-5 p-5 -mx-5 hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100", d.radius.card)}
                     >
                       {p.imageUrl ? (
-                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 relative ring-1 ring-black/5">
+                        <div className={cn("w-16 h-16 overflow-hidden shrink-0 relative ring-1 ring-black/5", d.radius.card)}>
                           <Image src={p.imageUrl} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         </div>
                       ) : (
-                        <div className="w-16 h-16 rounded-xl shrink-0 flex items-center justify-center text-xl font-black text-white"
+                        <div className={cn("w-16 h-16 shrink-0 flex items-center justify-center text-xl font-black text-white", d.radius.card)}
                           style={{ background: `linear-gradient(135deg, ${primary}99, ${primary})` }}>
                           {p.title[0]}
                         </div>
                       )}
                       <div className="flex-1 min-w-0 pt-1">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <h3 className="font-semibold text-gray-900 text-sm">{p.title}</h3>
-                          {p.link && <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />}
+                        <div className={cn("flex items-center gap-2 mb-1.5", d.align.justify === "justify-center" && "justify-center")}>
+                          <h3 className={cn("font-semibold text-gray-900", d.fontSizeBase.body)}>{p.title}</h3>
+                          {p.link && <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 transition-all" />}
                         </div>
-                        {p.description && <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 mb-2">{p.description}</p>}
+                        {p.description && <p className={cn("text-gray-500 leading-relaxed line-clamp-2 mb-2", d.fontSizeBase.body)}>{p.description}</p>}
                         {p.technologies.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className={cn("flex flex-wrap gap-1.5", d.align.justify === "justify-center" && "justify-center")}>
                             {p.technologies.map((t) => (
-                              <span key={t} className="text-xs px-2 py-0.5 bg-gray-100 text-gray-500 rounded-md">{t}</span>
+                              <span key={t} className={cn("text-xs px-2 py-0.5 bg-gray-100 text-gray-500", d.radius.badge)}>{t}</span>
                             ))}
                           </div>
                         )}
@@ -124,21 +129,22 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
 
             {sections.skills && skills.length > 0 && (
               <section id="skills">
+                {d.dividers && <div className="h-px bg-gray-100 mb-8" />}
                 <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">Compétences</motion.p>
                 <motion.div
                   initial="hidden" whileInView="visible" viewport={{ once: true }}
                   variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
-                  className="flex flex-wrap gap-2"
+                  className={cn("flex flex-wrap gap-2", d.align.justify === "justify-center" && "justify-center")}
                 >
                   {skills.map((s) => (
                     <motion.div
                       key={s.id}
                       variants={{ hidden: { opacity: 0, scale: 0.85 }, visible: { opacity: 1, scale: 1 } }}
                       whileHover={{ scale: 1.05 }}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-100 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-shadow cursor-default"
+                      className={cn("flex items-center gap-2 px-3.5 py-2 border border-gray-100 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow cursor-default", d.radius.badge)}
                     >
                       <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: primary }} />
-                      <span className="text-sm font-medium text-gray-700">{s.name}</span>
+                      <span className={cn("font-medium text-gray-700", d.fontSizeBase.body)}>{s.name}</span>
                     </motion.div>
                   ))}
                 </motion.div>

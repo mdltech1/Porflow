@@ -98,6 +98,13 @@ export async function updatePortfolioDesign(data: {
     experience: boolean
     contact: boolean
   }
+  designOptions?: {
+    fontSize: "sm" | "md" | "lg"
+    textAlign: "left" | "center"
+    spacing: "compact" | "normal" | "spacious"
+    borderRadius: "sharp" | "rounded" | "pill"
+    showDividers: boolean
+  }
 }) {
   const userId = await getUserId()
 
@@ -111,6 +118,7 @@ export async function updatePortfolioDesign(data: {
     themeColor: data.themeColor,
     font: data.font as "inter" | "poppins" | "outfit",
     sectionsVisible: data.sectionsVisible,
+    ...(data.designOptions && { designOptions: data.designOptions }),
     updatedAt: new Date(),
   }).where(eq(portfolios.id, portfolio.id))
 

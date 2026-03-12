@@ -6,7 +6,6 @@ import {
   integer,
   jsonb,
   primaryKey,
-  uuid,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "next-auth/adapters"
 
@@ -97,6 +96,22 @@ export const portfolios = pgTable("portfolios", {
     }>()
     .notNull()
     .default({ projects: true, skills: true, experience: true, contact: true }),
+  designOptions: jsonb("design_options")
+    .$type<{
+      fontSize: "sm" | "md" | "lg"
+      textAlign: "left" | "center"
+      spacing: "compact" | "normal" | "spacious"
+      borderRadius: "sharp" | "rounded" | "pill"
+      showDividers: boolean
+    }>()
+    .notNull()
+    .default({
+      fontSize: "md",
+      textAlign: "left",
+      spacing: "normal",
+      borderRadius: "rounded",
+      showDividers: true,
+    }),
   isPublished: boolean("is_published").notNull().default(false),
   customDomain: text("custom_domain"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
