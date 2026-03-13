@@ -50,7 +50,11 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6 max-w-2xl">
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-white">Paramètres</h1>
+        <p className="text-white/40 text-sm mt-1">Gérez votre compte et votre portfolio</p>
+      </div>
       {/* Publication */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
         <div className="flex items-center justify-between">

@@ -10,13 +10,5 @@ export default async function SettingsPage() {
   const portfolio = await getPortfolioByUserId(session.user.id)
   if (!portfolio) redirect("/onboarding")
 
-  return (
-    <div className="space-y-8 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Paramètres</h1>
-        <p className="text-white/40 text-sm mt-1">Gérez votre compte et votre portfolio</p>
-      </div>
-      <SettingsForm currentUsername={portfolio.username} isPublished={portfolio.isPublished} />
-    </div>
-  )
+  return <SettingsForm currentUsername={portfolio.username} isPublished={portfolio.isPublished} />
 }

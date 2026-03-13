@@ -25,6 +25,12 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
 
   return (
     <div className="space-y-5">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-white">Analytics</h1>
+          <p className="text-white/40 text-sm mt-1">Suivez les visites de votre portfolio</p>
+        </div>
+      </div>
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
         {[

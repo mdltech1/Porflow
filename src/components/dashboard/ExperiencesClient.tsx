@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent,
 } from "@dnd-kit/core"
@@ -15,7 +16,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { GripVertical, Plus, Pencil, Trash2, Loader2, Briefcase } from "lucide-react"
+import { GripVertical, Plus, Pencil, Trash2, Loader2, Briefcase, Search } from "lucide-react"
 
 interface ExpFormData { company: string; role: string; startDate: string; endDate: string; description: string }
 const EMPTY_FORM: ExpFormData = { company: "", role: "", startDate: "", endDate: "", description: "" }
@@ -60,11 +61,13 @@ function SortableExpCard({ exp, onEdit, onDelete }: { exp: Experience; onEdit: (
 }
 
 export function ExperiencesClient({ initialExperiences }: { initialExperiences: Experience[] }) {
+  const router = useRouter()
   const [exps, setExps] = useState(initialExperiences)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingExp, setEditingExp] = useState<Experience | null>(null)
   const [form, setForm] = useState<ExpFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
+  const [searchQuery, setSearchQuery] = useState("")
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -110,21 +113,62 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
       if (result?.error) { toast.error(result.error); return }
       toast.success(editingExp ? "Expérience mise à jour" : "Expérience ajoutée !")
       setDialogOpen(false)
-      window.location.reload()
+      router.refresh()
     })
   }
 
+  const isSearching = searchQuery.trim().length > 0
+  const filteredExps = isSearching
+    ? exps.filter(e =>
+        e.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        e.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        e.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : exps
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-white">Expériences</h1>
+            {exps.length > 0 && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/40">{exps.length}</span>}
+          </div>
+          <p className="text-white/40 text-sm mt-1">Votre parcours professionnel</p>
+        </div>
         <button onClick={openCreate}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] shrink-0">
           <Plus className="w-4 h-4" />
           Ajouter une expérience
         </button>
       </div>
 
-      {exps.length === 0 ? (
+      {exps.length > 0 && (
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="Rechercher une expérience..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/20 outline-none focus:border-white/20 transition-colors"
+          />
+        </div>
+      )}
+
+      {isSearching ? (
+        filteredExps.length === 0 ? (
+          <div className="text-center py-12 text-white/30 text-sm">
+            Aucune expérience ne correspond à &quot;{searchQuery}&quot;
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredExps.map((exp) => (
+              <SortableExpCard key={exp.id} exp={exp} onEdit={openEdit} onDelete={handleDelete} />
+            ))}
+          </div>
+        )
+      ) : exps.length === 0 ? (
         <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
           <Briefcase className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <p className="text-white/30 text-sm">Aucune expérience pour le moment</p>

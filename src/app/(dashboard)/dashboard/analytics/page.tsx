@@ -16,13 +16,5 @@ export default async function AnalyticsPage() {
     getTopCountries(portfolio.id),
   ])
 
-  return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Analytics</h1>
-        <p className="text-white/40 text-sm mt-1">Suivez les visites de votre portfolio</p>
-      </div>
-      <AnalyticsDashboard visits={visits} countries={countries} />
-    </div>
-  )
+  return <AnalyticsDashboard visits={visits} countries={countries} />
 }

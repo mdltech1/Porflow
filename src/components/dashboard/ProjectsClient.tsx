@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent,
 } from "@dnd-kit/core"
@@ -17,7 +18,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { GripVertical, Plus, Pencil, Trash2, ExternalLink, Loader2, X, Image as ImageIcon } from "lucide-react"
+import { GripVertical, Plus, Pencil, Trash2, ExternalLink, Loader2, X, Image as ImageIcon, Search } from "lucide-react"
 import Image from "next/image"
 import { ImageUpload } from "@/components/ui/ImageUpload"
 
@@ -84,12 +85,14 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
 }
 
 export function ProjectsClient({ initialProjects }: { initialProjects: Project[] }) {
+  const router = useRouter()
   const [projects, setProjects] = useState(initialProjects)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [form, setForm] = useState<ProjectFormData>(EMPTY_FORM)
   const [techInput, setTechInput] = useState("")
   const [isPending, startTransition] = useTransition()
+  const [searchQuery, setSearchQuery] = useState("")
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -135,39 +138,84 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
       if (result?.error) { toast.error(result.error); return }
       toast.success(editingProject ? "Projet mis à jour" : "Projet créé !")
       setDialogOpen(false)
-      window.location.reload()
+      router.refresh()
     })
   }
 
+  const isSearching = searchQuery.trim().length > 0
+  const filteredProjects = isSearching
+    ? projects.filter(p =>
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()))
+      )
+    : projects
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-white">Projets</h1>
+            {projects.length > 0 && (
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/40 ml-2">{projects.length}</span>
+            )}
+          </div>
+          <p className="text-white/40 text-sm mt-1">Gérez et organisez vos projets</p>
+        </div>
         <button onClick={openCreate}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] shrink-0">
           <Plus className="w-4 h-4" />
           Ajouter un projet
         </button>
       </div>
 
-      {projects.length === 0 ? (
-        <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
-          <ImageIcon className="w-10 h-10 text-white/10 mx-auto mb-3" />
-          <p className="text-white/30 text-sm">Aucun projet pour le moment</p>
-          <button onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
-            <Plus className="w-4 h-4" /> Créer mon premier projet
-          </button>
+      {projects.length > 0 && (
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="Rechercher un projet..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/20 outline-none focus:border-white/20 transition-colors"
+          />
         </div>
+      )}
+
+      {isSearching ? (
+        filteredProjects.length === 0 ? (
+          <div className="text-center py-12 text-white/30 text-sm">
+            Aucun projet ne correspond à &quot;{searchQuery}&quot;
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredProjects.map(project => (
+              <SortableCard key={project.id} project={project} onEdit={openEdit} onDelete={handleDelete} />
+            ))}
+          </div>
+        )
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={projects.map((p) => p.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">
-              {projects.map((project) => (
-                <SortableCard key={project.id} project={project} onEdit={openEdit} onDelete={handleDelete} />
-              ))}
-            </div>
-          </SortableContext>
-        </DndContext>
+        projects.length === 0 ? (
+          <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
+            <ImageIcon className="w-10 h-10 text-white/10 mx-auto mb-3" />
+            <p className="text-white/30 text-sm">Aucun projet pour le moment</p>
+            <button onClick={openCreate}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
+              <Plus className="w-4 h-4" /> Créer mon premier projet
+            </button>
+          </div>
+        ) : (
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={projects.map((p) => p.id)} strategy={verticalListSortingStrategy}>
+              <div className="space-y-3">
+                {projects.map((project) => (
+                  <SortableCard key={project.id} project={project} onEdit={openEdit} onDelete={handleDelete} />
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
+        )
       )}
 
       {/* Dialog */}

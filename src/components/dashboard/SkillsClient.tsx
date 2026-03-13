@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent,
 } from "@dnd-kit/core"
@@ -14,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { GripVertical, Plus, Pencil, Trash2, Loader2, Zap } from "lucide-react"
+import { GripVertical, Plus, Pencil, Trash2, Loader2, Zap, Search } from "lucide-react"
 
 interface SkillFormData { name: string; level: number; category: string }
 const EMPTY_FORM: SkillFormData = { name: "", level: 80, category: "" }
@@ -61,11 +62,14 @@ function SortableSkillCard({ skill, onEdit, onDelete }: { skill: Skill; onEdit: 
 }
 
 export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
+  const router = useRouter()
   const [skills, setSkills] = useState(initialSkills)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null)
   const [form, setForm] = useState<SkillFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
+  const [searchQuery, setSearchQuery] = useState("")
+  const [groupByCategory, setGroupByCategory] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -107,39 +111,107 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
       if (result?.error) { toast.error(result.error); return }
       toast.success(editingSkill ? "Compétence mise à jour" : "Compétence ajoutée !")
       setDialogOpen(false)
-      window.location.reload()
+      router.refresh()
     })
   }
 
+  const isSearching = searchQuery.trim().length > 0
+  const filteredSkills = isSearching
+    ? skills.filter(s => s.name.toLowerCase().includes(searchQuery.toLowerCase()) || s.category?.toLowerCase().includes(searchQuery.toLowerCase()))
+    : skills
+
+  const grouped = groupByCategory
+    ? filteredSkills.reduce<Record<string, Skill[]>>((acc, s) => {
+        const cat = s.category || "Sans catégorie"
+        acc[cat] = [...(acc[cat] ?? []), s]
+        return acc
+      }, {})
+    : null
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-white">Compétences</h1>
+            {skills.length > 0 && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/40">{skills.length}</span>}
+          </div>
+          <p className="text-white/40 text-sm mt-1">Ajoutez et organisez vos compétences techniques et soft skills</p>
+        </div>
         <button onClick={openCreate}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] shrink-0">
           <Plus className="w-4 h-4" />
           Ajouter une compétence
         </button>
       </div>
 
-      {skills.length === 0 ? (
-        <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
-          <Zap className="w-10 h-10 text-white/10 mx-auto mb-3" />
-          <p className="text-white/30 text-sm">Aucune compétence pour le moment</p>
-          <button onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
-            <Plus className="w-4 h-4" /> Ajouter ma première compétence
+      {skills.length > 0 && (
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="Rechercher une compétence..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/20 outline-none focus:border-white/20 transition-colors"
+            />
+          </div>
+          <button
+            onClick={() => setGroupByCategory(g => !g)}
+            className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors shrink-0 ${groupByCategory ? "bg-indigo-600 border-indigo-500 text-white" : "bg-white/4 border-white/8 text-white/40 hover:text-white/70"}`}
+          >
+            Par catégorie
           </button>
         </div>
+      )}
+
+      {isSearching || groupByCategory ? (
+        filteredSkills.length === 0 ? (
+          <div className="text-center py-12 text-white/30 text-sm">
+            Aucune compétence ne correspond à &quot;{searchQuery}&quot;
+          </div>
+        ) : grouped ? (
+          <div className="space-y-6">
+            {Object.entries(grouped).map(([cat, catSkills]) => (
+              <div key={cat}>
+                <p className="text-xs font-semibold uppercase tracking-widest text-white/30 mb-2 px-1">{cat} <span className="font-normal">({catSkills.length})</span></p>
+                <div className="space-y-2">
+                  {catSkills.map(skill => (
+                    <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {filteredSkills.map(skill => (
+              <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
+            ))}
+          </div>
+        )
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={skills.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">
-              {skills.map((skill) => (
-                <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
-              ))}
-            </div>
-          </SortableContext>
-        </DndContext>
+        skills.length === 0 ? (
+          <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
+            <Zap className="w-10 h-10 text-white/10 mx-auto mb-3" />
+            <p className="text-white/30 text-sm">Aucune compétence pour le moment</p>
+            <button onClick={openCreate}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
+              <Plus className="w-4 h-4" /> Ajouter ma première compétence
+            </button>
+          </div>
+        ) : (
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={skills.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+              <div className="space-y-3">
+                {skills.map((skill) => (
+                  <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
+        )
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

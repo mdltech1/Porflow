@@ -10,15 +10,5 @@ export default async function ProjectsPage() {
   const data = await getDashboardData(session.user.id)
   if (!data) redirect("/onboarding")
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Mes projets</h1>
-        <p className="text-muted-foreground mt-1">
-          Ajoutez, modifiez et réordonnez vos projets par glisser-déposer
-        </p>
-      </div>
-      <ProjectsClient initialProjects={data.projects} />
-    </div>
-  )
+  return <ProjectsClient initialProjects={data.projects} />
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove, useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
@@ -11,7 +12,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { GripVertical, Plus, Pencil, Trash2, Loader2, GraduationCap } from "lucide-react"
+import { GripVertical, Plus, Pencil, Trash2, Loader2, GraduationCap, Search } from "lucide-react"
 
 interface EduFormData { school: string; degree: string; field: string; startDate: string; endDate: string; description: string }
 const EMPTY_FORM: EduFormData = { school: "", degree: "", field: "", startDate: "", endDate: "", description: "" }
@@ -45,11 +46,13 @@ function SortableEduCard({ edu, onEdit, onDelete }: { edu: Education; onEdit: (e
 }
 
 export function EducationClient({ initialEducation }: { initialEducation: Education[] }) {
+  const router = useRouter()
   const [items, setItems] = useState(initialEducation)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<Education | null>(null)
   const [form, setForm] = useState<EduFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
+  const [searchQuery, setSearchQuery] = useState("")
 
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
 
@@ -89,19 +92,62 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
       if (result?.error) { toast.error(result.error); return }
       toast.success(editingItem ? "Formation mise à jour" : "Formation ajoutée !")
       setDialogOpen(false)
-      window.location.reload()
+      router.refresh()
     })
   }
 
+  const isSearching = searchQuery.trim().length > 0
+  const filteredItems = isSearching
+    ? items.filter(e =>
+        e.school.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        e.degree.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        e.field?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        e.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : items
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
-        <button onClick={openCreate} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-white">Formation</h1>
+            {items.length > 0 && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/40">{items.length}</span>}
+          </div>
+          <p className="text-white/40 text-sm mt-1">Votre parcours académique et vos certifications</p>
+        </div>
+        <button onClick={openCreate}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] shrink-0">
           <Plus className="w-4 h-4" /> Ajouter une formation
         </button>
       </div>
 
-      {items.length === 0 ? (
+      {items.length > 0 && (
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="Rechercher une formation..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/20 outline-none focus:border-white/20 transition-colors"
+          />
+        </div>
+      )}
+
+      {isSearching ? (
+        filteredItems.length === 0 ? (
+          <div className="text-center py-12 text-white/30 text-sm">
+            Aucune formation ne correspond à &quot;{searchQuery}&quot;
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredItems.map((edu) => (
+              <SortableEduCard key={edu.id} edu={edu} onEdit={openEdit} onDelete={handleDelete} />
+            ))}
+          </div>
+        )
+      ) : items.length === 0 ? (
         <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
           <GraduationCap className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <p className="text-white/30 text-sm">Aucune formation pour le moment</p>

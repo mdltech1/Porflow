@@ -10,13 +10,5 @@ export default async function ExperiencesPage() {
   const data = await getDashboardData(session.user.id)
   if (!data) redirect("/onboarding")
 
-  return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Expériences</h1>
-        <p className="text-white/40 text-sm mt-1">Votre parcours professionnel, présenté chronologiquement</p>
-      </div>
-      <ExperiencesClient initialExperiences={data.experiences} />
-    </div>
-  )
+  return <ExperiencesClient initialExperiences={data.experiences} />
 }

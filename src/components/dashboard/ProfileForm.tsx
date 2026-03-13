@@ -37,7 +37,13 @@ export function ProfileForm({ user }: { user: User }) {
   const image = form.watch("image")
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 max-w-2xl">
+      {/* Page header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-white">Profil</h1>
+        <p className="text-white/40 text-sm mt-1">Votre identité visible sur votre portfolio</p>
+      </div>
+
       {/* Avatar */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
         <p className="text-sm font-semibold text-white/50 mb-4">Photo de profil</p>
