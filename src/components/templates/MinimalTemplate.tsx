@@ -3,6 +3,7 @@
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
 import Image from "next/image"
 import { ArrowUpRight, Mail } from "lucide-react"
+import { ContactForm } from "@/components/portfolio/ContactForm"
 import { motion } from "framer-motion"
 import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
@@ -250,8 +251,22 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
         )
 
       case "contact":
-        if (!sc.contact || !user.email) return null
-        return null // contact is handled in sidebar
+        if (!sc.contact) return null
+        return (
+          <section key="contact" id="contact">
+            {d.dividers && <div className="h-px bg-gray-100 mb-8" />}
+            <motion.p {...inView()} className="text-[11px] font-semibold uppercase tracking-widest text-gray-300 mb-8">{sectionTitle("contact")}</motion.p>
+            <motion.div {...inView(0.05)} className="max-w-lg">
+              {user.email && (
+                <p className="text-sm text-gray-500 mb-6">
+                  Envoyez-moi un message directement ou écrivez à{" "}
+                  <a href={`mailto:${user.email}`} className="font-medium hover:underline" style={{ color: primary }}>{user.email}</a>.
+                </p>
+              )}
+              <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="light" />
+            </motion.div>
+          </section>
+        )
 
       default:
         return null

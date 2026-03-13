@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, ExternalLink, Mail } from "lucide-react"
 import { motion } from "framer-motion"
 import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
+import { ContactForm } from "@/components/portfolio/ContactForm"
 
 const DEFAULT_TITLES: Record<string, string> = {
   projects: "Projets",
@@ -298,23 +299,21 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
         )
 
       case "contact":
-        if (!sc.contact || !user.email) return null
+        if (!sc.contact) return null
         return (
-          <section key="contact" id="contact" className="py-32 px-8 md:px-16 text-center">
-            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-              <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-6">{sectionTitle("contact")}</p>
-              <h2 className="text-5xl md:text-7xl font-black mb-10 tracking-tight">
-                Travaillons<br /><span style={{ color: primary }}>ensemble.</span>
-              </h2>
-              <motion.a
-                href={`mailto:${user.email}`}
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-black text-sm"
-                style={{ backgroundColor: primary }}
-              >
-                <Mail className="w-5 h-5" />
-                {user.email}
-              </motion.a>
+          <section key="contact" id="contact" className="py-24 px-8 md:px-16 border-t border-white/5">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+              <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Contact</p>
+              <h2 className="text-4xl font-black mb-14">Travaillons <span style={{ color: primary }}>{sectionTitle("contact").toLowerCase()}</span></h2>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.05 }} className="max-w-lg">
+              {user.email && (
+                <p className="text-sm text-white/40 mb-6">
+                  Envoyez-moi un message directement ou écrivez à{" "}
+                  <a href={`mailto:${user.email}`} className="font-medium hover:underline" style={{ color: primary }}>{user.email}</a>.
+                </p>
+              )}
+              <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="dark" />
             </motion.div>
           </section>
         )

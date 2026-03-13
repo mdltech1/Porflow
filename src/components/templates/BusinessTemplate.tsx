@@ -6,6 +6,7 @@ import { ExternalLink, Mail, TrendingUp, ArrowUpRight } from "lucide-react"
 import { motion } from "framer-motion"
 import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
+import { ContactForm } from "@/components/portfolio/ContactForm"
 
 const inView = (delay = 0) => ({
   initial: { opacity: 0, y: 32 },
@@ -313,7 +314,24 @@ export function BusinessTemplate({ user, portfolio, projects, skills, experience
         )
 
       case "contact":
-        return null // handled in footer CTA
+        if (!sc.contact) return null
+        return (
+          <section key="contact" id="contact" className="py-24 max-w-6xl mx-auto px-8">
+            <motion.div {...inView()}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: primary }}>Contact</p>
+              <h2 className="text-4xl font-black text-gray-900 mb-14">{sectionTitle("contact")}</h2>
+            </motion.div>
+            <motion.div {...inView(0.05)} className="max-w-lg">
+              {user.email && (
+                <p className="text-sm text-gray-500 mb-6">
+                  Envoyez-moi un message directement ou écrivez à{" "}
+                  <a href={`mailto:${user.email}`} className="font-medium hover:underline" style={{ color: primary }}>{user.email}</a>.
+                </p>
+              )}
+              <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="light" />
+            </motion.div>
+          </section>
+        )
 
       default:
         return null

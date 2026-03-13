@@ -1,6 +1,6 @@
 import { db } from "@/db"
-import { portfolios, projects, skills, experiences, education, services, users } from "@/db/schema"
-import { eq } from "drizzle-orm"
+import { portfolios, projects, skills, experiences, education, services, users, contactMessages } from "@/db/schema"
+import { eq, desc } from "drizzle-orm"
 import type { PortfolioData } from "@/db/schema"
 
 export async function getPortfolioByUserId(userId: string) {
@@ -56,6 +56,18 @@ export async function getFullPortfolioData(username: string): Promise<PortfolioD
     education: educationList,
     services: serviceList,
   }
+}
+
+export async function getContactMessages(userId: string) {
+  const portfolio = await db.query.portfolios.findFirst({
+    where: eq(portfolios.userId, userId),
+  })
+  if (!portfolio) return []
+
+  return db.query.contactMessages.findMany({
+    where: eq(contactMessages.portfolioId, portfolio.id),
+    orderBy: [desc(contactMessages.createdAt)],
+  })
 }
 
 export async function getDashboardData(userId: string) {

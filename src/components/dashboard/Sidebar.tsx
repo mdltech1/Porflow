@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import {
   LayoutDashboard, User, FolderKanban, Palette,
   BarChart3, Settings, LogOut, ExternalLink, Zap, Sparkles, Briefcase,
-  GraduationCap, Package,
+  GraduationCap, Package, Inbox,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/dashboard/experiences", label: "Expériences", icon: Briefcase },
   { href: "/dashboard/education", label: "Formation", icon: GraduationCap },
   { href: "/dashboard/services", label: "Services", icon: Package },
+  { href: "/dashboard/messages", label: "Messages", icon: Inbox },
   { href: "/dashboard/design", label: "Design", icon: Palette },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/dashboard/settings", label: "Paramètres", icon: Settings },

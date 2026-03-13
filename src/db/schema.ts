@@ -198,6 +198,16 @@ export const services = pgTable("services", {
   order: integer("order").notNull().default(0),
 })
 
+export const contactMessages = pgTable("contact_messages", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id").notNull().references(() => portfolios.id, { onDelete: "cascade" }),
+  senderName: text("sender_name").notNull(),
+  senderEmail: text("sender_email").notNull(),
+  message: text("message").notNull(),
+  isRead: boolean("is_read").notNull().default(false),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+})
+
 export const analytics = pgTable("analytics", {
   id: text("id")
     .primaryKey()
@@ -223,6 +233,7 @@ export type Experience = typeof experiences.$inferSelect
 export type Education = typeof education.$inferSelect
 export type Service = typeof services.$inferSelect
 export type Analytics = typeof analytics.$inferSelect
+export type ContactMessage = typeof contactMessages.$inferSelect
 
 export type SectionsConfig = {
   projects: boolean

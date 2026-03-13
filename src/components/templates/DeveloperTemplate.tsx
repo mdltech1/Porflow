@@ -6,6 +6,7 @@ import { ExternalLink, Mail, Terminal, ArrowRight, ArrowUpRight } from "lucide-r
 import { motion } from "framer-motion"
 import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
+import { ContactForm } from "@/components/portfolio/ContactForm"
 
 const inView = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -293,21 +294,23 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
         )
 
       case "contact":
-        if (!sc.contact || !user.email) return null
+        if (!sc.contact) return null
         return (
-          <motion.section key="contact" id="contact" {...inView()} className="py-16 text-center border-t border-[#21262d]">
-            <p className="text-[#7d8590] text-sm mb-4">Envie de collaborer ?</p>
-            <h2 className="text-4xl font-black mb-8">Discutons.</h2>
-            <motion.a
-              href={`mailto:${user.email}`}
-              whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl font-bold text-sm text-black"
-              style={{ backgroundColor: primary }}
-            >
-              <Mail className="w-5 h-5" />
-              {user.email}
-            </motion.a>
-          </motion.section>
+          <section key="contact" id="contact" className="mb-24">
+            <motion.div {...inView()} className="flex items-center gap-4 mb-10">
+              <h2 className="text-2xl font-black">{sectionTitle("contact")}</h2>
+              <div className="flex-1 h-px bg-[#21262d]" />
+            </motion.div>
+            <motion.div {...inView(0.05)} className="max-w-lg">
+              {user.email && (
+                <p className="text-sm text-[#7d8590] mb-6">
+                  Envoyez-moi un message directement ou écrivez à{" "}
+                  <a href={`mailto:${user.email}`} className="font-medium hover:underline" style={{ color: primary }}>{user.email}</a>.
+                </p>
+              )}
+              <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="dark" />
+            </motion.div>
+          </section>
         )
 
       default:
