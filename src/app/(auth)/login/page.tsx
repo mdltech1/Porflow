@@ -115,7 +115,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <Label className="text-white/40 text-xs">Mot de passe</Label>
-                <Link href="#" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+                <Link href="/forgot-password" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
                   Oublié ?
                 </Link>
               </div>

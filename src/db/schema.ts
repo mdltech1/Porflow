@@ -208,6 +208,14 @@ export const contactMessages = pgTable("contact_messages", {
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 })
 
+export const passwordResets = pgTable("password_resets", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at", { mode: "date" }).notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+})
+
 export const analytics = pgTable("analytics", {
   id: text("id")
     .primaryKey()
