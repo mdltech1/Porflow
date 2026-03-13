@@ -47,12 +47,14 @@ function SortableEduCard({ edu, onEdit, onDelete }: { edu: Education; onEdit: (e
 
 export function EducationClient({ initialEducation }: { initialEducation: Education[] }) {
   const router = useRouter()
+  const LIMIT = 15
   const [items, setItems] = useState(initialEducation)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<Education | null>(null)
   const [form, setForm] = useState<EduFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
   const [searchQuery, setSearchQuery] = useState("")
+  const [showAll, setShowAll] = useState(false)
 
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
 
@@ -66,9 +68,10 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (!over || active.id === over.id) return
-    const oldIndex = items.findIndex((e) => e.id === active.id)
-    const newIndex = items.findIndex((e) => e.id === over.id)
-    const reordered = arrayMove(items, oldIndex, newIndex)
+    const oldIndex = visibleItems.findIndex((e) => e.id === active.id)
+    const newIndex = visibleItems.findIndex((e) => e.id === over.id)
+    const reorderedVisible = arrayMove(visibleItems, oldIndex, newIndex)
+    const reordered = [...reorderedVisible, ...items.slice(visibleItems.length)]
     setItems(reordered)
     startTransition(async () => { await reorderEducationAction(reordered.map((e) => e.id)) })
   }
@@ -105,6 +108,10 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
         e.description?.toLowerCase().includes(searchQuery.toLowerCase())
       )
     : items
+
+  const visibleItems = (!isSearching && !showAll) ? items.slice(0, LIMIT) : items
+  const hasMore = !isSearching && !showAll && items.length > LIMIT
+  const hiddenCount = items.length - LIMIT
 
   return (
     <div className="space-y-6">
@@ -156,11 +163,29 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
           </button>
         </div>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={items.map((e) => e.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">{items.map((edu) => <SortableEduCard key={edu.id} edu={edu} onEdit={openEdit} onDelete={handleDelete} />)}</div>
-          </SortableContext>
-        </DndContext>
+        <div className="space-y-3">
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={visibleItems.map((e) => e.id)} strategy={verticalListSortingStrategy}>
+              <div className="space-y-3">{visibleItems.map((edu) => <SortableEduCard key={edu.id} edu={edu} onEdit={openEdit} onDelete={handleDelete} />)}</div>
+            </SortableContext>
+          </DndContext>
+          {hasMore && (
+            <button
+              onClick={() => setShowAll(true)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Afficher {hiddenCount} de plus
+            </button>
+          )}
+          {showAll && items.length > LIMIT && (
+            <button
+              onClick={() => setShowAll(false)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Réduire
+            </button>
+          )}
+        </div>
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

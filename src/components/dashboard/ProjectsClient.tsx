@@ -86,6 +86,7 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
 
 export function ProjectsClient({ initialProjects }: { initialProjects: Project[] }) {
   const router = useRouter()
+  const LIMIT = 15
   const [projects, setProjects] = useState(initialProjects)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
@@ -93,6 +94,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
   const [techInput, setTechInput] = useState("")
   const [isPending, startTransition] = useTransition()
   const [searchQuery, setSearchQuery] = useState("")
+  const [showAll, setShowAll] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -116,9 +118,10 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (!over || active.id === over.id) return
-    const oldIndex = projects.findIndex((p) => p.id === active.id)
-    const newIndex = projects.findIndex((p) => p.id === over.id)
-    const reordered = arrayMove(projects, oldIndex, newIndex)
+    const oldIndex = visibleItems.findIndex((p) => p.id === active.id)
+    const newIndex = visibleItems.findIndex((p) => p.id === over.id)
+    const reorderedVisible = arrayMove(visibleItems, oldIndex, newIndex)
+    const reordered = [...reorderedVisible, ...projects.slice(visibleItems.length)]
     setProjects(reordered)
     startTransition(async () => { await reorderProjectsAction(reordered.map((p) => p.id)) })
   }
@@ -150,6 +153,10 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
         p.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()))
       )
     : projects
+
+  const visibleItems = (!isSearching && !showAll) ? projects.slice(0, LIMIT) : projects
+  const hasMore = !isSearching && !showAll && projects.length > LIMIT
+  const hiddenCount = projects.length - LIMIT
 
   return (
     <div className="space-y-6">
@@ -206,15 +213,33 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
             </button>
           </div>
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-            <SortableContext items={projects.map((p) => p.id)} strategy={verticalListSortingStrategy}>
-              <div className="space-y-3">
-                {projects.map((project) => (
-                  <SortableCard key={project.id} project={project} onEdit={openEdit} onDelete={handleDelete} />
-                ))}
-              </div>
-            </SortableContext>
-          </DndContext>
+          <div className="space-y-3">
+            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+              <SortableContext items={visibleItems.map((p) => p.id)} strategy={verticalListSortingStrategy}>
+                <div className="space-y-3">
+                  {visibleItems.map((project) => (
+                    <SortableCard key={project.id} project={project} onEdit={openEdit} onDelete={handleDelete} />
+                  ))}
+                </div>
+              </SortableContext>
+            </DndContext>
+            {hasMore && (
+              <button
+                onClick={() => setShowAll(true)}
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+              >
+                Afficher {hiddenCount} de plus
+              </button>
+            )}
+            {showAll && projects.length > LIMIT && (
+              <button
+                onClick={() => setShowAll(false)}
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+              >
+                Réduire
+              </button>
+            )}
+          </div>
         )
       )}
 

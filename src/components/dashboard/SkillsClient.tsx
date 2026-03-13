@@ -63,6 +63,7 @@ function SortableSkillCard({ skill, onEdit, onDelete }: { skill: Skill; onEdit: 
 
 export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
   const router = useRouter()
+  const LIMIT = 15
   const [skills, setSkills] = useState(initialSkills)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null)
@@ -70,6 +71,7 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
   const [isPending, startTransition] = useTransition()
   const [searchQuery, setSearchQuery] = useState("")
   const [groupByCategory, setGroupByCategory] = useState(false)
+  const [showAll, setShowAll] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -86,9 +88,10 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (!over || active.id === over.id) return
-    const oldIndex = skills.findIndex((s) => s.id === active.id)
-    const newIndex = skills.findIndex((s) => s.id === over.id)
-    const reordered = arrayMove(skills, oldIndex, newIndex)
+    const oldIndex = visibleItems.findIndex((s) => s.id === active.id)
+    const newIndex = visibleItems.findIndex((s) => s.id === over.id)
+    const reorderedVisible = arrayMove(visibleItems, oldIndex, newIndex)
+    const reordered = [...reorderedVisible, ...skills.slice(visibleItems.length)]
     setSkills(reordered)
     startTransition(async () => { await reorderSkillsAction(reordered.map((s) => s.id)) })
   }
@@ -127,6 +130,10 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
         return acc
       }, {})
     : null
+
+  const visibleItems = (!isSearching && !showAll) ? skills.slice(0, LIMIT) : skills
+  const hasMore = !isSearching && !showAll && skills.length > LIMIT
+  const hiddenCount = skills.length - LIMIT
 
   return (
     <div className="space-y-6">
@@ -202,15 +209,33 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
             </button>
           </div>
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-            <SortableContext items={skills.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-              <div className="space-y-3">
-                {skills.map((skill) => (
-                  <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
-                ))}
-              </div>
-            </SortableContext>
-          </DndContext>
+          <div className="space-y-3">
+            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+              <SortableContext items={visibleItems.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+                <div className="space-y-3">
+                  {visibleItems.map((skill) => (
+                    <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
+                  ))}
+                </div>
+              </SortableContext>
+            </DndContext>
+            {hasMore && (
+              <button
+                onClick={() => setShowAll(true)}
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+              >
+                Afficher {hiddenCount} de plus
+              </button>
+            )}
+            {showAll && skills.length > LIMIT && (
+              <button
+                onClick={() => setShowAll(false)}
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+              >
+                Réduire
+              </button>
+            )}
+          </div>
         )
       )}
 

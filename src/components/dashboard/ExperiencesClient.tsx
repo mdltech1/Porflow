@@ -62,12 +62,14 @@ function SortableExpCard({ exp, onEdit, onDelete }: { exp: Experience; onEdit: (
 
 export function ExperiencesClient({ initialExperiences }: { initialExperiences: Experience[] }) {
   const router = useRouter()
+  const LIMIT = 15
   const [exps, setExps] = useState(initialExperiences)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingExp, setEditingExp] = useState<Experience | null>(null)
   const [form, setForm] = useState<ExpFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
   const [searchQuery, setSearchQuery] = useState("")
+  const [showAll, setShowAll] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -84,9 +86,10 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (!over || active.id === over.id) return
-    const oldIndex = exps.findIndex((e) => e.id === active.id)
-    const newIndex = exps.findIndex((e) => e.id === over.id)
-    const reordered = arrayMove(exps, oldIndex, newIndex)
+    const oldIndex = visibleItems.findIndex((e) => e.id === active.id)
+    const newIndex = visibleItems.findIndex((e) => e.id === over.id)
+    const reorderedVisible = arrayMove(visibleItems, oldIndex, newIndex)
+    const reordered = [...reorderedVisible, ...exps.slice(visibleItems.length)]
     setExps(reordered)
     startTransition(async () => { await reorderExperiencesAction(reordered.map((e) => e.id)) })
   }
@@ -125,6 +128,10 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
         e.description?.toLowerCase().includes(searchQuery.toLowerCase())
       )
     : exps
+
+  const visibleItems = (!isSearching && !showAll) ? exps.slice(0, LIMIT) : exps
+  const hasMore = !isSearching && !showAll && exps.length > LIMIT
+  const hiddenCount = exps.length - LIMIT
 
   return (
     <div className="space-y-6">
@@ -178,15 +185,33 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
           </button>
         </div>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={exps.map((e) => e.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">
-              {exps.map((exp) => (
-                <SortableExpCard key={exp.id} exp={exp} onEdit={openEdit} onDelete={handleDelete} />
-              ))}
-            </div>
-          </SortableContext>
-        </DndContext>
+        <div className="space-y-3">
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={visibleItems.map((e) => e.id)} strategy={verticalListSortingStrategy}>
+              <div className="space-y-3">
+                {visibleItems.map((exp) => (
+                  <SortableExpCard key={exp.id} exp={exp} onEdit={openEdit} onDelete={handleDelete} />
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
+          {hasMore && (
+            <button
+              onClick={() => setShowAll(true)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Afficher {hiddenCount} de plus
+            </button>
+          )}
+          {showAll && exps.length > LIMIT && (
+            <button
+              onClick={() => setShowAll(false)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Réduire
+            </button>
+          )}
+        </div>
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

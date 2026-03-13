@@ -42,12 +42,14 @@ function SortableSvcCard({ svc, onEdit, onDelete }: { svc: Service; onEdit: (s: 
 
 export function ServicesClient({ initialServices }: { initialServices: Service[] }) {
   const router = useRouter()
+  const LIMIT = 15
   const [items, setItems] = useState(initialServices)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<Service | null>(null)
   const [form, setForm] = useState<SvcFormData>(EMPTY_FORM)
   const [isPending, startTransition] = useTransition()
   const [searchQuery, setSearchQuery] = useState("")
+  const [showAll, setShowAll] = useState(false)
 
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
 
@@ -61,9 +63,10 @@ export function ServicesClient({ initialServices }: { initialServices: Service[]
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (!over || active.id === over.id) return
-    const oldIndex = items.findIndex((s) => s.id === active.id)
-    const newIndex = items.findIndex((s) => s.id === over.id)
-    const reordered = arrayMove(items, oldIndex, newIndex)
+    const oldIndex = visibleItems.findIndex((s) => s.id === active.id)
+    const newIndex = visibleItems.findIndex((s) => s.id === over.id)
+    const reorderedVisible = arrayMove(visibleItems, oldIndex, newIndex)
+    const reordered = [...reorderedVisible, ...items.slice(visibleItems.length)]
     setItems(reordered)
     startTransition(async () => { await reorderServicesAction(reordered.map((s) => s.id)) })
   }
@@ -96,6 +99,10 @@ export function ServicesClient({ initialServices }: { initialServices: Service[]
         s.description?.toLowerCase().includes(searchQuery.toLowerCase())
       )
     : items
+
+  const visibleItems = (!isSearching && !showAll) ? items.slice(0, LIMIT) : items
+  const hasMore = !isSearching && !showAll && items.length > LIMIT
+  const hiddenCount = items.length - LIMIT
 
   return (
     <div className="space-y-6">
@@ -145,11 +152,29 @@ export function ServicesClient({ initialServices }: { initialServices: Service[]
           <button onClick={openCreate} className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors"><Plus className="w-4 h-4" /> Ajouter mon premier service</button>
         </div>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={items.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">{items.map((svc) => <SortableSvcCard key={svc.id} svc={svc} onEdit={openEdit} onDelete={handleDelete} />)}</div>
-          </SortableContext>
-        </DndContext>
+        <div className="space-y-3">
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={visibleItems.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+              <div className="space-y-3">{visibleItems.map((svc) => <SortableSvcCard key={svc.id} svc={svc} onEdit={openEdit} onDelete={handleDelete} />)}</div>
+            </SortableContext>
+          </DndContext>
+          {hasMore && (
+            <button
+              onClick={() => setShowAll(true)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Afficher {hiddenCount} de plus
+            </button>
+          )}
+          {showAll && items.length > LIMIT && (
+            <button
+              onClick={() => setShowAll(false)}
+              className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+            >
+              Réduire
+            </button>
+          )}
+        </div>
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
