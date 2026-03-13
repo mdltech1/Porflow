@@ -10,8 +10,13 @@ const BASE_PORTFOLIO = {
   userId: "demo",
   username: "demo",
   font: "inter",
-  sectionsVisible: { projects: true, skills: true, experience: true, contact: true },
-  designOptions: { fontSize: "md", textAlign: "left", spacing: "normal", borderRadius: "rounded", showDividers: true } as const,
+  sectionsVisible: {
+    projects: true, skills: true, experience: true, contact: true,
+    education: false, services: false,
+    order: ["projects", "skills", "experience", "contact"],
+    titles: {},
+  },
+  designOptions: { fontSize: "md", textAlign: "left", spacing: "normal", borderRadius: "rounded", showDividers: true, projectsLayout: "grid-2", skillsDisplay: "tags", animSpeed: "full" } as const,
   isPublished: true,
   customDomain: null,
   createdAt: new Date("2025-01-01"),
@@ -30,6 +35,7 @@ const BASE_PROJECT = {
 
 const BASE_SKILL = { portfolioId: "demo", category: null, order: 0 }
 const BASE_EXP = { portfolioId: "demo", endDate: null, description: null, order: 0 }
+
 
 export const DEMO_DATA: Record<string, PortfolioData> = {
   minimal: {
@@ -58,6 +64,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_EXP, id: "e1", company: "Dataiku", role: "Senior Data Engineer", startDate: "2022", description: "Architecture de pipelines ML. 10TB+ de données par jour." },
       { ...BASE_EXP, id: "e2", company: "BlaBlaCar", role: "Data Engineer", startDate: "2020", endDate: "2022", description: "Pipelines de données pour les équipes produit et marketing." },
     ],
+    education: [],
+    services: [],
   },
 
   creative: {
@@ -85,6 +93,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_EXP, id: "e1", company: "Spotify", role: "Senior UX Designer", startDate: "2022", description: "Design de l'interface mobile pour 400M+ utilisateurs." },
       { ...BASE_EXP, id: "e2", company: "Ubisoft", role: "Product Designer", startDate: "2020", endDate: "2022" },
     ],
+    education: [],
+    services: [],
   },
 
   business: {
@@ -111,6 +121,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_EXP, id: "e1", company: "McKinsey & Company", role: "Senior Consultant", startDate: "2020", description: "Transformation digitale pour des entreprises du CAC 40." },
       { ...BASE_EXP, id: "e2", company: "BCG", role: "Consultant", startDate: "2018", endDate: "2020" },
     ],
+    education: [],
+    services: [],
   },
 
   developer: {
@@ -139,6 +151,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_EXP, id: "e1", company: "Vercel", role: "Software Engineer", startDate: "2023", description: "Nouvelles features pour la plateforme cloud. Stack : Next.js, Go, Rust." },
       { ...BASE_EXP, id: "e2", company: "Doctolib", role: "Full-Stack Developer", startDate: "2021", endDate: "2023" },
     ],
+    education: [],
+    services: [],
   },
 
   artist: {
@@ -167,5 +181,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_EXP, id: "e1", company: "Vogue France", role: "Photographe Senior", startDate: "2021", description: "Éditoriaux mode et beauté pour les éditions print et digitale." },
       { ...BASE_EXP, id: "e2", company: "Publicis", role: "Photographe Publicité", startDate: "2018", endDate: "2021" },
     ],
+    education: [],
+    services: [],
   },
 }

@@ -114,13 +114,20 @@ export async function updatePortfolioDesign(data: {
   template: string
   themeColor: string
   font: string
-  sectionsVisible: { projects: boolean; skills: boolean; experience: boolean; contact: boolean }
+  sectionsVisible: {
+    projects: boolean; skills: boolean; experience: boolean; contact: boolean
+    education: boolean; services: boolean
+    order: string[]; titles: Record<string, string>
+  }
   designOptions?: {
     fontSize: "sm" | "md" | "lg"
-    textAlign: "left" | "center"
+    textAlign: "left" | "center" | "right"
     spacing: "compact" | "normal" | "spacious"
     borderRadius: "sharp" | "rounded" | "pill"
     showDividers: boolean
+    projectsLayout: "list" | "grid-2" | "grid-3"
+    skillsDisplay: "bars" | "tags" | "grid"
+    animSpeed: "none" | "subtle" | "full"
   }
 }) {
   try {
@@ -135,7 +142,7 @@ export async function updatePortfolioDesign(data: {
       template: data.template,
       themeColor: data.themeColor,
       font: data.font as "inter" | "poppins" | "outfit",
-      sectionsVisible: data.sectionsVisible,
+      sectionsVisible: data.sectionsVisible as typeof portfolios.$inferInsert["sectionsVisible"],
       ...(data.designOptions && { designOptions: data.designOptions }),
       updatedAt: new Date(),
     }).where(eq(portfolios.id, portfolio.id))

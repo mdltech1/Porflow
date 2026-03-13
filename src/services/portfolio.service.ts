@@ -1,6 +1,6 @@
 import { db } from "@/db"
-import { portfolios, projects, skills, experiences, users } from "@/db/schema"
-import { eq, desc } from "drizzle-orm"
+import { portfolios, projects, skills, experiences, education, services, users } from "@/db/schema"
+import { eq } from "drizzle-orm"
 import type { PortfolioData } from "@/db/schema"
 
 export async function getPortfolioByUserId(userId: string) {
@@ -21,7 +21,7 @@ export async function getFullPortfolioData(username: string): Promise<PortfolioD
   })
   if (!portfolio) return null
 
-  const [user, projectList, skillList, experienceList] = await Promise.all([
+  const [user, projectList, skillList, experienceList, educationList, serviceList] = await Promise.all([
     db.query.users.findFirst({ where: eq(users.id, portfolio.userId) }),
     db.query.projects.findMany({
       where: eq(projects.portfolioId, portfolio.id),
@@ -35,11 +35,27 @@ export async function getFullPortfolioData(username: string): Promise<PortfolioD
       where: eq(experiences.portfolioId, portfolio.id),
       orderBy: [experiences.order],
     }),
+    db.query.education.findMany({
+      where: eq(education.portfolioId, portfolio.id),
+      orderBy: [education.order],
+    }),
+    db.query.services.findMany({
+      where: eq(services.portfolioId, portfolio.id),
+      orderBy: [services.order],
+    }),
   ])
 
   if (!user) return null
 
-  return { user, portfolio, projects: projectList, skills: skillList, experiences: experienceList }
+  return {
+    user,
+    portfolio,
+    projects: projectList,
+    skills: skillList,
+    experiences: experienceList,
+    education: educationList,
+    services: serviceList,
+  }
 }
 
 export async function getDashboardData(userId: string) {
@@ -48,7 +64,7 @@ export async function getDashboardData(userId: string) {
   })
   if (!portfolio) return null
 
-  const [projectList, skillList, experienceList] = await Promise.all([
+  const [projectList, skillList, experienceList, educationList, serviceList] = await Promise.all([
     db.query.projects.findMany({
       where: eq(projects.portfolioId, portfolio.id),
       orderBy: [projects.order],
@@ -61,7 +77,22 @@ export async function getDashboardData(userId: string) {
       where: eq(experiences.portfolioId, portfolio.id),
       orderBy: [experiences.order],
     }),
+    db.query.education.findMany({
+      where: eq(education.portfolioId, portfolio.id),
+      orderBy: [education.order],
+    }),
+    db.query.services.findMany({
+      where: eq(services.portfolioId, portfolio.id),
+      orderBy: [services.order],
+    }),
   ])
 
-  return { portfolio, projects: projectList, skills: skillList, experiences: experienceList }
+  return {
+    portfolio,
+    projects: projectList,
+    skills: skillList,
+    experiences: experienceList,
+    education: educationList,
+    services: serviceList,
+  }
 }

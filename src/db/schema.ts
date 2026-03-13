@@ -93,16 +93,28 @@ export const portfolios = pgTable("portfolios", {
       skills: boolean
       experience: boolean
       contact: boolean
+      education: boolean
+      services: boolean
+      order: string[]
+      titles: Record<string, string>
     }>()
     .notNull()
-    .default({ projects: true, skills: true, experience: true, contact: true }),
+    .default({
+      projects: true, skills: true, experience: true, contact: true,
+      education: false, services: false,
+      order: ["projects", "skills", "experience", "contact"],
+      titles: {},
+    }),
   designOptions: jsonb("design_options")
     .$type<{
       fontSize: "sm" | "md" | "lg"
-      textAlign: "left" | "center"
+      textAlign: "left" | "center" | "right"
       spacing: "compact" | "normal" | "spacious"
       borderRadius: "sharp" | "rounded" | "pill"
       showDividers: boolean
+      projectsLayout: "list" | "grid-2" | "grid-3"
+      skillsDisplay: "bars" | "tags" | "grid"
+      animSpeed: "none" | "subtle" | "full"
     }>()
     .notNull()
     .default({
@@ -111,6 +123,9 @@ export const portfolios = pgTable("portfolios", {
       spacing: "normal",
       borderRadius: "rounded",
       showDividers: true,
+      projectsLayout: "grid-2",
+      skillsDisplay: "tags",
+      animSpeed: "full",
     }),
   isPublished: boolean("is_published").notNull().default(false),
   customDomain: text("custom_domain"),
@@ -162,6 +177,27 @@ export const experiences = pgTable("experiences", {
   order: integer("order").notNull().default(0),
 })
 
+export const education = pgTable("education", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id").notNull().references(() => portfolios.id, { onDelete: "cascade" }),
+  school: text("school").notNull(),
+  degree: text("degree").notNull(),
+  field: text("field"),
+  startDate: text("start_date").notNull(),
+  endDate: text("end_date"),
+  description: text("description"),
+  order: integer("order").notNull().default(0),
+})
+
+export const services = pgTable("services", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  portfolioId: text("portfolio_id").notNull().references(() => portfolios.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  description: text("description"),
+  price: text("price"),
+  order: integer("order").notNull().default(0),
+})
+
 export const analytics = pgTable("analytics", {
   id: text("id")
     .primaryKey()
@@ -184,7 +220,20 @@ export type Portfolio = typeof portfolios.$inferSelect
 export type Project = typeof projects.$inferSelect
 export type Skill = typeof skills.$inferSelect
 export type Experience = typeof experiences.$inferSelect
+export type Education = typeof education.$inferSelect
+export type Service = typeof services.$inferSelect
 export type Analytics = typeof analytics.$inferSelect
+
+export type SectionsConfig = {
+  projects: boolean
+  skills: boolean
+  experience: boolean
+  contact: boolean
+  education: boolean
+  services: boolean
+  order: string[]
+  titles: Record<string, string>
+}
 
 export type PortfolioData = {
   user: User
@@ -192,4 +241,6 @@ export type PortfolioData = {
   projects: Project[]
   skills: Skill[]
   experiences: Experience[]
+  education: Education[]
+  services: Service[]
 }

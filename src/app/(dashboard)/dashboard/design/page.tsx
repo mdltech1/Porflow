@@ -29,6 +29,8 @@ export default async function DesignPage() {
         projects={data.projects}
         skills={data.skills}
         experiences={data.experiences}
+        education={data.education}
+        services={data.services}
       />
     </div>
   )

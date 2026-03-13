@@ -307,7 +307,12 @@ async function seed() {
       template: u.template,
       themeColor: u.themeColor,
       font: "inter",
-      sectionsVisible: { projects: true, skills: true, experience: true, contact: true },
+      sectionsVisible: {
+        projects: true, skills: true, experience: true, contact: true,
+        education: false, services: false,
+        order: ["projects", "skills", "experience", "contact"],
+        titles: {},
+      },
       isPublished: true,
     }).returning()
 

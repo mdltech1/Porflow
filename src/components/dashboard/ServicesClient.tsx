@@ -1,0 +1,139 @@
+"use client"
+
+import { useState, useTransition } from "react"
+import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove, useSortable } from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
+import { createServiceAction, updateServiceAction, deleteServiceAction, reorderServicesAction } from "@/actions/services"
+import type { Service } from "@/db/schema"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { toast } from "sonner"
+import { GripVertical, Plus, Pencil, Trash2, Loader2, Briefcase } from "lucide-react"
+
+interface SvcFormData { title: string; description: string; price: string }
+const EMPTY_FORM: SvcFormData = { title: "", description: "", price: "" }
+
+function SortableSvcCard({ svc, onEdit, onDelete }: { svc: Service; onEdit: (s: Service) => void; onDelete: (id: string) => void }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: svc.id })
+  const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1 }
+  return (
+    <div ref={setNodeRef} style={style}>
+      <div className="group flex items-start gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners}><GripVertical className="w-4 h-4" /></button>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm font-semibold text-white/80">{svc.title}</p>
+            {svc.price && <span className="text-xs font-bold text-indigo-400 shrink-0 bg-indigo-500/10 px-2 py-0.5 rounded-lg">{svc.price}</span>}
+          </div>
+          {svc.description && <p className="text-xs text-white/30 mt-1 leading-relaxed line-clamp-2">{svc.description}</p>}
+        </div>
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+          <button onClick={() => onEdit(svc)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all"><Pencil className="w-4 h-4" /></button>
+          <button onClick={() => onDelete(svc.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all"><Trash2 className="w-4 h-4" /></button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ServicesClient({ initialServices }: { initialServices: Service[] }) {
+  const [items, setItems] = useState(initialServices)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [editingItem, setEditingItem] = useState<Service | null>(null)
+  const [form, setForm] = useState<SvcFormData>(EMPTY_FORM)
+  const [isPending, startTransition] = useTransition()
+
+  const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
+
+  function openCreate() { setEditingItem(null); setForm(EMPTY_FORM); setDialogOpen(true) }
+  function openEdit(svc: Service) {
+    setEditingItem(svc)
+    setForm({ title: svc.title, description: svc.description ?? "", price: svc.price ?? "" })
+    setDialogOpen(true)
+  }
+
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    const oldIndex = items.findIndex((s) => s.id === active.id)
+    const newIndex = items.findIndex((s) => s.id === over.id)
+    const reordered = arrayMove(items, oldIndex, newIndex)
+    setItems(reordered)
+    startTransition(async () => { await reorderServicesAction(reordered.map((s) => s.id)) })
+  }
+
+  function handleDelete(id: string) {
+    startTransition(async () => {
+      const result = await deleteServiceAction(id)
+      if (result?.error) { toast.error(result.error); return }
+      setItems((s) => s.filter((x) => x.id !== id))
+      toast.success("Service supprimé")
+    })
+  }
+
+  function handleSubmit() {
+    if (!form.title.trim()) { toast.error("Le titre est requis"); return }
+    startTransition(async () => {
+      const data = { title: form.title, description: form.description || undefined, price: form.price || undefined }
+      const result = editingItem ? await updateServiceAction(editingItem.id, data) : await createServiceAction(data)
+      if (result?.error) { toast.error(result.error); return }
+      toast.success(editingItem ? "Service mis à jour" : "Service ajouté !")
+      setDialogOpen(false)
+      window.location.reload()
+    })
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-end">
+        <button onClick={openCreate} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          <Plus className="w-4 h-4" /> Ajouter un service
+        </button>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
+          <Briefcase className="w-10 h-10 text-white/10 mx-auto mb-3" />
+          <p className="text-white/30 text-sm">Aucun service pour le moment</p>
+          <button onClick={openCreate} className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors"><Plus className="w-4 h-4" /> Ajouter mon premier service</button>
+        </div>
+      ) : (
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={items.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+            <div className="space-y-3">{items.map((svc) => <SortableSvcCard key={svc.id} svc={svc} onEdit={openEdit} onDelete={handleDelete} />)}</div>
+          </SortableContext>
+        </DndContext>
+      )}
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="bg-[#111118] border border-white/10 text-white max-w-lg">
+          <DialogHeader><DialogTitle className="text-white">{editingItem ? "Modifier le service" : "Nouveau service"}</DialogTitle></DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Titre du service *</Label>
+              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Développement web, Conseil UX..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Description</Label>
+              <Textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Ce que vous proposez..." rows={3} className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Tarif</Label>
+              <Input value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="À partir de 500€, Sur devis..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+            </div>
+          </div>
+          <DialogFooter>
+            <button onClick={() => setDialogOpen(false)} className="px-4 py-2 rounded-xl border border-white/10 text-white/50 hover:text-white text-sm transition-all">Annuler</button>
+            <button onClick={handleSubmit} disabled={isPending} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all disabled:opacity-40">
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              {editingItem ? "Enregistrer" : "Ajouter"}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}
