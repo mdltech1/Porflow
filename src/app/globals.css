@@ -122,9 +122,11 @@
   }
   body {
     @apply bg-background text-foreground;
+    scrollbar-gutter: stable;
   }
   html {
     @apply font-sans scroll-smooth;
+    overflow-y: scroll;
   }
 }
 

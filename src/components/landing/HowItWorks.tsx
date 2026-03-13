@@ -35,7 +35,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-[#0A0A0F] py-28">
+    <section id="how-it-works" className="bg-[#0A0A0F] py-28">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

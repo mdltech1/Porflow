@@ -6,15 +6,16 @@ import { signOut } from "next-auth/react"
 import { cn } from "@/lib/utils"
 import {
   LayoutDashboard, User, FolderKanban, Palette,
-  BarChart3, Settings, LogOut, ExternalLink, Zap,
+  BarChart3, Settings, LogOut, ExternalLink, Zap, Sparkles, Briefcase,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 
 const NAV = [
   { href: "/dashboard", label: "Vue d'ensemble", icon: LayoutDashboard },
   { href: "/dashboard/profile", label: "Profil", icon: User },
   { href: "/dashboard/projects", label: "Projets", icon: FolderKanban },
+  { href: "/dashboard/skills", label: "Compétences", icon: Sparkles },
+  { href: "/dashboard/experiences", label: "Expériences", icon: Briefcase },
   { href: "/dashboard/design", label: "Design", icon: Palette },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/dashboard/settings", label: "Paramètres", icon: Settings },

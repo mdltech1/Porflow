@@ -1,0 +1,81 @@
+"use server"
+
+import { auth } from "@/auth"
+import { db } from "@/db"
+import { skills, portfolios } from "@/db/schema"
+import { eq } from "drizzle-orm"
+import { revalidatePath } from "next/cache"
+
+function dbError(err: unknown): string {
+  if (err instanceof Error) {
+    if (err.message.includes("connect") || err.message.includes("ECONNREFUSED"))
+      return "Impossible de contacter la base de données."
+    return err.message
+  }
+  return "Une erreur inattendue est survenue."
+}
+
+async function getPortfolioId(): Promise<string> {
+  const session = await auth()
+  if (!session?.user?.id) throw new Error("Non authentifié")
+  const portfolio = await db.query.portfolios.findFirst({
+    where: eq(portfolios.userId, session.user.id),
+  })
+  if (!portfolio) throw new Error("Portfolio introuvable")
+  return portfolio.id
+}
+
+export async function createSkillAction(data: { name: string; level: number; category?: string }) {
+  try {
+    const portfolioId = await getPortfolioId()
+    const existing = await db.query.skills.findMany({ where: eq(skills.portfolioId, portfolioId) })
+    await db.insert(skills).values({
+      portfolioId,
+      name: data.name.trim(),
+      level: Math.max(0, Math.min(100, data.level)),
+      category: data.category?.trim() || undefined,
+      order: existing.length,
+    })
+    revalidatePath("/dashboard/skills")
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
+}
+
+export async function updateSkillAction(id: string, data: { name: string; level: number; category?: string }) {
+  try {
+    await getPortfolioId()
+    await db.update(skills).set({
+      name: data.name.trim(),
+      level: Math.max(0, Math.min(100, data.level)),
+      category: data.category?.trim() || undefined,
+    }).where(eq(skills.id, id))
+    revalidatePath("/dashboard/skills")
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
+}
+
+export async function deleteSkillAction(id: string) {
+  try {
+    await getPortfolioId()
+    await db.delete(skills).where(eq(skills.id, id))
+    revalidatePath("/dashboard/skills")
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
+}
+
+export async function reorderSkillsAction(ids: string[]) {
+  try {
+    await getPortfolioId()
+    await Promise.all(ids.map((id, i) => db.update(skills).set({ order: i }).where(eq(skills.id, id))))
+    revalidatePath("/dashboard/skills")
+    return { success: true }
+  } catch (err) {
+    return { error: dbError(err) }
+  }
+}

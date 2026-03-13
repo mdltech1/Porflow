@@ -1,0 +1,200 @@
+"use client"
+
+import { useState, useTransition } from "react"
+import {
+  DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent,
+} from "@dnd-kit/core"
+import {
+  SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove, useSortable,
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
+import { createSkillAction, updateSkillAction, deleteSkillAction, reorderSkillsAction } from "@/actions/skills"
+import type { Skill } from "@/db/schema"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { toast } from "sonner"
+import { GripVertical, Plus, Pencil, Trash2, Loader2, Zap } from "lucide-react"
+
+interface SkillFormData { name: string; level: number; category: string }
+const EMPTY_FORM: SkillFormData = { name: "", level: 80, category: "" }
+
+function SortableSkillCard({ skill, onEdit, onDelete }: { skill: Skill; onEdit: (s: Skill) => void; onDelete: (id: string) => void }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: skill.id })
+  const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1 }
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      <div className="group flex items-center gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners}>
+          <GripVertical className="w-4 h-4" />
+        </button>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-semibold text-white/80">{skill.name}</p>
+              {skill.category && (
+                <span className="text-[10px] px-1.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-md">{skill.category}</span>
+              )}
+            </div>
+            <span className="text-xs text-white/30 font-mono">{skill.level}%</span>
+          </div>
+          <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+            <div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${skill.level}%` }} />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+          <button onClick={() => onEdit(skill)}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all">
+            <Pencil className="w-4 h-4" />
+          </button>
+          <button onClick={() => onDelete(skill.id)}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all">
+            <Trash2 className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
+  const [skills, setSkills] = useState(initialSkills)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [editingSkill, setEditingSkill] = useState<Skill | null>(null)
+  const [form, setForm] = useState<SkillFormData>(EMPTY_FORM)
+  const [isPending, startTransition] = useTransition()
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  )
+
+  function openCreate() { setEditingSkill(null); setForm(EMPTY_FORM); setDialogOpen(true) }
+  function openEdit(skill: Skill) {
+    setEditingSkill(skill)
+    setForm({ name: skill.name, level: skill.level, category: skill.category ?? "" })
+    setDialogOpen(true)
+  }
+
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    const oldIndex = skills.findIndex((s) => s.id === active.id)
+    const newIndex = skills.findIndex((s) => s.id === over.id)
+    const reordered = arrayMove(skills, oldIndex, newIndex)
+    setSkills(reordered)
+    startTransition(async () => { await reorderSkillsAction(reordered.map((s) => s.id)) })
+  }
+
+  function handleDelete(id: string) {
+    startTransition(async () => {
+      const result = await deleteSkillAction(id)
+      if (result?.error) { toast.error(result.error); return }
+      setSkills((s) => s.filter((x) => x.id !== id))
+      toast.success("Compétence supprimée")
+    })
+  }
+
+  function handleSubmit() {
+    if (!form.name.trim()) return
+    startTransition(async () => {
+      const result = editingSkill
+        ? await updateSkillAction(editingSkill.id, form)
+        : await createSkillAction(form)
+      if (result?.error) { toast.error(result.error); return }
+      toast.success(editingSkill ? "Compétence mise à jour" : "Compétence ajoutée !")
+      setDialogOpen(false)
+      window.location.reload()
+    })
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-end">
+        <button onClick={openCreate}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          <Plus className="w-4 h-4" />
+          Ajouter une compétence
+        </button>
+      </div>
+
+      {skills.length === 0 ? (
+        <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
+          <Zap className="w-10 h-10 text-white/10 mx-auto mb-3" />
+          <p className="text-white/30 text-sm">Aucune compétence pour le moment</p>
+          <button onClick={openCreate}
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
+            <Plus className="w-4 h-4" /> Ajouter ma première compétence
+          </button>
+        </div>
+      ) : (
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={skills.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+            <div className="space-y-3">
+              {skills.map((skill) => (
+                <SortableSkillCard key={skill.id} skill={skill} onEdit={openEdit} onDelete={handleDelete} />
+              ))}
+            </div>
+          </SortableContext>
+        </DndContext>
+      )}
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="bg-[#111118] border border-white/10 text-white max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-white">{editingSkill ? "Modifier la compétence" : "Nouvelle compétence"}</DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Nom *</Label>
+              <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                placeholder="React, Python, Figma..."
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-white/40 text-xs">Catégorie</Label>
+              <Input value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
+                placeholder="Frontend, Backend, Design..."
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label className="text-white/40 text-xs">Niveau</Label>
+                <span className="text-sm font-bold text-indigo-400">{form.level}%</span>
+              </div>
+              <input
+                type="range" min={10} max={100} step={5}
+                value={form.level}
+                onChange={(e) => setForm((f) => ({ ...f, level: Number(e.target.value) }))}
+                className="w-full h-1.5 bg-white/10 rounded-full appearance-none cursor-pointer accent-indigo-500"
+              />
+              <div className="flex justify-between text-[10px] text-white/20">
+                <span>Débutant</span>
+                <span>Intermédiaire</span>
+                <span>Expert</span>
+              </div>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <button onClick={() => setDialogOpen(false)}
+              className="px-4 py-2 rounded-xl border border-white/10 text-white/50 hover:text-white text-sm transition-all">
+              Annuler
+            </button>
+            <button onClick={handleSubmit} disabled={isPending || !form.name}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all disabled:opacity-40">
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              {editingSkill ? "Enregistrer" : "Ajouter"}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}
