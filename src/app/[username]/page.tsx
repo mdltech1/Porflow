@@ -6,7 +6,7 @@ import { trackVisit } from "@/services/analytics.service"
 import { PortfolioTemplate } from "@/components/templates"
 import { auth } from "@/auth"
 import Link from "next/link"
-import { Eye, Settings } from "lucide-react"
+import { Eye, Settings, LayoutDashboard, Pencil } from "lucide-react"
 
 const RESERVED = new Set([
   "dashboard", "login", "signup", "admin", "api",
@@ -71,19 +71,40 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   return (
     <div className="relative">
-      {isOwner && !data.portfolio.isPublished && (
-        <div className="sticky top-0 z-50 bg-amber-500/10 border-b border-amber-500/20 backdrop-blur">
+      {isOwner && (
+        <div className={`sticky top-0 z-50 border-b backdrop-blur ${data.portfolio.isPublished ? "bg-black/60 border-white/10" : "bg-amber-500/10 border-amber-500/20"}`}>
           <div className="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-amber-400 text-sm">
-              <Eye className="w-4 h-4 shrink-0" />
-              <span className="font-medium">Mode prévisualisation</span>
-              <span className="text-amber-400/60 hidden sm:inline">— Portfolio non publié</span>
+            {data.portfolio.isPublished ? (
+              <div className="flex items-center gap-1.5 text-white/50 text-xs">
+                <Eye className="w-3.5 h-3.5" />
+                Vue publique
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 text-amber-400 text-sm">
+                <Eye className="w-4 h-4 shrink-0" />
+                <span className="font-medium">Mode prévisualisation</span>
+                <span className="text-amber-400/60 hidden sm:inline">— Portfolio non publié</span>
+              </div>
+            )}
+            <div className="flex items-center gap-3">
+              <Link href="/dashboard/design"
+                className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/80 font-medium transition-colors">
+                <Pencil className="w-3.5 h-3.5" />
+                Modifier
+              </Link>
+              <Link href="/dashboard"
+                className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition-colors">
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                Dashboard
+              </Link>
+              {!data.portfolio.isPublished && (
+                <Link href="/dashboard/settings"
+                  className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-medium transition-colors">
+                  <Settings className="w-3.5 h-3.5" />
+                  Publier
+                </Link>
+              )}
             </div>
-            <Link href="/dashboard/settings"
-              className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-medium transition-colors">
-              <Settings className="w-3.5 h-3.5" />
-              Publier
-            </Link>
           </div>
         </div>
       )}
