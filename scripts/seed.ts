@@ -1,9 +1,11 @@
 /**
- * Seed script — npx tsx scripts/seed.ts
- * Crée des utilisateurs, portfolios, projets, compétences, expériences et analytics de démo.
+ * Seed script — npm run db:seed
+ * Crée des utilisateurs, portfolios, projets, compétences, expériences,
+ * formations, services et analytics de démo.
  */
 
-import "dotenv/config"
+import { config } from "dotenv"
+config({ path: ".env.local" })
 import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"
 import bcrypt from "bcryptjs"
@@ -32,7 +34,7 @@ const PASSWORD_HASH = bcrypt.hashSync("Demo@1234", 10)
 const USERS: Array<{
   name: string; email: string; profession: string; bio: string
   plan: string; role: string; template: string; username: string
-  themeColor: string
+  themeColor: string; hasServices: boolean
 }> = [
   {
     name: "Sophie Martin",
@@ -44,6 +46,7 @@ const USERS: Array<{
     template: "creative",
     username: "sophie-martin",
     themeColor: "#DB2777",
+    hasServices: true,
   },
   {
     name: "Lucas Bernard",
@@ -55,6 +58,7 @@ const USERS: Array<{
     template: "developer",
     username: "lucas-bernard",
     themeColor: "#10B981",
+    hasServices: true,
   },
   {
     name: "Emma Rousseau",
@@ -66,6 +70,7 @@ const USERS: Array<{
     template: "business",
     username: "emma-rousseau",
     themeColor: "#1D4ED8",
+    hasServices: true,
   },
   {
     name: "Théo Dupont",
@@ -77,6 +82,7 @@ const USERS: Array<{
     template: "artist",
     username: "theo-dupont",
     themeColor: "#F59E0B",
+    hasServices: true,
   },
   {
     name: "Camille Leroy",
@@ -88,8 +94,11 @@ const USERS: Array<{
     template: "minimal",
     username: "camille-leroy",
     themeColor: "#7C3AED",
+    hasServices: false,
   },
 ]
+
+// ─── Projets ─────────────────────────────────────────────────────────────────
 
 const PROJECTS_BY_TEMPLATE: Record<string, Array<{
   title: string; description: string; imageUrl: string; link: string; technologies: string[]
@@ -211,36 +220,60 @@ const PROJECTS_BY_TEMPLATE: Record<string, Array<{
   ],
 }
 
-const SKILLS_BY_PROFESSION: Record<string, Array<{ name: string; level: number }>> = {
+// ─── Compétences ─────────────────────────────────────────────────────────────
+
+const SKILLS_BY_PROFESSION: Record<string, Array<{ name: string; level: number; category?: string }>> = {
   "Designer UX/UI": [
-    { name: "Figma", level: 98 }, { name: "User Research", level: 90 },
-    { name: "Prototyping", level: 92 }, { name: "Design System", level: 88 },
-    { name: "Framer", level: 80 }, { name: "Adobe XD", level: 75 },
-    { name: "HTML/CSS", level: 70 },
+    { name: "Figma", level: 98, category: "Design" },
+    { name: "User Research", level: 90, category: "UX" },
+    { name: "Prototyping", level: 92, category: "UX" },
+    { name: "Design System", level: 88, category: "Design" },
+    { name: "Framer", level: 80, category: "Design" },
+    { name: "Adobe XD", level: 75, category: "Design" },
+    { name: "HTML/CSS", level: 70, category: "Dev" },
+    { name: "Accessibility", level: 85, category: "UX" },
   ],
   "Développeur Full-Stack": [
-    { name: "React / Next.js", level: 95 }, { name: "TypeScript", level: 92 },
-    { name: "Node.js", level: 88 }, { name: "PostgreSQL", level: 85 },
-    { name: "Docker", level: 80 }, { name: "AWS", level: 75 },
-    { name: "GraphQL", level: 72 },
+    { name: "React / Next.js", level: 95, category: "Frontend" },
+    { name: "TypeScript", level: 92, category: "Frontend" },
+    { name: "Node.js", level: 88, category: "Backend" },
+    { name: "PostgreSQL", level: 85, category: "Backend" },
+    { name: "Docker", level: 80, category: "DevOps" },
+    { name: "AWS", level: 75, category: "DevOps" },
+    { name: "GraphQL", level: 72, category: "Backend" },
+    { name: "Tailwind CSS", level: 90, category: "Frontend" },
   ],
   "Consultante en stratégie": [
-    { name: "Strategy", level: 96 }, { name: "Data Analysis", level: 88 },
-    { name: "Excel / Sheets", level: 94 }, { name: "PowerPoint", level: 92 },
-    { name: "Project Management", level: 90 }, { name: "SAP", level: 78 },
+    { name: "Strategy", level: 96, category: "Conseil" },
+    { name: "Data Analysis", level: 88, category: "Analyse" },
+    { name: "Excel / Sheets", level: 94, category: "Outils" },
+    { name: "PowerPoint", level: 92, category: "Outils" },
+    { name: "Project Management", level: 90, category: "Conseil" },
+    { name: "SAP", level: 78, category: "Outils" },
+    { name: "Financial Modeling", level: 85, category: "Analyse" },
   ],
   "Photographe & Vidéaste": [
-    { name: "Photographie", level: 98 }, { name: "Lightroom", level: 95 },
-    { name: "Photoshop", level: 90 }, { name: "Vidéo", level: 88 },
-    { name: "DaVinci Resolve", level: 85 }, { name: "Drone", level: 80 },
+    { name: "Photographie", level: 98, category: "Photo" },
+    { name: "Lightroom", level: 95, category: "Post-prod" },
+    { name: "Photoshop", level: 90, category: "Post-prod" },
+    { name: "Vidéo", level: 88, category: "Vidéo" },
+    { name: "DaVinci Resolve", level: 85, category: "Post-prod" },
+    { name: "Drone", level: 80, category: "Photo" },
+    { name: "Direction artistique", level: 92, category: "Créativité" },
   ],
   "Ingénieure Data": [
-    { name: "Python", level: 96 }, { name: "SQL", level: 92 },
-    { name: "Machine Learning", level: 88 }, { name: "Spark", level: 85 },
-    { name: "Kafka", level: 80 }, { name: "dbt", level: 78 },
-    { name: "Kubernetes", level: 72 },
+    { name: "Python", level: 96, category: "Langages" },
+    { name: "SQL", level: 92, category: "Langages" },
+    { name: "Machine Learning", level: 88, category: "Data Science" },
+    { name: "Spark", level: 85, category: "Data Engineering" },
+    { name: "Kafka", level: 80, category: "Data Engineering" },
+    { name: "dbt", level: 78, category: "Data Engineering" },
+    { name: "Kubernetes", level: 72, category: "DevOps" },
+    { name: "TensorFlow", level: 82, category: "Data Science" },
   ],
 }
+
+// ─── Expériences ─────────────────────────────────────────────────────────────
 
 const EXPERIENCES_BY_PROFESSION: Record<string, Array<{
   company: string; role: string; startDate: string; endDate: string | null; description: string
@@ -269,6 +302,60 @@ const EXPERIENCES_BY_PROFESSION: Record<string, Array<{
     { company: "Dataiku", role: "Senior Data Engineer", startDate: "2022", endDate: null, description: "Architecture de pipelines de données ML à grande échelle. Traitement de 10TB+ de données par jour." },
     { company: "BlaBlaCar", role: "Data Engineer", startDate: "2020", endDate: "2022", description: "Construction et maintenance des pipelines de données pour les équipes produit et marketing." },
     { company: "Capgemini", role: "Analyst Data", startDate: "2018", endDate: "2020", description: "Analyse de données et reporting pour clients dans les secteurs banque et assurance." },
+  ],
+}
+
+// ─── Formations ──────────────────────────────────────────────────────────────
+
+const EDUCATION_BY_PROFESSION: Record<string, Array<{
+  school: string; degree: string; field: string; startDate: string; endDate: string | null; description?: string
+}>> = {
+  "Designer UX/UI": [
+    { school: "ENSCI Les Ateliers", degree: "Master", field: "Design Interaction", startDate: "2016", endDate: "2018", description: "Spécialisation en design d'expérience numérique et interfaces tangibles." },
+    { school: "IUT Nancy", degree: "DUT", field: "Métiers du Multimédia et de l'Internet", startDate: "2014", endDate: "2016", description: "Formation aux fondamentaux du design web et de l'intégration." },
+  ],
+  "Développeur Full-Stack": [
+    { school: "EPITA", degree: "Diplôme d'ingénieur", field: "Informatique", startDate: "2017", endDate: "2020", description: "Spécialisation Architecture des Systèmes d'Information. Major de promotion." },
+    { school: "Lycée Louis-le-Grand", degree: "Classe préparatoire", field: "MPSI/MP", startDate: "2015", endDate: "2017", description: "Classes préparatoires aux grandes écoles, filière mathématiques-physique." },
+  ],
+  "Consultante en stratégie": [
+    { school: "HEC Paris", degree: "Master Grande École", field: "Management & Strategy", startDate: "2014", endDate: "2016", description: "Spécialisation Stratégie & Finance. Échange universitaire à la London Business School." },
+    { school: "Sciences Po Paris", degree: "Bachelor", field: "Économie et Société", startDate: "2011", endDate: "2014", description: "Formation pluridisciplinaire en sciences sociales, économie et droit." },
+  ],
+  "Photographe & Vidéaste": [
+    { school: "École Nationale Supérieure de la Photographie", degree: "DNSAP", field: "Photographie", startDate: "2013", endDate: "2015", description: "Diplôme national supérieur d'expression plastique. Mention très honorable." },
+    { school: "Université Paris VIII", degree: "Licence", field: "Arts Plastiques", startDate: "2010", endDate: "2013", description: "Initiation aux arts visuels, histoire de l'art et pratique photographique." },
+  ],
+  "Ingénieure Data": [
+    { school: "CentraleSupélec", degree: "Diplôme d'ingénieur", field: "Data Science & IA", startDate: "2016", endDate: "2019", description: "Spécialisation en apprentissage automatique et ingénierie des données. Projet de fin d'études chez Airbus." },
+    { school: "Université Paris-Saclay", degree: "Licence", field: "Mathématiques & Informatique", startDate: "2013", endDate: "2016", description: "Double cursus mathématiques appliquées et informatique." },
+  ],
+}
+
+// ─── Services ────────────────────────────────────────────────────────────────
+
+const SERVICES_BY_PROFESSION: Record<string, Array<{
+  title: string; description: string; price: string
+}>> = {
+  "Designer UX/UI": [
+    { title: "Audit UX", description: "Analyse complète de votre interface, identification des points de friction et recommandations priorisées pour améliorer l'expérience utilisateur.", price: "1 500€" },
+    { title: "Design System", description: "Création d'un design system sur mesure avec composants, tokens et documentation complète. Livraison sous Figma et Storybook.", price: "3 500€" },
+    { title: "Prototypage Figma", description: "Conception de maquettes haute fidélité et prototypes interactifs pour valider vos idées avant développement.", price: "800€" },
+  ],
+  "Développeur Full-Stack": [
+    { title: "Développement web sur mesure", description: "Conception et développement d'applications web performantes avec Next.js, TypeScript et PostgreSQL. Du MVP à la production.", price: "3 000€+" },
+    { title: "Code review & audit", description: "Analyse approfondie de votre codebase : qualité, sécurité, performances et dette technique. Rapport détaillé inclus.", price: "500€" },
+    { title: "Consultation technique", description: "Accompagnement sur l'architecture, les choix technologiques, et la mise en place de bonnes pratiques pour votre équipe.", price: "250€/h" },
+  ],
+  "Consultante en stratégie": [
+    { title: "Stratégie & transformation", description: "Diagnostic stratégique, définition de la vision à 3 ans et feuille de route de transformation. Accompagnement sur-mesure.", price: "8 000€+" },
+    { title: "Formation management", description: "Formations certifiantes pour vos équipes de direction sur la prise de décision, le leadership et la gestion du changement.", price: "2 500€/jour" },
+    { title: "Audit organisationnel", description: "Analyse de votre organisation, identification des dysfonctionnements et plan d'actions prioritaires pour gagner en efficacité.", price: "5 000€" },
+  ],
+  "Photographe & Vidéaste": [
+    { title: "Shooting mode & beauté", description: "Séances photo professionnelles pour collections, lookbooks ou campagnes publicitaires. Studio ou extérieur, partout en France.", price: "1 500€" },
+    { title: "Reportage événementiel", description: "Couverture photo et vidéo de vos événements professionnels : conférences, lancements de produits, soirées d'entreprise.", price: "800€" },
+    { title: "Portrait corporate", description: "Séances portrait pour dirigeants, équipes et communications institutionnelles. Livraison sous 72h, retouches incluses.", price: "400€" },
   ],
 }
 
@@ -301,6 +388,10 @@ async function seed() {
     console.log(`✅ User créé : ${u.email}`)
 
     // Créer le portfolio
+    const sectionsOrder = u.hasServices
+      ? ["projects", "skills", "experience", "education", "services", "contact"]
+      : ["projects", "skills", "experience", "education", "contact"]
+
     const [portfolio] = await db.insert(schema.portfolios).values({
       userId: user.id,
       username: u.username,
@@ -308,9 +399,13 @@ async function seed() {
       themeColor: u.themeColor,
       font: "inter",
       sectionsVisible: {
-        projects: true, skills: true, experience: true, contact: true,
-        education: false, services: false,
-        order: ["projects", "skills", "experience", "contact"],
+        projects: true,
+        skills: true,
+        experience: true,
+        education: true,
+        services: u.hasServices,
+        contact: true,
+        order: sectionsOrder,
         titles: {},
       },
       isPublished: true,
@@ -333,6 +428,7 @@ async function seed() {
         portfolioId: portfolio.id,
         name: skills[i].name,
         level: skills[i].level,
+        category: skills[i].category ?? null,
         order: i,
       })
     }
@@ -347,6 +443,35 @@ async function seed() {
       })
     }
 
+    // Formations
+    const educationList = EDUCATION_BY_PROFESSION[u.profession] ?? []
+    for (let i = 0; i < educationList.length; i++) {
+      await db.insert(schema.education).values({
+        portfolioId: portfolio.id,
+        school: educationList[i].school,
+        degree: educationList[i].degree,
+        field: educationList[i].field,
+        startDate: educationList[i].startDate,
+        endDate: educationList[i].endDate,
+        description: educationList[i].description ?? null,
+        order: i,
+      })
+    }
+
+    // Services
+    if (u.hasServices) {
+      const servicesList = SERVICES_BY_PROFESSION[u.profession] ?? []
+      for (let i = 0; i < servicesList.length; i++) {
+        await db.insert(schema.services).values({
+          portfolioId: portfolio.id,
+          title: servicesList[i].title,
+          description: servicesList[i].description,
+          price: servicesList[i].price,
+          order: i,
+        })
+      }
+    }
+
     // Analytics (visites simulées)
     const visitCount = u.plan === "business" ? 120 : u.plan === "pro" ? 60 : 25
     const countries = ["France", "Belgique", "Suisse", "Canada", "Maroc", "Sénégal"]
@@ -359,23 +484,25 @@ async function seed() {
       })
     }
 
-    console.log(`   📁 Portfolio /${u.username} — ${projects.length} projets, ${skills.length} skills, ${experiences.length} expériences, ${visitCount} visites`)
+    const edu = EDUCATION_BY_PROFESSION[u.profession]?.length ?? 0
+    const svc = u.hasServices ? (SERVICES_BY_PROFESSION[u.profession]?.length ?? 0) : 0
+    console.log(`   📁 /${u.username} — ${projects.length} projets · ${skills.length} skills · ${experiences.length} expériences · ${edu} formations · ${svc} services · ${visitCount} visites`)
   }
 
   console.log("\n✨ Seed terminé !\n")
-  console.log("┌─────────────────────────────────────────────────────────────┐")
-  console.log("│  IDENTIFIANTS DE CONNEXION (mot de passe : Demo@1234)       │")
-  console.log("├─────────────────────────────────────────────────────────────┤")
-  console.log("│  sophie@portflow.demo  →  Creative  (Pro)                   │")
-  console.log("│  lucas@portflow.demo   →  Developer (Pro)                   │")
-  console.log("│  emma@portflow.demo    →  Business  (Business)              │")
-  console.log("│  theo@portflow.demo    →  Artist    (Free)                  │")
-  console.log("│  camille@portflow.demo →  Minimal   (Free)                  │")
-  console.log("│                                                              │")
-  console.log("│  Portfolios publics :                                        │")
-  console.log("│  /sophie-martin  /lucas-bernard  /emma-rousseau             │")
-  console.log("│  /theo-dupont    /camille-leroy                             │")
-  console.log("└─────────────────────────────────────────────────────────────┘")
+  console.log("┌──────────────────────────────────────────────────────────────┐")
+  console.log("│  IDENTIFIANTS DE CONNEXION (mot de passe : Demo@1234)        │")
+  console.log("├──────────────────────────────────────────────────────────────┤")
+  console.log("│  sophie@portflow.demo  →  Creative  (Pro)                    │")
+  console.log("│  lucas@portflow.demo   →  Developer (Pro)                    │")
+  console.log("│  emma@portflow.demo    →  Business  (Business)               │")
+  console.log("│  theo@portflow.demo    →  Artist    (Free)                   │")
+  console.log("│  camille@portflow.demo →  Minimal   (Free)                   │")
+  console.log("│                                                               │")
+  console.log("│  Portfolios publics :                                         │")
+  console.log("│  /sophie-martin  /lucas-bernard  /emma-rousseau              │")
+  console.log("│  /theo-dupont    /camille-leroy                              │")
+  console.log("└──────────────────────────────────────────────────────────────┘")
 
   await pool.end()
 }
