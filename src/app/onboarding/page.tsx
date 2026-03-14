@@ -9,27 +9,131 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-react"
+import Image from "next/image"
+import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const TEMPLATES = [
-  { id: "minimal",   name: "Minimal",     desc: "Épuré, typographique",   bg: "bg-white",                     accent: "bg-gray-200" },
-  { id: "creative",  name: "Créatif",     desc: "Couleurs, animations",   bg: "bg-gradient-to-br from-pink-50 to-purple-100", accent: "bg-purple-300" },
-  { id: "business",  name: "Business",    desc: "Professionnel, sérieux",  bg: "bg-gradient-to-br from-slate-100 to-blue-50",  accent: "bg-blue-300" },
-  { id: "developer", name: "Développeur", desc: "Terminal, dark mode",    bg: "bg-gray-900",                  accent: "bg-emerald-500" },
-  { id: "artist",    name: "Artiste",     desc: "Galerie visuelle",       bg: "bg-amber-50",                  accent: "bg-amber-300" },
+  { id: "minimal",   name: "Minimal",     desc: "Épuré, typographique" },
+  { id: "creative",  name: "Créatif",     desc: "Couleurs, animations" },
+  { id: "business",  name: "Business",    desc: "Professionnel, sérieux" },
+  { id: "developer", name: "Développeur", desc: "Terminal, dark mode" },
+  { id: "artist",    name: "Artiste",     desc: "Galerie visuelle" },
 ]
+
+function TemplatePreview({ id }: { id: string }) {
+  if (id === "minimal") return (
+    <div className="h-20 bg-white rounded-lg overflow-hidden">
+      <div className="px-3 pt-3 pb-2 border-b border-gray-100 flex items-center gap-1.5">
+        <div className="w-5 h-5 rounded-full bg-gray-200 shrink-0" />
+        <div className="space-y-0.5">
+          <div className="w-10 h-1 bg-gray-800 rounded" />
+          <div className="w-7 h-0.5 bg-gray-300 rounded" />
+        </div>
+        <div className="ml-auto flex gap-1.5">
+          <div className="w-4 h-0.5 bg-gray-200 rounded" />
+          <div className="w-4 h-0.5 bg-gray-200 rounded" />
+        </div>
+      </div>
+      <div className="px-3 pt-2 space-y-1">
+        <div className="w-full h-0.5 bg-gray-100 rounded" />
+        <div className="w-4/5 h-0.5 bg-gray-100 rounded" />
+        <div className="flex gap-1 mt-1.5">
+          <div className="w-6 h-1.5 bg-gray-100 rounded" />
+          <div className="w-5 h-1.5 bg-gray-100 rounded" />
+          <div className="w-7 h-1.5 bg-gray-100 rounded" />
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "creative") return (
+    <div className="h-20 rounded-lg overflow-hidden bg-linear-to-br from-violet-500 to-fuchsia-500 relative">
+      <div className="absolute top-0 right-0 w-10 h-10 bg-white/10 rounded-full -translate-y-3 translate-x-3" />
+      <div className="relative px-3 pt-3">
+        <div className="w-6 h-6 rounded-full bg-white/30 mb-1.5" />
+        <div className="w-12 h-1.5 bg-white/80 rounded mb-1" />
+        <div className="w-8 h-0.5 bg-white/40 rounded mb-2" />
+        <div className="flex gap-1">
+          <div className="px-1.5 py-0.5 bg-white/20 rounded-full">
+            <div className="w-4 h-0.5 bg-white/70 rounded" />
+          </div>
+          <div className="px-1.5 py-0.5 bg-white/20 rounded-full">
+            <div className="w-3 h-0.5 bg-white/70 rounded" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "business") return (
+    <div className="h-20 rounded-lg overflow-hidden">
+      <div className="h-8 bg-slate-900 px-2.5 flex items-center gap-1.5">
+        <div className="w-4 h-4 rounded-sm bg-blue-500/50 shrink-0" />
+        <div className="w-8 h-1 bg-white/60 rounded" />
+        <div className="ml-auto flex gap-2">
+          <div className="w-3 h-0.5 bg-white/30 rounded" />
+          <div className="w-3 h-0.5 bg-white/30 rounded" />
+          <div className="w-3 h-0.5 bg-white/30 rounded" />
+        </div>
+      </div>
+      <div className="bg-white px-2.5 pt-1.5 space-y-1">
+        <div className="w-16 h-1 bg-blue-600 rounded" />
+        <div className="w-full h-0.5 bg-gray-100 rounded" />
+        <div className="flex gap-1.5 mt-1">
+          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
+          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
+          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "developer") return (
+    <div className="h-20 bg-[#0d1117] rounded-lg overflow-hidden">
+      <div className="h-5 bg-[#161b22] border-b border-[#30363d] flex items-center px-2 gap-1">
+        <div className="w-1.5 h-1.5 rounded-full bg-red-500/60" />
+        <div className="w-1.5 h-1.5 rounded-full bg-yellow-500/60" />
+        <div className="w-1.5 h-1.5 rounded-full bg-green-500/60" />
+        <div className="ml-2 w-10 h-1 bg-[#30363d] rounded" />
+      </div>
+      <div className="px-2.5 pt-2 space-y-1.5">
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 bg-emerald-400 rounded-sm shrink-0" />
+          <div className="w-12 h-1 bg-emerald-400/70 rounded" />
+        </div>
+        <div className="w-20 h-0.5 bg-[#30363d] rounded" />
+        <div className="flex gap-1">
+          <div className="w-8 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
+          <div className="w-6 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
+          <div className="w-7 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
+        </div>
+      </div>
+    </div>
+  )
+  // artist
+  return (
+    <div className="h-20 bg-amber-50 rounded-lg overflow-hidden">
+      <div className="px-3 pt-2.5">
+        <div className="w-12 h-1.5 bg-amber-900/60 rounded mb-1" />
+        <div className="w-7 h-0.5 bg-amber-400/60 rounded mb-2" />
+        <div className="grid grid-cols-3 gap-0.5">
+          <div className="h-6 bg-amber-200 rounded-sm" />
+          <div className="h-6 bg-amber-300 rounded-sm" />
+          <div className="h-6 bg-amber-100 rounded-sm" />
+        </div>
+      </div>
+    </div>
+  )
+}
 
 const PRESET_COLORS = ["#4F46E5","#7C3AED","#DB2777","#DC2626","#EA580C","#16A34A","#0891B2","#374151"]
 const STEPS = ["Profil", "Compétences", "URL", "Template"]
 
 export default function OnboardingPage() {
   const router = useRouter()
-  const { update } = useSession()
+  const { data: session, update } = useSession()
   const [step, setStep] = useState(0)
   const [isPending, startTransition] = useTransition()
 
-  const [name, setName] = useState("")
+  const [name, setName] = useState(session?.user?.name ?? "")
   const [profession, setProfession] = useState("")
   const [bio, setBio] = useState("")
   const [skills, setSkills] = useState<{ name: string; level: number }[]>([])
@@ -40,12 +144,13 @@ export default function OnboardingPage() {
   const [themeColor, setThemeColor] = useState("#4F46E5")
 
   useEffect(() => {
-    if (!username || username.length < 3) { setUsernameStatus("idle"); return }
-    setUsernameStatus("checking")
+    const delay = username && username.length >= 3 ? 500 : 0
     const t = setTimeout(async () => {
+      if (!username || username.length < 3) { setUsernameStatus("idle"); return }
+      setUsernameStatus("checking")
       const r = await checkUsernameAvailability(username)
       setUsernameStatus(r.error ? "invalid" : r.available ? "available" : "taken")
-    }, 500)
+    }, delay)
     return () => clearTimeout(t)
   }, [username])
 
@@ -79,16 +184,15 @@ export default function OnboardingPage() {
                             linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
         }} />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-[120px] pointer-events-none"
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-125 h-125 rounded-full opacity-10 blur-[120px] pointer-events-none"
         style={{ background: "radial-gradient(circle, #6366f1, transparent)" }} />
 
       <div className="relative w-full max-w-lg">
         {/* Logo */}
-        <div className="flex items-center justify-center gap-2.5 mb-10">
-          <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)]">
-            <Zap className="w-4 h-4 text-white" />
+        <div className="flex items-center justify-center mb-10">
+          <div className="bg-white rounded-xl px-3 py-2 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+            <Image src="/portflow-logo.png" alt="Portflow" width={110} height={32} className="h-7 w-auto" />
           </div>
-          <span className="font-bold text-white text-lg">Portflow</span>
         </div>
 
         {/* Step indicators */}
@@ -128,7 +232,7 @@ export default function OnboardingPage() {
                   <p className="text-sm text-white/35 mt-1">La base de votre portfolio</p>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-white/40 text-xs">Nom complet *</Label>
+                  <Label className="text-white/40 text-xs">Nom d&apos;affichage *</Label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
                     className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                 </div>
@@ -166,7 +270,7 @@ export default function OnboardingPage() {
                     <Plus className="w-4 h-4 text-white" />
                   </button>
                 </div>
-                <div className="flex flex-wrap gap-2 min-h-[48px]">
+                <div className="flex flex-wrap gap-2 min-h-12">
                   {skills.length === 0 ? (
                     <p className="text-sm text-white/20 self-center">Aucune compétence ajoutée</p>
                   ) : skills.map((s, i) => (
@@ -222,11 +326,8 @@ export default function OnboardingPage() {
                         "p-3 rounded-xl border-2 text-left transition-all",
                         template === t.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20"
                       )}>
-                      <div className={cn("h-12 rounded-lg mb-2.5 overflow-hidden", t.bg)}>
-                        <div className="w-full h-full flex items-end justify-start p-2 gap-1">
-                          <div className={cn("w-8 h-1.5 rounded-full opacity-80", t.accent)} />
-                          <div className={cn("w-5 h-1.5 rounded-full opacity-50", t.accent)} />
-                        </div>
+                      <div className="mb-2.5">
+                        <TemplatePreview id={t.id} />
                       </div>
                       <p className="text-xs font-semibold text-white/80">{t.name}</p>
                       <p className="text-[10px] text-white/30 mt-0.5">{t.desc}</p>
