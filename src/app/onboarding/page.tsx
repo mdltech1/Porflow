@@ -9,8 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import Image from "next/image"
-import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X } from "lucide-react"
+import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const TEMPLATES = [
@@ -189,10 +188,11 @@ export default function OnboardingPage() {
 
       <div className="relative w-full max-w-lg">
         {/* Logo */}
-        <div className="flex items-center justify-center mb-10">
-          <div className="bg-white rounded-xl px-3 py-2 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
-            <Image src="/portflow-logo.png" alt="Portflow" width={110} height={32} className="h-7 w-auto" />
+        <div className="flex items-center justify-center gap-2.5 mb-10">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)]">
+            <Zap className="w-4 h-4 text-white" />
           </div>
+          <span className="font-bold text-white text-lg">Portflow</span>
         </div>
 
         {/* Step indicators */}
