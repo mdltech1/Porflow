@@ -3,8 +3,9 @@ import { Hero } from "@/components/landing/Hero"
 import { HowItWorks } from "@/components/landing/HowItWorks"
 import { TemplatesSection } from "@/components/landing/TemplatesSection"
 import { Pricing } from "@/components/landing/Pricing"
-import { Zap, ArrowRight, LayoutDashboard } from "lucide-react"
+import { Zap, ArrowRight } from "lucide-react"
 import { auth } from "@/auth"
+import { LandingUserNav } from "@/components/landing/LandingUserNav"
 
 export default async function LandingPage() {
   const session = await auth()
@@ -28,12 +29,7 @@ export default async function LandingPage() {
 
           <div className="flex items-center gap-3">
             {session?.user ? (
-              <Link href="/dashboard"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-gray-900 hover:bg-white/90 font-semibold text-sm transition-all"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                Dashboard
-              </Link>
+              <LandingUserNav />
             ) : (
               <>
                 <Link href="/login" className="text-sm text-white/50 hover:text-white transition-colors px-4 py-2">
