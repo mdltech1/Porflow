@@ -49,11 +49,18 @@ const SECTION_META: Record<string, { label: string; desc: string }> = {
 }
 
 const TEMPLATES = [
-  { id: "minimal",   name: "Minimal",    emoji: "✦", desc: "Épuré, typographique" },
-  { id: "creative",  name: "Créatif",    emoji: "✿", desc: "Couleurs, animations" },
-  { id: "business",  name: "Business",   emoji: "◈", desc: "Professionnel" },
-  { id: "developer", name: "Dev",        emoji: "</>", desc: "Sombre, moderne" },
-  { id: "artist",    name: "Artiste",    emoji: "◎", desc: "Galerie, cinéma" },
+  { id: "minimal",      name: "Minimal",     emoji: "✦",  desc: "Épuré, typographique" },
+  { id: "creative",     name: "Créatif",     emoji: "✿",  desc: "Couleurs, animations" },
+  { id: "business",     name: "Business",    emoji: "◈",  desc: "Professionnel" },
+  { id: "developer",    name: "Dev",         emoji: "</>", desc: "Sombre, moderne" },
+  { id: "artist",       name: "Artiste",     emoji: "◎",  desc: "Galerie, cinéma" },
+  { id: "consultant",   name: "Consultant",  emoji: "◇",  desc: "Services & CTA" },
+  { id: "founder",      name: "Founder",     emoji: "⬡",  desc: "Métriques, sombre" },
+  { id: "photographer", name: "Photographe", emoji: "⬤",  desc: "Galerie plein écran" },
+  { id: "academic",     name: "Académique",  emoji: "⊞",  desc: "Publications" },
+  { id: "video",        name: "Vidéaste",    emoji: "▶",  desc: "Réels & cinéma" },
+  { id: "designer",     name: "Designer",    emoji: "⊡",  desc: "Bento grid" },
+  { id: "agency",       name: "Agence",      emoji: "◉",  desc: "Éditorial" },
 ]
 
 const FONTS = [
