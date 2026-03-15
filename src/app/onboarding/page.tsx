@@ -13,11 +13,18 @@ import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-
 import { cn } from "@/lib/utils"
 
 const TEMPLATES = [
-  { id: "minimal",   name: "Minimal",     desc: "Épuré, typographique" },
-  { id: "creative",  name: "Créatif",     desc: "Couleurs, animations" },
-  { id: "business",  name: "Business",    desc: "Professionnel, sérieux" },
-  { id: "developer", name: "Développeur", desc: "Terminal, dark mode" },
-  { id: "artist",    name: "Artiste",     desc: "Galerie visuelle" },
+  { id: "minimal",      name: "Minimal",       desc: "Épuré, typographique" },
+  { id: "creative",     name: "Créatif",       desc: "Couleurs, animations" },
+  { id: "business",     name: "Business",      desc: "Professionnel, sérieux" },
+  { id: "developer",    name: "Développeur",   desc: "Terminal, dark mode" },
+  { id: "artist",       name: "Artiste",       desc: "Galerie visuelle" },
+  { id: "consultant",   name: "Consultant",    desc: "Services & CTA" },
+  { id: "founder",      name: "Founder",       desc: "Métriques, sombre" },
+  { id: "photographer", name: "Photographe",   desc: "Galerie plein écran" },
+  { id: "academic",     name: "Académique",    desc: "Publications, recherche" },
+  { id: "video",        name: "Vidéaste",      desc: "Réels, dark cinema" },
+  { id: "designer",     name: "Designer",      desc: "Bento, case studies" },
+  { id: "agency",       name: "Agence",        desc: "Éditorial, featured" },
 ]
 
 function TemplatePreview({ id }: { id: string }) {
@@ -107,8 +114,7 @@ function TemplatePreview({ id }: { id: string }) {
       </div>
     </div>
   )
-  // artist
-  return (
+  if (id === "artist") return (
     <div className="h-20 bg-amber-50 rounded-lg overflow-hidden">
       <div className="px-3 pt-2.5">
         <div className="w-12 h-1.5 bg-amber-900/60 rounded mb-1" />
@@ -117,6 +123,132 @@ function TemplatePreview({ id }: { id: string }) {
           <div className="h-6 bg-amber-200 rounded-sm" />
           <div className="h-6 bg-amber-300 rounded-sm" />
           <div className="h-6 bg-amber-100 rounded-sm" />
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "consultant") return (
+    <div className="h-20 bg-stone-50 rounded-lg overflow-hidden">
+      <div className="h-5 bg-white border-b border-stone-100 px-2 flex items-center justify-between">
+        <div className="w-8 h-1 bg-stone-800 rounded" />
+        <div className="w-6 h-2 bg-indigo-500 rounded-sm" />
+      </div>
+      <div className="px-2.5 pt-1.5 grid grid-cols-3 gap-1">
+        <div className="col-span-2 space-y-1">
+          <div className="w-full h-1 bg-stone-200 rounded" />
+          <div className="w-3/4 h-0.5 bg-stone-100 rounded" />
+        </div>
+        <div className="bg-indigo-50 border border-indigo-100 rounded p-1 flex items-center justify-center">
+          <div className="w-3 h-3 rounded-full bg-indigo-200" />
+        </div>
+      </div>
+      <div className="px-2.5 pt-1 flex gap-1">
+        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
+        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
+        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
+      </div>
+    </div>
+  )
+  if (id === "founder") return (
+    <div className="h-20 bg-[#080810] rounded-lg overflow-hidden relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-8 rounded-full opacity-20"
+        style={{ background: "radial-gradient(ellipse, #10B981, transparent)" }} />
+      <div className="px-2.5 pt-2.5 relative">
+        <div className="w-14 h-1.5 bg-white/70 rounded mb-1" />
+        <div className="w-8 h-0.5 bg-emerald-400/50 rounded mb-2" />
+        <div className="flex gap-1">
+          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
+          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
+          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "photographer") return (
+    <div className="h-20 bg-black rounded-lg overflow-hidden relative">
+      <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-0.5 p-1">
+        <div className="bg-zinc-800 rounded-sm row-span-2" />
+        <div className="bg-zinc-700 rounded-sm" />
+        <div className="bg-zinc-800 rounded-sm" />
+        <div className="bg-zinc-600 rounded-sm" />
+        <div className="bg-zinc-700 rounded-sm" />
+      </div>
+      <div className="absolute bottom-2 left-2">
+        <div className="w-8 h-0.5 bg-white/30 rounded" />
+      </div>
+    </div>
+  )
+  if (id === "academic") return (
+    <div className="h-20 bg-[#FAFAF8] rounded-lg overflow-hidden border border-stone-100">
+      <div className="h-6 bg-white border-b border-stone-100 px-2.5 flex items-center gap-1.5">
+        <div className="w-3 h-3 rounded-full bg-stone-200 shrink-0" />
+        <div className="w-10 h-1 bg-stone-700 rounded" />
+      </div>
+      <div className="px-2.5 pt-2 space-y-1.5">
+        <div className="flex items-start gap-1.5">
+          <div className="w-3 h-0.5 bg-stone-300 mt-0.5 shrink-0" />
+          <div className="flex-1 space-y-0.5">
+            <div className="w-full h-0.5 bg-stone-300 rounded" />
+            <div className="w-2/3 h-0.5 bg-stone-200 rounded" />
+          </div>
+        </div>
+        <div className="flex items-start gap-1.5">
+          <div className="w-3 h-0.5 bg-stone-300 mt-0.5 shrink-0" />
+          <div className="flex-1 space-y-0.5">
+            <div className="w-full h-0.5 bg-stone-300 rounded" />
+            <div className="w-3/4 h-0.5 bg-stone-200 rounded" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+  if (id === "video") return (
+    <div className="h-20 bg-[#0A0A0A] rounded-lg overflow-hidden relative">
+      <div className="h-5 border-b border-white/8 px-2 flex items-center gap-1.5">
+        <div className="w-0.5 h-3 bg-red-500 rounded-sm shrink-0" />
+        <div className="w-10 h-1 bg-white/50 rounded" />
+      </div>
+      <div className="p-2 grid grid-cols-2 gap-1.5">
+        <div className="h-7 bg-zinc-800 rounded relative overflow-hidden">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-3 h-3 rounded-full bg-white/20 flex items-center justify-center">
+              <div className="w-0 h-0 border-t-[3px] border-b-[3px] border-l-[5px] border-t-transparent border-b-transparent border-l-white/60 ml-0.5" />
+            </div>
+          </div>
+        </div>
+        <div className="h-7 bg-zinc-900 rounded" />
+      </div>
+    </div>
+  )
+  if (id === "designer") return (
+    <div className="h-20 bg-[#F7F7F5] rounded-lg overflow-hidden">
+      <div className="h-5 bg-white border-b border-black/5 px-2 flex items-center justify-between">
+        <div className="w-8 h-1 bg-black/70 rounded" />
+        <div className="w-5 h-2 bg-violet-500 rounded-sm" />
+      </div>
+      <div className="p-1.5 grid grid-cols-3 grid-rows-2 gap-1">
+        <div className="bg-white col-span-2 rounded-md border border-black/5" />
+        <div className="bg-violet-50 border border-violet-100 rounded-md" />
+        <div className="bg-white rounded-md border border-black/5" />
+        <div className="bg-white rounded-md border border-black/5" />
+        <div className="bg-white rounded-md border border-black/5" />
+      </div>
+    </div>
+  )
+  // agency
+  return (
+    <div className="h-20 bg-white rounded-lg overflow-hidden border border-black/8">
+      <div className="h-6 border-b border-black/6 px-2.5 flex items-center justify-between">
+        <div className="w-8 h-1 bg-black rounded" />
+        <div className="w-6 h-2 bg-black rounded-full" />
+      </div>
+      <div className="px-2.5 pt-2 space-y-1">
+        <div className="w-14 h-2 bg-black rounded" />
+        <div className="w-10 h-1 bg-black/20 rounded" />
+        <div className="flex gap-1 mt-1.5">
+          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
+          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
+          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
         </div>
       </div>
     </div>

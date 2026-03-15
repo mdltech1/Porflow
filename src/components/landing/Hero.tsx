@@ -31,9 +31,9 @@ export function Hero() {
       />
 
       {/* Glow orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full opacity-20 blur-[120px]"
+      <div className="absolute top-1/4 left-1/4 w-125 h-125 rounded-full opacity-20 blur-[120px]"
         style={{ background: "radial-gradient(circle, #6366f1, transparent)" }} />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-15 blur-[100px]"
+      <div className="absolute bottom-1/4 right-1/4 w-100 h-100 rounded-full opacity-15 blur-[100px]"
         style={{ background: "radial-gradient(circle, #8b5cf6, transparent)" }} />
 
       <div className="relative max-w-7xl mx-auto px-6 py-24 w-full">
@@ -102,12 +102,12 @@ export function Hero() {
             >
               <div className="flex -space-x-2">
                 {AVATARS.map((src, i) => (
-                  <img key={i} src={src} alt="" className="w-8 h-8 rounded-full border-2 border-[#0A0A0F] object-cover" />
+                  <img key={`${src}-${i}`} src={src} alt="" className="w-8 h-8 rounded-full border-2 border-[#0A0A0F] object-cover" />
                 ))}
               </div>
               <div>
                 <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
+                  {[1, 2, 3, 4, 5].map((num) => <Star key={`hero-star-${num}`} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
                 </div>
                 <p className="text-xs text-white/40 mt-0.5">+2 400 portfolios créés ce mois</p>
               </div>
@@ -115,10 +115,10 @@ export function Hero() {
           </div>
 
           {/* Right — Floating portfolio cards */}
-          <div className="relative h-[480px] hidden lg:block">
+          <div className="relative h-120 hidden lg:block">
             {FLOATING_CARDS.map((card, i) => (
               <motion.div
-                key={i}
+                key={`${card.label}-${i}`}
                 initial={{ opacity: 0, x: 60 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 + card.delay }}
