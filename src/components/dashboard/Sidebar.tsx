@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import {
   LayoutDashboard, User, FolderKanban, Palette,
   BarChart3, Settings, LogOut, ExternalLink, Zap, Sparkles, Briefcase,
-  GraduationCap, Package, Inbox, CreditCard, Crown,
+  GraduationCap, Package, Inbox, CreditCard, Crown, Shield,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -44,10 +44,11 @@ interface SidebarProps {
   user: { name?: string | null; email?: string | null; image?: string | null }
   username?: string
   plan?: string
+  role?: string
   unreadCount?: number
 }
 
-export function Sidebar({ user, username, plan, unreadCount = 0 }: SidebarProps) {
+export function Sidebar({ user, username, plan, role, unreadCount = 0 }: SidebarProps) {
   const pathname = usePathname()
 
   function NavLink({ href, label, icon: Icon, badge }: { href: string; label: string; icon: React.ElementType; badge?: boolean }) {
@@ -121,6 +122,17 @@ export function Sidebar({ user, username, plan, unreadCount = 0 }: SidebarProps)
           </Link>
         )}
 
+        {/* Lien Admin */}
+        {role === "admin" && (
+          <Link
+            href="/admin"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-indigo-400/60 hover:text-indigo-300 hover:bg-indigo-500/8 transition-all"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            Admin
+          </Link>
+        )}
+
         {/* Upgrade prompt pour Free */}
         {plan !== "pro" && (
           <Link
@@ -147,9 +159,11 @@ export function Sidebar({ user, username, plan, unreadCount = 0 }: SidebarProps)
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-white/80 truncate">{user.name}</p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              {plan === "pro"
-                ? <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide">Pro</span>
-                : <span className="text-[10px] text-white/30">Plan Gratuit</span>
+              {role === "admin"
+                ? <span className="flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide"><Shield className="w-2.5 h-2.5" />Admin</span>
+                : plan === "pro"
+                  ? <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide">Pro</span>
+                  : <span className="text-[10px] text-white/30">Plan Gratuit</span>
               }
             </div>
           </div>
