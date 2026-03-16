@@ -2,10 +2,11 @@
 
 import { auth } from "@/auth"
 import { db } from "@/db"
-import { projects, portfolios } from "@/db/schema"
+import { projects, portfolios, users } from "@/db/schema"
 import { eq, and } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { projectSchema } from "@/lib/validations/project"
+import { canAddProject } from "@/lib/plan-limits"
 
 function dbError(err: unknown): string {
   if (err instanceof Error) {
@@ -18,12 +19,16 @@ function dbError(err: unknown): string {
   return "Une erreur inattendue est survenue."
 }
 
-async function getPortfolio(userId: string) {
+async function getPortfolioWithPlan(userId: string) {
   const portfolio = await db.query.portfolios.findFirst({
     where: eq(portfolios.userId, userId),
   })
   if (!portfolio) throw new Error("Portfolio introuvable")
-  return portfolio
+  const user = await db.query.users.findFirst({
+    where: eq(users.id, userId),
+    columns: { plan: true },
+  })
+  return { portfolio, plan: user?.plan ?? "free" }
 }
 
 export async function createProjectAction(data: {
@@ -37,8 +42,12 @@ export async function createProjectAction(data: {
     const parsed = projectSchema.safeParse(data)
     if (!parsed.success) return { error: parsed.error.issues[0].message }
 
-    const portfolio = await getPortfolio(session.user.id)
+    const { portfolio, plan } = await getPortfolioWithPlan(session.user.id)
     const existing = await db.query.projects.findMany({ where: eq(projects.portfolioId, portfolio.id) })
+
+    if (!canAddProject(plan, existing.length)) {
+      return { error: "Limite du plan Gratuit atteinte (6 projets max). Passez à Pro pour en ajouter plus.", limitReached: true }
+    }
 
     await db.insert(projects).values({
       portfolioId: portfolio.id,
@@ -69,7 +78,7 @@ export async function updateProjectAction(
     const parsed = projectSchema.safeParse(data)
     if (!parsed.success) return { error: parsed.error.issues[0].message }
 
-    const portfolio = await getPortfolio(session.user.id)
+    const { portfolio } = await getPortfolioWithPlan(session.user.id)
 
     await db.update(projects).set({
       title: parsed.data.title,
@@ -92,7 +101,7 @@ export async function deleteProjectAction(id: string) {
     const session = await auth()
     if (!session?.user?.id) return { error: "Non authentifié" }
 
-    const portfolio = await getPortfolio(session.user.id)
+    const { portfolio } = await getPortfolioWithPlan(session.user.id)
 
     await db.delete(projects)
       .where(and(eq(projects.id, id), eq(projects.portfolioId, portfolio.id)))
@@ -110,7 +119,7 @@ export async function reorderProjectsAction(orderedIds: string[]) {
     const session = await auth()
     if (!session?.user?.id) return { error: "Non authentifié" }
 
-    const portfolio = await getPortfolio(session.user.id)
+    const { portfolio } = await getPortfolioWithPlan(session.user.id)
 
     await Promise.all(
       orderedIds.map((id, index) =>

@@ -6,6 +6,7 @@ import { users, portfolios, skills } from "@/db/schema"
 import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { profileSchema, usernameSchema } from "@/lib/validations/profile"
+import { canUseTemplate } from "@/lib/plan-limits"
 
 function dbError(err: unknown): string {
   if (err instanceof Error) {
@@ -137,6 +138,11 @@ export async function updatePortfolioDesign(data: {
       where: eq(portfolios.userId, userId),
     })
     if (!portfolio) return { error: "Portfolio introuvable" }
+
+    const user = await db.query.users.findFirst({ where: eq(users.id, userId), columns: { plan: true } })
+    if (!canUseTemplate(user?.plan ?? "free", data.template)) {
+      return { error: "Ce template est réservé au plan Pro.", planRequired: true }
+    }
 
     await db.update(portfolios).set({
       template: data.template,

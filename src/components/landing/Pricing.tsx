@@ -1,50 +1,39 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { Check, Zap } from "lucide-react"
+import { Check, Zap, Crown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const PLANS = [
-  {
-    name: "Gratuit",
-    price: "0€",
-    period: "pour toujours",
-    desc: "Pour démarrer sans risque",
-    cta: "Commencer gratuitement",
-    ctaHref: "/signup",
-    highlight: false,
-    features: [
-      "1 portfolio publié",
-      "5 templates premium",
-      "Analytics de base",
-      "URL portflow.site/username",
-      "Sous-domaine Portflow",
-    ],
-    missing: ["Domaine custom", "Analytics avancés", "Suppression branding"],
-  },
-  {
-    name: "Pro",
-    price: "9€",
-    period: "par mois",
-    desc: "Pour les professionnels sérieux",
-    cta: "Essayer Pro — 14 jours gratuits",
-    ctaHref: "/signup",
-    highlight: true,
-    badge: "Populaire",
-    features: [
-      "Portfolios illimités",
-      "5 templates premium",
-      "Analytics avancés",
-      "Domaine custom",
-      "Sans branding Portflow",
-      "Support prioritaire",
-    ],
-    missing: [],
-  },
+const FREE_FEATURES = [
+  "1 portfolio publié",
+  "2 templates (Minimal + Créatif)",
+  "6 projets · 8 compétences max",
+  "Vues totales uniquement",
+  "URL portflow.app/username",
+]
+
+const FREE_MISSING = [
+  "Domaine custom",
+  "Analytics avancés",
+  "Tous les templates",
+  "Suppression du branding",
+]
+
+const PRO_FEATURES = [
+  "Portfolios illimités",
+  "Tous les 12 templates premium",
+  "Projets & compétences illimités",
+  "Analytics complets (pays, appareils, sources)",
+  "Domaine custom",
+  "Sans branding Portflow",
+  "Support prioritaire",
 ]
 
 export function Pricing() {
+  const [interval, setInterval] = useState<"monthly" | "yearly">("yearly")
+
   return (
     <section id="pricing" className="bg-[#0A0A0F] py-28 border-t border-white/5">
       <div className="max-w-5xl mx-auto px-6">
@@ -52,7 +41,7 @@ export function Pricing() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <p className="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Tarifs</p>
           <h2 className="text-4xl sm:text-5xl font-bold text-white">
@@ -61,70 +50,132 @@ export function Pricing() {
           <p className="mt-4 text-white/40 max-w-md mx-auto">
             Commencez gratuitement. Passez à Pro quand vous êtes prêt.
           </p>
+
+          {/* Toggle */}
+          <div className="inline-flex items-center gap-1 bg-white/5 rounded-xl p-1 mt-8 border border-white/8">
+            <button
+              onClick={() => setInterval("monthly")}
+              className={cn(
+                "px-5 py-2 rounded-lg text-sm font-semibold transition-all",
+                interval === "monthly" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+              )}>
+              Mensuel
+            </button>
+            <button
+              onClick={() => setInterval("yearly")}
+              className={cn(
+                "px-5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2",
+                interval === "yearly" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+              )}>
+              Annuel
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">
+                -22%
+              </span>
+            </button>
+          </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          {PLANS.map((plan, i) => (
-            <motion.div
-              key={plan.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={cn(
-                "relative rounded-2xl p-7 border flex flex-col",
-                plan.highlight
-                  ? "bg-indigo-600/10 border-indigo-500/40 shadow-[0_0_40px_rgba(99,102,241,0.15)]"
-                  : "bg-white/3 border-white/8"
-              )}
-            >
-              {plan.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold shadow-lg">
-                    <Zap className="w-3 h-3" /> {plan.badge}
-                  </span>
-                </div>
-              )}
+        <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
 
-              <div className="mb-6">
-                <p className="text-sm font-semibold text-white/60">{plan.name}</p>
-                <div className="flex items-end gap-1.5 mt-1.5">
-                  <span className="text-4xl font-black text-white">{plan.price}</span>
-                  <span className="text-white/30 text-sm mb-1.5">{plan.period}</span>
-                </div>
-                <p className="text-xs text-white/30 mt-1">{plan.desc}</p>
+          {/* Free */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0 }}
+            className="relative rounded-2xl p-7 border border-white/8 bg-white/3 flex flex-col"
+          >
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Zap className="w-4 h-4 text-white/30" />
+                <p className="text-sm font-semibold text-white/50">Gratuit</p>
               </div>
+              <div className="flex items-end gap-1.5">
+                <span className="text-5xl font-black text-white">0€</span>
+                <span className="text-white/30 text-sm mb-2">pour toujours</span>
+              </div>
+              <p className="text-xs text-white/25 mt-1">Pour démarrer sans risque</p>
+            </div>
 
-              <ul className="space-y-2.5 mb-8 flex-1">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-white/60">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    {f}
-                  </li>
-                ))}
-                {plan.missing.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-white/20 line-through">
-                    <Check className="w-4 h-4 text-white/15 shrink-0 mt-0.5" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
+            <ul className="space-y-2.5 mb-4 flex-1">
+              {FREE_FEATURES.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-white/50">
+                  <Check className="w-4 h-4 text-white/25 shrink-0 mt-0.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <ul className="space-y-2 mb-8 pt-3 border-t border-white/5">
+              {FREE_MISSING.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-white/20 line-through">
+                  <Check className="w-4 h-4 text-white/10 shrink-0 mt-0.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
 
-              <Link href={plan.ctaHref}
-                className={cn(
-                  "w-full py-2.5 rounded-xl text-sm font-semibold text-center transition-all",
-                  plan.highlight
-                    ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)]"
-                    : "border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5"
-                )}>
-                {plan.cta}
-              </Link>
-            </motion.div>
-          ))}
+            <Link href="/signup"
+              className="w-full py-2.5 rounded-xl text-sm font-semibold text-center border border-white/10 text-white/50 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all">
+              Commencer gratuitement
+            </Link>
+          </motion.div>
+
+          {/* Pro */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="relative rounded-2xl p-7 border border-indigo-500/40 bg-indigo-600/8 flex flex-col shadow-[0_0_50px_rgba(99,102,241,0.12)]"
+          >
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-lg shadow-indigo-500/30">
+                <Crown className="w-3 h-3" /> Populaire
+              </span>
+            </div>
+
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Crown className="w-4 h-4 text-indigo-400" />
+                <p className="text-sm font-semibold text-indigo-300">Pro</p>
+              </div>
+              <div className="flex items-end gap-1.5">
+                <motion.span
+                  key={interval}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-5xl font-black text-white"
+                >
+                  {interval === "yearly" ? "7" : "9"}€
+                </motion.span>
+                <span className="text-white/30 text-sm mb-2">/mois</span>
+              </div>
+              {interval === "yearly"
+                ? <p className="text-xs text-emerald-400 mt-1">Facturé 84€/an · économisez 24€</p>
+                : <p className="text-xs text-white/25 mt-1">Sans engagement</p>
+              }
+            </div>
+
+            <ul className="space-y-2.5 mb-8 flex-1">
+              {PRO_FEATURES.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-white/70">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/signup"
+              className="w-full py-3 rounded-xl text-sm font-bold text-center bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all"
+            >
+              Essayer Pro — 14 jours gratuits
+            </Link>
+          </motion.div>
         </div>
 
         <p className="text-center text-white/20 text-xs mt-8">
-          Aucune carte bancaire requise pour le plan gratuit · Résiliable à tout moment
+          Aucune carte bancaire requise pour le plan gratuit · Résiliable à tout moment · Paiement sécurisé par Stripe
         </p>
       </div>
     </section>
