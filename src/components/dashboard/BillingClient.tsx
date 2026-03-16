@@ -2,15 +2,14 @@
 
 import { useState, useTransition } from "react"
 import { motion } from "framer-motion"
-import { createCheckoutSessionAction, createPortalSessionAction } from "@/actions/billing"
-import { Check, Zap, Crown, Loader2, CreditCard, Calendar, ArrowUpRight } from "lucide-react"
+import { createCheckoutSessionAction } from "@/actions/billing"
+import { Check, Zap, Crown, Loader2, Calendar, ArrowUpRight, AlertTriangle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface Props {
   plan: string
   planInterval: string | null
   periodEnd: string | null
-  hasSubscription: boolean
 }
 
 const PRO_FEATURES = [
@@ -38,25 +37,23 @@ const FREE_MISSING = [
   "Tous les templates",
 ]
 
-export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }: Props) {
+export function BillingClient({ plan, planInterval, periodEnd }: Props) {
   const [interval, setInterval] = useState<"monthly" | "yearly">("yearly")
   const [isPending, startTransition] = useTransition()
-  const [pendingAction, setPendingAction] = useState<"checkout" | "portal" | null>(null)
 
   const isPro = plan === "pro"
 
-  const periodEndDate = periodEnd
-    ? new Date(periodEnd).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
+  const expiresAt = periodEnd ? new Date(periodEnd) : null
+  const isExpiringSoon = expiresAt
+    ? (expiresAt.getTime() - Date.now()) < 7 * 24 * 60 * 60 * 1000
+    : false
+
+  const expiresAtFormatted = expiresAt
+    ? expiresAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
     : null
 
-  function handleCheckout() {
-    setPendingAction("checkout")
-    startTransition(() => createCheckoutSessionAction(interval))
-  }
-
-  function handlePortal() {
-    setPendingAction("portal")
-    startTransition(() => createPortalSessionAction())
+  function handleCheckout(selectedInterval?: "monthly" | "yearly") {
+    startTransition(() => createCheckoutSessionAction(selectedInterval ?? interval))
   }
 
   return (
@@ -81,10 +78,17 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
                   </span>
                 )}
               </p>
-              {isPro && periodEndDate && (
-                <p className="text-white/40 text-sm mt-0.5 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" />
-                  Prochain renouvellement le {periodEndDate}
+              {isPro && expiresAtFormatted && (
+                <p className={cn(
+                  "text-sm mt-0.5 flex items-center gap-1.5",
+                  isExpiringSoon ? "text-amber-400" : "text-white/40"
+                )}>
+                  {isExpiringSoon
+                    ? <AlertTriangle className="w-3.5 h-3.5" />
+                    : <Calendar className="w-3.5 h-3.5" />
+                  }
+                  {isExpiringSoon ? "Expire bientôt — " : "Expire le "}
+                  {expiresAtFormatted}
                 </p>
               )}
               {!isPro && (
@@ -92,14 +96,15 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
               )}
             </div>
           </div>
-          {isPro && hasSubscription && (
+
+          {isPro && isExpiringSoon && (
             <button
-              onClick={handlePortal}
+              onClick={() => handleCheckout((planInterval as "monthly" | "yearly") ?? "monthly")}
               disabled={isPending}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/60 text-sm font-medium hover:text-white hover:border-white/20 transition-all disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/30 transition-all disabled:opacity-50"
             >
-              {isPending && pendingAction === "portal" ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
-              Gérer l'abonnement
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUpRight className="w-4 h-4" />}
+              Renouveler
             </button>
           )}
         </div>
@@ -108,7 +113,6 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
       {/* ── Upgrade (si Free) ── */}
       {!isPro && (
         <div className="rounded-2xl border border-indigo-500/30 bg-indigo-600/5 overflow-hidden">
-          {/* Toggle mensuel / annuel */}
           <div className="px-7 pt-7 pb-5 border-b border-white/6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
@@ -138,7 +142,6 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
           </div>
 
           <div className="p-7 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Features */}
             <ul className="space-y-3">
               {PRO_FEATURES.map(f => (
                 <li key={f} className="flex items-center gap-2.5 text-sm text-white/70">
@@ -148,43 +151,64 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
               ))}
             </ul>
 
-            {/* Price + CTA */}
             <div className="flex flex-col items-start gap-6">
               <div>
                 <div className="flex items-end gap-1.5">
-                  <span className="text-6xl font-black text-white">
-                    {interval === "yearly" ? "7" : "9"}€
+                  <span className="text-5xl font-black text-white">
+                    {interval === "yearly" ? "55 000" : "5 900"}
                   </span>
-                  <span className="text-white/30 mb-2">/mois</span>
+                  <span className="text-white/30 mb-2 text-sm">
+                    FCFA/{interval === "yearly" ? "an" : "mois"}
+                  </span>
                 </div>
                 {interval === "yearly" && (
-                  <p className="text-white/30 text-sm">Facturé 84€/an · économisez 24€</p>
+                  <p className="text-white/30 text-sm">Soit 4 583 FCFA/mois · économisez 15 800 FCFA</p>
                 )}
                 {interval === "monthly" && (
-                  <p className="text-white/30 text-sm">Sans engagement · résiliable à tout moment</p>
+                  <p className="text-white/30 text-sm">Sans engagement · renouvelable chaque mois</p>
                 )}
               </div>
               <motion.button
-                onClick={handleCheckout}
+                onClick={() => handleCheckout()}
                 disabled={isPending}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base transition-colors disabled:opacity-60 shadow-[0_0_30px_rgba(99,102,241,0.3)]"
               >
-                {isPending && pendingAction === "checkout"
+                {isPending
                   ? <><Loader2 className="w-4 h-4 animate-spin" /> Redirection…</>
-                  : <><Crown className="w-4 h-4" /> Passer à Pro · {interval === "yearly" ? "7" : "9"}€/mois <ArrowUpRight className="w-4 h-4 ml-auto" /></>
+                  : <><Crown className="w-4 h-4" /> Passer à Pro · {interval === "yearly" ? "55 000" : "5 900"} FCFA <ArrowUpRight className="w-4 h-4 ml-auto" /></>
                 }
               </motion.button>
               <p className="text-white/20 text-xs text-center w-full">
-                Paiement sécurisé par Stripe · Annulable à tout moment
+                Paiement sécurisé · Wave · Orange Money · Carte bancaire
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* ── Plan actuel features ── */}
+      {/* ── Renouveler (si Pro, pas en expiration imminente) ── */}
+      {isPro && !isExpiringSoon && (
+        <div className="rounded-2xl border border-white/8 bg-white/3 p-5">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <p className="text-sm font-semibold text-white/60">Renouveler votre abonnement</p>
+              <p className="text-xs text-white/25 mt-0.5">Le plan Pro ne se renouvelle pas automatiquement</p>
+            </div>
+            <button
+              onClick={() => handleCheckout((planInterval as "monthly" | "yearly") ?? "monthly")}
+              disabled={isPending}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/60 text-sm font-medium hover:text-white hover:border-white/20 transition-all disabled:opacity-50"
+            >
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUpRight className="w-4 h-4" />}
+              Renouveler
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Features du plan actuel ── */}
       <div className="rounded-2xl border border-white/8 bg-white/3 p-6">
         <p className="text-sm font-semibold text-white/50 uppercase tracking-widest mb-5">
           Ce qui est inclus dans votre plan
