@@ -18,8 +18,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     getPortfolioByUserId(session.user.id),
   ])
 
-  // Redirection vers onboarding si pas encore complété (source de vérité = DB)
-  if (!dbUser?.onboardingCompleted) {
+  // Redirection vers onboarding si pas encore complété (les admins sont exemptés)
+  if (!dbUser?.onboardingCompleted && dbUser?.role !== "admin") {
     redirect("/onboarding")
   }
 
