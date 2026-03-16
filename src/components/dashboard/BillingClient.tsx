@@ -99,7 +99,7 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
               className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/60 text-sm font-medium hover:text-white hover:border-white/20 transition-all disabled:opacity-50"
             >
               {isPending && pendingAction === "portal" ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
-              Gérer l'abonnement
+              Gérer l&apos;abonnement
             </button>
           )}
         </div>
@@ -157,11 +157,16 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
                   </span>
                   <span className="text-white/30 mb-2">/mois</span>
                 </div>
-                {interval === "yearly" && (
-                  <p className="text-white/30 text-sm">Facturé 84€/an · économisez 24€</p>
-                )}
-                {interval === "monthly" && (
-                  <p className="text-white/30 text-sm">Sans engagement · résiliable à tout moment</p>
+                {interval === "yearly" ? (
+                  <div className="mt-1 space-y-0.5">
+                    <p className="text-emerald-400 text-sm font-semibold">Facturé 84€ en une fois par an</p>
+                    <p className="text-white/30 text-xs">Économisez 24€ par rapport au mensuel</p>
+                  </div>
+                ) : (
+                  <div className="mt-1 space-y-0.5">
+                    <p className="text-white/40 text-sm font-semibold">Facturé 9€ chaque mois</p>
+                    <p className="text-white/30 text-xs">Sans engagement · résiliable à tout moment</p>
+                  </div>
                 )}
               </div>
               <motion.button
@@ -177,7 +182,7 @@ export function BillingClient({ plan, planInterval, periodEnd, hasSubscription }
                 }
               </motion.button>
               <p className="text-white/20 text-xs text-center w-full">
-                Paiement sécurisé par Stripe · Annulable à tout moment
+                Paiement sécurisé par PayDunya (Wave, Orange Money) · Annulable à tout moment
               </p>
             </div>
           </div>

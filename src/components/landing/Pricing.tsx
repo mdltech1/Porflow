@@ -150,10 +150,17 @@ export function Pricing() {
                 </motion.span>
                 <span className="text-white/30 text-sm mb-2">/mois</span>
               </div>
-              {interval === "yearly"
-                ? <p className="text-xs text-emerald-400 mt-1">Facturé 84€/an · économisez 24€</p>
-                : <p className="text-xs text-white/25 mt-1">Sans engagement</p>
-              }
+              {interval === "yearly" ? (
+                <div className="mt-1 space-y-0.5">
+                  <p className="text-xs text-emerald-400 font-semibold">Facturé 84€ en une fois par an</p>
+                  <p className="text-xs text-white/25">Économisez 24€ par rapport au mensuel</p>
+                </div>
+              ) : (
+                <div className="mt-1 space-y-0.5">
+                  <p className="text-xs text-white/40 font-semibold">Facturé 9€ chaque mois</p>
+                  <p className="text-xs text-white/25">Sans engagement · résiliable à tout moment</p>
+                </div>
+              )}
             </div>
 
             <ul className="space-y-2.5 mb-8 flex-1">
@@ -166,7 +173,7 @@ export function Pricing() {
             </ul>
 
             <Link
-              href="/signup"
+              href="/dashboard/billing"
               className="w-full py-3 rounded-xl text-sm font-bold text-center bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all"
             >
               Essayer Pro — 14 jours gratuits
@@ -175,7 +182,7 @@ export function Pricing() {
         </div>
 
         <p className="text-center text-white/20 text-xs mt-8">
-          Aucune carte bancaire requise pour le plan gratuit · Résiliable à tout moment · Paiement sécurisé par Stripe
+          Aucune carte requise pour le plan gratuit · Résiliable à tout moment · Paiement sécurisé par PayDunya (Wave, Orange Money)
         </p>
       </div>
     </section>
