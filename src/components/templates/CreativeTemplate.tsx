@@ -561,7 +561,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           </motion.p>
 
           {/* Masked text reveal */}
-          <div>
+          <div className="overflow-hidden">
             {words.map((word, i) => (
               <div key={`${word}-${i}`} className="overflow-hidden">
                 <motion.div
@@ -572,7 +572,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                   <span
                     className={cn(
                       syne.className,
-                      "block text-[clamp(2rem,10vw,8rem)] font-extrabold leading-[0.92] tracking-tighter"
+                      "block text-[clamp(1.75rem,7vw,8rem)] font-extrabold leading-[0.92] tracking-tighter break-words"
                     )}
                   >
                     {i === 0 ? (

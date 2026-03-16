@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getFullPortfolioData(username)
   if (!data || !data.portfolio.isPublished) return {}
 
-  const { user, portfolio } = data
+  const { user } = data
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
 
   return {
@@ -69,8 +69,33 @@ export default async function PublicPortfolioPage({ params }: Props) {
     void trackVisit(data.portfolio.id, ip, country, userAgent)
   }
 
+  const showBranding = data.user.plan !== "pro"
+
   return (
     <div className="relative">
+      {showBranding && (
+        <Link
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/75 backdrop-blur-md border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-all shadow-lg"
+        >
+          <span className="text-white/40">Créé avec</span>
+          <span className="flex items-center gap-1.5">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="8" fill="url(#pg)"/>
+              <path d="M18.5 6L11 18h6.5L13.5 26L22 14h-6.5L18.5 6Z" fill="white"/>
+              <defs>
+                <linearGradient id="pg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#7C3AED"/>
+                  <stop offset="1" stopColor="#4F46E5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span className="text-white font-bold tracking-tight">Portflow</span>
+          </span>
+        </Link>
+      )}
       {isOwner && (
         <div className={`sticky top-0 z-50 border-b backdrop-blur ${data.portfolio.isPublished ? "bg-black/60 border-white/10" : "bg-amber-500/10 border-amber-500/20"}`}>
           <div className="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
