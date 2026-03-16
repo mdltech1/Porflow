@@ -24,7 +24,12 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash"),
   bio: text("bio"),
   profession: text("profession"),
-  plan: text("plan").notNull().default("free"), // free | pro | business
+  plan: text("plan").notNull().default("free"), // free | pro
+  planInterval: text("plan_interval"), // monthly | yearly | null
+  stripeCustomerId: text("stripe_customer_id").unique(),
+  stripeSubscriptionId: text("stripe_subscription_id").unique(),
+  stripePriceId: text("stripe_price_id"),
+  stripeCurrentPeriodEnd: timestamp("stripe_current_period_end", { mode: "date" }),
   role: text("role").notNull().default("user"), // user | admin
   onboardingCompleted: boolean("onboarding_completed").notNull().default(false),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),

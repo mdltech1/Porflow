@@ -45,6 +45,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Ingénieure Data & ML", bio: "Je transforme les données en insights actionnables. Spécialisée en machine learning et pipelines de données à grande échelle.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
+      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
+      stripePriceId: null, stripeCurrentPeriodEnd: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "minimal", themeColor: "#7C3AED" },
     projects: [
@@ -75,6 +77,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Designer UX/UI", bio: "Je transforme des idées complexes en interfaces élégantes. 5 ans d'expérience dans le digital.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
+      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
+      stripePriceId: null, stripeCurrentPeriodEnd: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "creative", themeColor: "#DB2777" },
     projects: [
@@ -104,6 +108,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Consultante en stratégie", bio: "Senior consultant avec 8 ans d'expérience en transformation digitale. Anciennement chez McKinsey.",
       emailVerified: null, passwordHash: null, plan: "business", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
+      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
+      stripePriceId: null, stripeCurrentPeriodEnd: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "business", themeColor: "#1D4ED8" },
     projects: [
@@ -132,6 +138,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Développeur Full-Stack", bio: "Passionné par React, Node.js et les architectures cloud. Je construis des applications web performantes et scalables.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
+      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
+      stripePriceId: null, stripeCurrentPeriodEnd: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "developer", themeColor: "#10B981" },
     projects: [
@@ -162,6 +170,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Photographe & Vidéaste", bio: "Photographie de mode et publicité basé à Paris. Mes travaux ont été publiés dans Vogue, Elle et Marie Claire.",
       emailVerified: null, passwordHash: null, plan: "free", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
+      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
+      stripePriceId: null, stripeCurrentPeriodEnd: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "artist", themeColor: "#F59E0B" },
     projects: [

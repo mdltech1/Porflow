@@ -55,7 +55,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
         >
           <div>
             <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Projets sélectionnés</p>
-            <h2 className={cn(syne.className, "text-5xl md:text-6xl font-extrabold tracking-tight text-white")}>
+            <h2 className={cn(syne.className, "text-3xl md:text-6xl font-extrabold tracking-tight text-white")}>
               {sectionTitle("projects")}
             </h2>
           </div>
@@ -293,7 +293,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Expertise</p>
-          <h2 className={cn(syne.className, "text-5xl font-extrabold text-white mb-14")}>
+          <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("skills")}
           </h2>
         </motion.div>
@@ -313,7 +313,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Parcours</p>
-          <h2 className={cn(syne.className, "text-5xl font-extrabold text-white mb-14")}>
+          <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("experience")}
           </h2>
         </motion.div>
@@ -361,7 +361,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Académique</p>
-          <h2 className={cn(syne.className, "text-5xl font-extrabold text-white mb-14")}>
+          <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("education")}
           </h2>
         </motion.div>
@@ -408,7 +408,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Prestations</p>
-          <h2 className={cn(syne.className, "text-5xl font-extrabold text-white mb-14")}>
+          <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("services")}
           </h2>
         </motion.div>
@@ -455,7 +455,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Contact</p>
-          <h2 className={cn(syne.className, "text-5xl font-extrabold text-white mb-14")}>
+          <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             Travaillons <span style={{ color: primary }}>ensemble</span>
           </h2>
         </motion.div>
@@ -572,7 +572,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                   <span
                     className={cn(
                       syne.className,
-                      "block text-[clamp(3rem,10vw,8rem)] font-extrabold leading-[0.88] tracking-tighter"
+                      "block text-[clamp(2rem,10vw,8rem)] font-extrabold leading-[0.92] tracking-tighter"
                     )}
                   >
                     {i === 0 ? (
