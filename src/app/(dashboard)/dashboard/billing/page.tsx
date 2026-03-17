@@ -14,7 +14,6 @@ export default async function BillingPage() {
       plan: users.plan,
       planInterval: users.planInterval,
       stripeCurrentPeriodEnd: users.stripeCurrentPeriodEnd,
-      stripeSubscriptionId: users.stripeSubscriptionId,
     })
     .from(users)
     .where(eq(users.id, session.user.id))
@@ -22,6 +21,15 @@ export default async function BillingPage() {
     .then(r => r[0])
 
   if (!user) redirect("/login")
+
+  // Rétrograder automatiquement si le plan Pro a expiré
+  if (user.plan === "pro" && user.stripeCurrentPeriodEnd && user.stripeCurrentPeriodEnd < new Date()) {
+    await db.update(users)
+      .set({ plan: "free", planInterval: null })
+      .where(eq(users.id, session.user.id))
+    user.plan = "free"
+    user.planInterval = null
+  }
 
   return (
     <div className="space-y-8">
@@ -33,7 +41,6 @@ export default async function BillingPage() {
         plan={user.plan}
         planInterval={user.planInterval}
         periodEnd={user.stripeCurrentPeriodEnd?.toISOString() ?? null}
-        hasSubscription={!!user.stripeSubscriptionId}
       />
     </div>
   )
