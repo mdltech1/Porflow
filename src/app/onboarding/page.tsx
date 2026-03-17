@@ -249,11 +249,12 @@ export default function OnboardingPage() {
                       const isSelected = template === t.id
                       return (
                         <button key={t.id}
-                          onClick={() => { if (!isLocked) setTemplate(t.id) }}
+                          onClick={() => setTemplate(t.id)}
+                          disabled={isLocked}
                           className={cn(
                             "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all border",
                             isLocked
-                              ? "border-transparent text-white/20 cursor-not-allowed opacity-50"
+                              ? "border-transparent text-white/20 cursor-not-allowed opacity-50 pointer-events-none"
                               : isSelected
                                 ? "bg-white/8 border-white/15 text-white"
                                 : "border-transparent text-white/40 hover:text-white/70 hover:bg-white/4"
