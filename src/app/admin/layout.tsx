@@ -19,8 +19,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           image: session.user.image,
         }}
       />
-      <div className="ml-64 min-h-screen">
-        <main className="p-8 max-w-6xl">
+      <div className="md:ml-64 min-h-screen">
+        <main className="pt-14 md:pt-0 p-4 sm:p-6 md:p-8 max-w-6xl">
           {children}
         </main>
       </div>

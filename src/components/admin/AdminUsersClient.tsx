@@ -159,7 +159,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
 
       {/* KPIs */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
-        className="grid grid-cols-4 gap-3">
+        className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           { label: "Total",    value: users.length,                                      color: "text-white" },
           { label: "Gratuit",  value: users.filter(u => u.plan === "free").length,       color: "text-white/60" },

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["pg", "bcryptjs"],
+  serverExternalPackages: ["pg", "bcryptjs", "@react-pdf/renderer"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**" },

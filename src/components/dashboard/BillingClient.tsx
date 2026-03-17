@@ -12,14 +12,15 @@ interface Props {
   readonly periodEnd: string | null
 }
 
-const PRO_FEATURES = [
-  "Portfolios illimités",
-  "Tous les 12 templates premium",
-  "Projets & compétences illimités",
-  "Analytics complets (pays, appareils, sources)",
-  "Domaine custom",
-  "Sans branding Portflow",
-  "Support prioritaire",
+const PRO_FEATURES: { label: string; soon?: boolean }[] = [
+  { label: "Portfolios illimités" },
+  { label: "Tous les 12 templates premium" },
+  { label: "Projets & compétences illimités" },
+  { label: "Analytics complets (pays, appareils, sources)" },
+  { label: "Export CV PDF" },
+  { label: "Domaine custom", soon: true },
+  { label: "Sans branding Portflow" },
+  { label: "Support prioritaire" },
 ]
 
 const FREE_FEATURES = [
@@ -30,11 +31,11 @@ const FREE_FEATURES = [
   "URL portflow.app/username",
 ]
 
-const FREE_MISSING = [
-  "Domaine custom",
-  "Analytics avancés",
-  "Suppression du branding",
-  "Tous les templates",
+const FREE_MISSING: { label: string; soon?: boolean }[] = [
+  { label: "Domaine custom", soon: true },
+  { label: "Analytics avancés" },
+  { label: "Suppression du branding" },
+  { label: "Tous les templates" },
 ]
 
 export function BillingClient({ plan, planInterval, periodEnd }: Props) {
@@ -201,9 +202,10 @@ function UpgradeCard({
       <div className="p-7 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <ul className="space-y-3">
           {PRO_FEATURES.map(f => (
-            <li key={f} className="flex items-center gap-2.5 text-sm text-white/70">
+            <li key={f.label} className="flex items-center gap-2.5 text-sm text-white/70">
               <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-              {f}
+              {f.label}
+              {f.soon && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 ml-1">Bientôt</span>}
             </li>
           ))}
         </ul>
@@ -276,9 +278,10 @@ function FeaturesCard({ isPro }: { readonly isPro: boolean }) {
       {isPro ? (
         <ul className="space-y-2.5">
           {PRO_FEATURES.map(f => (
-            <li key={f} className="flex items-center gap-2.5 text-sm text-white/70">
+            <li key={f.label} className="flex items-center gap-2.5 text-sm text-white/70">
               <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-              {f}
+              {f.label}
+              {f.soon && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 ml-1">Bientôt</span>}
             </li>
           ))}
         </ul>
@@ -294,9 +297,10 @@ function FeaturesCard({ isPro }: { readonly isPro: boolean }) {
           </ul>
           <ul className="space-y-2.5 pt-4 border-t border-white/6">
             {FREE_MISSING.map(f => (
-              <li key={f} className="flex items-center gap-2.5 text-sm text-white/20 line-through">
+              <li key={f.label} className="flex items-center gap-2.5 text-sm text-white/20 line-through">
                 <Check className="w-4 h-4 text-white/10 shrink-0" />
-                {f}
+                {f.label}
+                {f.soon && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-500/40 ml-1 no-underline">Bientôt</span>}
               </li>
             ))}
           </ul>

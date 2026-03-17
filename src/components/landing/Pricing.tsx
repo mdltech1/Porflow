@@ -21,14 +21,15 @@ const FREE_MISSING = [
   "Suppression du branding",
 ]
 
-const PRO_FEATURES = [
-  "Portfolios illimités",
-  "Tous les 12 templates premium",
-  "Projets & compétences illimités",
-  "Analytics complets (pays, appareils, sources)",
-  "Domaine custom",
-  "Sans branding Portflow",
-  "Support prioritaire",
+const PRO_FEATURES: { label: string; soon?: boolean }[] = [
+  { label: "Portfolios illimités" },
+  { label: "Tous les 12 templates premium" },
+  { label: "Projets & compétences illimités" },
+  { label: "Analytics complets (pays, appareils, sources)" },
+  { label: "Export CV PDF" },
+  { label: "Domaine custom", soon: true },
+  { label: "Sans branding Portflow" },
+  { label: "Support prioritaire" },
 ]
 
 export function Pricing() {
@@ -165,9 +166,10 @@ export function Pricing() {
 
             <ul className="space-y-2.5 mb-8 flex-1">
               {PRO_FEATURES.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-sm text-white/70">
+                <li key={f.label} className="flex items-center gap-2.5 text-sm text-white/70">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  {f}
+                  {f.label}
+                  {f.soon && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 ml-1">Bientôt</span>}
                 </li>
               ))}
             </ul>
