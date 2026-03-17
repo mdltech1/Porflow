@@ -9,8 +9,11 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-react"
+import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap, Lock, Crown } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { FREE_TEMPLATES } from "@/lib/plan-limits"
+import { PortfolioTemplate } from "@/components/templates"
+import { DEMO_DATA } from "@/lib/template-demo-data"
 
 const TEMPLATES = [
   { id: "minimal",      name: "Minimal",       desc: "Épuré, typographique" },
@@ -27,229 +30,14 @@ const TEMPLATES = [
   { id: "agency",       name: "Agence",        desc: "Éditorial, featured" },
 ]
 
-function TemplatePreview({ id }: { id: string }) {
-  if (id === "minimal") return (
-    <div className="h-20 bg-white rounded-lg overflow-hidden">
-      <div className="px-3 pt-3 pb-2 border-b border-gray-100 flex items-center gap-1.5">
-        <div className="w-5 h-5 rounded-full bg-gray-200 shrink-0" />
-        <div className="space-y-0.5">
-          <div className="w-10 h-1 bg-gray-800 rounded" />
-          <div className="w-7 h-0.5 bg-gray-300 rounded" />
-        </div>
-        <div className="ml-auto flex gap-1.5">
-          <div className="w-4 h-0.5 bg-gray-200 rounded" />
-          <div className="w-4 h-0.5 bg-gray-200 rounded" />
-        </div>
-      </div>
-      <div className="px-3 pt-2 space-y-1">
-        <div className="w-full h-0.5 bg-gray-100 rounded" />
-        <div className="w-4/5 h-0.5 bg-gray-100 rounded" />
-        <div className="flex gap-1 mt-1.5">
-          <div className="w-6 h-1.5 bg-gray-100 rounded" />
-          <div className="w-5 h-1.5 bg-gray-100 rounded" />
-          <div className="w-7 h-1.5 bg-gray-100 rounded" />
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "creative") return (
-    <div className="h-20 rounded-lg overflow-hidden bg-linear-to-br from-violet-500 to-fuchsia-500 relative">
-      <div className="absolute top-0 right-0 w-10 h-10 bg-white/10 rounded-full -translate-y-3 translate-x-3" />
-      <div className="relative px-3 pt-3">
-        <div className="w-6 h-6 rounded-full bg-white/30 mb-1.5" />
-        <div className="w-12 h-1.5 bg-white/80 rounded mb-1" />
-        <div className="w-8 h-0.5 bg-white/40 rounded mb-2" />
-        <div className="flex gap-1">
-          <div className="px-1.5 py-0.5 bg-white/20 rounded-full">
-            <div className="w-4 h-0.5 bg-white/70 rounded" />
-          </div>
-          <div className="px-1.5 py-0.5 bg-white/20 rounded-full">
-            <div className="w-3 h-0.5 bg-white/70 rounded" />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "business") return (
-    <div className="h-20 rounded-lg overflow-hidden">
-      <div className="h-8 bg-slate-900 px-2.5 flex items-center gap-1.5">
-        <div className="w-4 h-4 rounded-sm bg-blue-500/50 shrink-0" />
-        <div className="w-8 h-1 bg-white/60 rounded" />
-        <div className="ml-auto flex gap-2">
-          <div className="w-3 h-0.5 bg-white/30 rounded" />
-          <div className="w-3 h-0.5 bg-white/30 rounded" />
-          <div className="w-3 h-0.5 bg-white/30 rounded" />
-        </div>
-      </div>
-      <div className="bg-white px-2.5 pt-1.5 space-y-1">
-        <div className="w-16 h-1 bg-blue-600 rounded" />
-        <div className="w-full h-0.5 bg-gray-100 rounded" />
-        <div className="flex gap-1.5 mt-1">
-          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
-          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
-          <div className="flex-1 h-4 bg-blue-50 border border-blue-100 rounded" />
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "developer") return (
-    <div className="h-20 bg-[#0d1117] rounded-lg overflow-hidden">
-      <div className="h-5 bg-[#161b22] border-b border-[#30363d] flex items-center px-2 gap-1">
-        <div className="w-1.5 h-1.5 rounded-full bg-red-500/60" />
-        <div className="w-1.5 h-1.5 rounded-full bg-yellow-500/60" />
-        <div className="w-1.5 h-1.5 rounded-full bg-green-500/60" />
-        <div className="ml-2 w-10 h-1 bg-[#30363d] rounded" />
-      </div>
-      <div className="px-2.5 pt-2 space-y-1.5">
-        <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 bg-emerald-400 rounded-sm shrink-0" />
-          <div className="w-12 h-1 bg-emerald-400/70 rounded" />
-        </div>
-        <div className="w-20 h-0.5 bg-[#30363d] rounded" />
-        <div className="flex gap-1">
-          <div className="w-8 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
-          <div className="w-6 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
-          <div className="w-7 h-2 bg-emerald-500/15 border border-emerald-500/30 rounded" />
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "artist") return (
-    <div className="h-20 bg-amber-50 rounded-lg overflow-hidden">
-      <div className="px-3 pt-2.5">
-        <div className="w-12 h-1.5 bg-amber-900/60 rounded mb-1" />
-        <div className="w-7 h-0.5 bg-amber-400/60 rounded mb-2" />
-        <div className="grid grid-cols-3 gap-0.5">
-          <div className="h-6 bg-amber-200 rounded-sm" />
-          <div className="h-6 bg-amber-300 rounded-sm" />
-          <div className="h-6 bg-amber-100 rounded-sm" />
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "consultant") return (
-    <div className="h-20 bg-stone-50 rounded-lg overflow-hidden">
-      <div className="h-5 bg-white border-b border-stone-100 px-2 flex items-center justify-between">
-        <div className="w-8 h-1 bg-stone-800 rounded" />
-        <div className="w-6 h-2 bg-indigo-500 rounded-sm" />
-      </div>
-      <div className="px-2.5 pt-1.5 grid grid-cols-3 gap-1">
-        <div className="col-span-2 space-y-1">
-          <div className="w-full h-1 bg-stone-200 rounded" />
-          <div className="w-3/4 h-0.5 bg-stone-100 rounded" />
-        </div>
-        <div className="bg-indigo-50 border border-indigo-100 rounded p-1 flex items-center justify-center">
-          <div className="w-3 h-3 rounded-full bg-indigo-200" />
-        </div>
-      </div>
-      <div className="px-2.5 pt-1 flex gap-1">
-        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
-        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
-        <div className="flex-1 h-4 bg-white border border-stone-100 rounded" />
-      </div>
-    </div>
-  )
-  if (id === "founder") return (
-    <div className="h-20 bg-[#080810] rounded-lg overflow-hidden relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-8 rounded-full opacity-20"
-        style={{ background: "radial-gradient(ellipse, #10B981, transparent)" }} />
-      <div className="px-2.5 pt-2.5 relative">
-        <div className="w-14 h-1.5 bg-white/70 rounded mb-1" />
-        <div className="w-8 h-0.5 bg-emerald-400/50 rounded mb-2" />
-        <div className="flex gap-1">
-          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
-          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
-          <div className="flex-1 h-5 bg-white/4 border border-white/8 rounded-md" />
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "photographer") return (
-    <div className="h-20 bg-black rounded-lg overflow-hidden relative">
-      <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-0.5 p-1">
-        <div className="bg-zinc-800 rounded-sm row-span-2" />
-        <div className="bg-zinc-700 rounded-sm" />
-        <div className="bg-zinc-800 rounded-sm" />
-        <div className="bg-zinc-600 rounded-sm" />
-        <div className="bg-zinc-700 rounded-sm" />
-      </div>
-      <div className="absolute bottom-2 left-2">
-        <div className="w-8 h-0.5 bg-white/30 rounded" />
-      </div>
-    </div>
-  )
-  if (id === "academic") return (
-    <div className="h-20 bg-[#FAFAF8] rounded-lg overflow-hidden border border-stone-100">
-      <div className="h-6 bg-white border-b border-stone-100 px-2.5 flex items-center gap-1.5">
-        <div className="w-3 h-3 rounded-full bg-stone-200 shrink-0" />
-        <div className="w-10 h-1 bg-stone-700 rounded" />
-      </div>
-      <div className="px-2.5 pt-2 space-y-1.5">
-        <div className="flex items-start gap-1.5">
-          <div className="w-3 h-0.5 bg-stone-300 mt-0.5 shrink-0" />
-          <div className="flex-1 space-y-0.5">
-            <div className="w-full h-0.5 bg-stone-300 rounded" />
-            <div className="w-2/3 h-0.5 bg-stone-200 rounded" />
-          </div>
-        </div>
-        <div className="flex items-start gap-1.5">
-          <div className="w-3 h-0.5 bg-stone-300 mt-0.5 shrink-0" />
-          <div className="flex-1 space-y-0.5">
-            <div className="w-full h-0.5 bg-stone-300 rounded" />
-            <div className="w-3/4 h-0.5 bg-stone-200 rounded" />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-  if (id === "video") return (
-    <div className="h-20 bg-[#0A0A0A] rounded-lg overflow-hidden relative">
-      <div className="h-5 border-b border-white/8 px-2 flex items-center gap-1.5">
-        <div className="w-0.5 h-3 bg-red-500 rounded-sm shrink-0" />
-        <div className="w-10 h-1 bg-white/50 rounded" />
-      </div>
-      <div className="p-2 grid grid-cols-2 gap-1.5">
-        <div className="h-7 bg-zinc-800 rounded relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-3 h-3 rounded-full bg-white/20 flex items-center justify-center">
-              <div className="w-0 h-0 border-t-[3px] border-b-[3px] border-l-[5px] border-t-transparent border-b-transparent border-l-white/60 ml-0.5" />
-            </div>
-          </div>
-        </div>
-        <div className="h-7 bg-zinc-900 rounded" />
-      </div>
-    </div>
-  )
-  if (id === "designer") return (
-    <div className="h-20 bg-[#F7F7F5] rounded-lg overflow-hidden">
-      <div className="h-5 bg-white border-b border-black/5 px-2 flex items-center justify-between">
-        <div className="w-8 h-1 bg-black/70 rounded" />
-        <div className="w-5 h-2 bg-violet-500 rounded-sm" />
-      </div>
-      <div className="p-1.5 grid grid-cols-3 grid-rows-2 gap-1">
-        <div className="bg-white col-span-2 rounded-md border border-black/5" />
-        <div className="bg-violet-50 border border-violet-100 rounded-md" />
-        <div className="bg-white rounded-md border border-black/5" />
-        <div className="bg-white rounded-md border border-black/5" />
-        <div className="bg-white rounded-md border border-black/5" />
-      </div>
-    </div>
-  )
-  // agency
+function TemplateScaledPreview({ id }: { id: string }) {
+  const data = DEMO_DATA[id]
+  if (!data) return <div className="w-full h-full bg-white/5 rounded-lg" />
   return (
-    <div className="h-20 bg-white rounded-lg overflow-hidden border border-black/8">
-      <div className="h-6 border-b border-black/6 px-2.5 flex items-center justify-between">
-        <div className="w-8 h-1 bg-black rounded" />
-        <div className="w-6 h-2 bg-black rounded-full" />
-      </div>
-      <div className="px-2.5 pt-2 space-y-1">
-        <div className="w-14 h-2 bg-black rounded" />
-        <div className="w-10 h-1 bg-black/20 rounded" />
-        <div className="flex gap-1 mt-1.5">
-          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
-          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
-          <div className="flex-1 h-3 bg-black/6 border border-black/8 rounded-sm" />
-        </div>
+    <div className="relative w-full h-full overflow-hidden rounded-lg">
+      <div className="absolute top-0 left-0 origin-top-left pointer-events-none"
+        style={{ width: `${100 / 0.22}%`, height: `${100 / 0.22}%`, transform: "scale(0.22)" }}>
+        <PortfolioTemplate data={data} />
       </div>
     </div>
   )
@@ -318,7 +106,7 @@ export default function OnboardingPage() {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-125 h-125 rounded-full opacity-10 blur-[120px] pointer-events-none"
         style={{ background: "radial-gradient(circle, #6366f1, transparent)" }} />
 
-      <div className="relative w-full max-w-lg">
+      <div className={cn("relative w-full transition-all duration-300", step === 3 ? "max-w-2xl" : "max-w-lg")}>
         {/* Logo */}
         <div className="flex items-center justify-center gap-2.5 mb-10">
           <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)]">
@@ -446,28 +234,69 @@ export default function OnboardingPage() {
 
             {/* Step 3 */}
             {step === 3 && (
-              <div className="space-y-5">
+              <div className="space-y-4">
                 <div>
                   <h2 className="text-xl font-bold text-white">Choisissez un template</h2>
                   <p className="text-sm text-white/35 mt-1">Vous pourrez le changer à tout moment</p>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {TEMPLATES.map((t) => (
-                    <button key={t.id} onClick={() => setTemplate(t.id)}
-                      className={cn(
-                        "p-3 rounded-xl border-2 text-left transition-all",
-                        template === t.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20"
-                      )}>
-                      <div className="mb-2.5">
-                        <TemplatePreview id={t.id} />
-                      </div>
-                      <p className="text-xs font-semibold text-white/80">{t.name}</p>
-                      <p className="text-[10px] text-white/30 mt-0.5">{t.desc}</p>
-                      {template === t.id && <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5" />}
-                    </button>
-                  ))}
+
+                <div className="grid grid-cols-[180px_1fr] gap-4">
+                  {/* Liste templates */}
+                  <div className="space-y-1 overflow-y-auto max-h-72 pr-1">
+                    {TEMPLATES.map((t) => {
+                      const isFree = FREE_TEMPLATES.includes(t.id)
+                      const isLocked = !isFree
+                      const isSelected = template === t.id
+                      return (
+                        <button key={t.id}
+                          onClick={() => setTemplate(t.id)}
+                          disabled={isLocked}
+                          className={cn(
+                            "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all border",
+                            isLocked
+                              ? "border-transparent text-white/20 cursor-not-allowed opacity-50 pointer-events-none"
+                              : isSelected
+                                ? "bg-white/8 border-white/15 text-white"
+                                : "border-transparent text-white/40 hover:text-white/70 hover:bg-white/4"
+                          )}>
+                          <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: isSelected ? "#6366f1" : "#374151" }} />
+                          <span className="flex-1 text-xs font-semibold truncate">{t.name}</span>
+                          {isLocked && <Lock className="w-3 h-3 text-white/25 shrink-0" />}
+                          {isLocked && (
+                            <span className="text-[9px] font-bold text-indigo-300/70">Pro</span>
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Preview */}
+                  <div className="relative rounded-xl overflow-hidden bg-white/3 border border-white/8" style={{ height: 280 }}>
+                    {(() => {
+                      const isFree = FREE_TEMPLATES.includes(template)
+                      const isLocked = !isFree
+                      return (
+                        <>
+                          <TemplateScaledPreview id={template} />
+                          {isLocked && (
+                            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center">
+                                <Crown className="w-5 h-5 text-indigo-300" />
+                              </div>
+                              <div className="text-center">
+                                <p className="text-sm font-bold text-white">Template Pro</p>
+                                <p className="text-xs text-white/40 mt-1">Disponible à partir de 9€/mois</p>
+                              </div>
+                              <p className="text-xs text-indigo-400">Créez votre compte gratuit d&apos;abord →</p>
+                            </div>
+                          )}
+                        </>
+                      )
+                    })()}
+                  </div>
                 </div>
-                <div className="space-y-2">
+
+                <div className="space-y-2 pt-1">
                   <Label className="text-white/40 text-xs">Couleur principale</Label>
                   <div className="flex items-center gap-2 flex-wrap">
                     {PRESET_COLORS.map((c) => (

@@ -6,9 +6,9 @@ import { analytics, users } from "@/db/schema"
 import { eq, count } from "drizzle-orm"
 import Link from "next/link"
 import {
-  Eye, FolderKanban, Globe, ExternalLink, ArrowRight, Plus,
+  Eye, FolderKanban, ExternalLink, ArrowRight, Plus,
   Palette, BarChart3, Sparkles, Briefcase, GraduationCap,
-  Package, CheckCircle2, Circle, ChevronRight, User, Image as ImageIcon,
+  Package, CheckCircle2, Circle, ChevronRight, User,
 } from "lucide-react"
 
 export default async function DashboardPage() {
@@ -101,9 +101,9 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">
+      <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+        <div className="flex-1">
+          <h1 className="text-xl sm:text-2xl font-bold text-white">
             Bonjour, {firstName} 👋
           </h1>
           <p className="text-white/40 mt-1 text-sm">
@@ -112,20 +112,21 @@ export default async function DashboardPage() {
               : `${completedCount}/${CHECKLIST.length} étapes complétées — continuez à enrichir votre profil`}
           </p>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${portfolio.isPublished ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-400"}`}>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className={`text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-full ${portfolio.isPublished ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-400"}`}>
             {portfolio.isPublished ? "● Publié" : "○ Brouillon"}
           </span>
           <Link href={portfolioUrl} target="_blank"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-sm transition-all">
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
             <ExternalLink className="w-3.5 h-3.5" />
-            Voir mon portfolio
+            <span className="hidden sm:inline">Voir mon portfolio</span>
+            <span className="sm:hidden">Voir</span>
           </Link>
         </div>
       </div>
 
       {/* Content stats */}
-      <div className="grid grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {CONTENT_STATS.map((s) => (
           <Link key={s.label} href={s.href}
             className="group bg-white/3 border border-white/6 rounded-2xl p-4 hover:bg-white/5 hover:border-white/10 transition-all text-center">
@@ -139,7 +140,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* Main grid */}
-      <div className="grid lg:grid-cols-[1fr_300px] gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
         {/* Left: completion tracker + recent projects */}
         <div className="space-y-6">
           {/* Completion tracker */}

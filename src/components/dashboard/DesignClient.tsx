@@ -287,7 +287,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
 
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/50">Police</p></div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {FONTS.map((f) => (
                 <button key={f.id} onClick={() => setFont(f.id)}
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
@@ -301,7 +301,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
 
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/50">Taille du texte</p></div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([{ id: "sm", label: "Compact", preview: "aA" }, { id: "md", label: "Normal", preview: "aA" }, { id: "lg", label: "Large", preview: "aA" }] as const).map((s) => (
                 <button key={s.id} onClick={() => setD("fontSize", s.id)}
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
@@ -323,7 +323,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <AlignLeft className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Alignement du texte</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "left",   label: "Gauche",  icon: AlignLeft,   demo: "items-start" },
                 { id: "center", label: "Centré",  icon: AlignCenter, demo: "items-center" },
@@ -350,7 +350,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <Maximize2 className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Espacement des sections</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "compact",  label: "Compact", bars: [2, 2, 2] },
                 { id: "normal",   label: "Normal",  bars: [2, 3, 2] },
@@ -374,7 +374,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <Square className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Style des coins</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "sharp",   label: "Carré",  radius: "0px" },
                 { id: "rounded", label: "Arrondi", radius: "12px" },
@@ -398,7 +398,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <LayoutGrid className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Disposition des projets</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "list",   label: "Liste",     icon: LayoutList,
                   preview: <div className="flex flex-col gap-1 w-full">{[1,2,3].map(i => <div key={i} className="h-1.5 bg-white/20 rounded w-full" />)}</div> },
@@ -423,7 +423,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <Tag className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Affichage des compétences</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "bars",  label: "Barres",  preview:
                   <div className="flex flex-col gap-1.5 w-full">
@@ -454,7 +454,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
               <Zap className="w-4 h-4 text-white/30" />
               <p className="text-sm font-semibold text-white/50">Animations</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
                 { id: "none",   label: "Aucune",   icon: Minus, desc: "Statique" },
                 { id: "subtle", label: "Subtile",  icon: Wind,  desc: "Discrètes" },

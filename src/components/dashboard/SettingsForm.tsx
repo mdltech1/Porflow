@@ -4,7 +4,6 @@ import { useState, useTransition, useEffect } from "react"
 import { checkUsernameAvailability, togglePublishAction } from "@/actions/profile"
 import { updateUsernameAction } from "@/actions/settings"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { toast } from "sonner"
 import { Check, Loader2, AlertTriangle, Globe, AtSign } from "lucide-react"
@@ -92,9 +91,9 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex flex-1 items-center">
-            <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
+            <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-2.5 sm:px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
               portflow.site/
             </span>
             <Input
@@ -106,7 +105,7 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
           <button
             onClick={handleUsernameUpdate}
             disabled={isPending || usernameStatus !== "available"}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all disabled:opacity-30 shrink-0"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all disabled:opacity-30 shrink-0"
           >
             {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Changer"}
           </button>
