@@ -285,7 +285,7 @@ export default function OnboardingPage() {
                               </div>
                               <div className="text-center">
                                 <p className="text-sm font-bold text-white">Template Pro</p>
-                                <p className="text-xs text-white/40 mt-1">Disponible à partir de 9€/mois</p>
+                                <p className="text-xs text-white/40 mt-1">Disponible dès 5 900 FCFA/mois</p>
                               </div>
                               <p className="text-xs text-indigo-400">Créez votre compte gratuit d&apos;abord →</p>
                             </div>

@@ -68,7 +68,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews, planDistributi
     },
     {
       label: "MRR",
-      value: `${stats.mrr.toLocaleString("fr-FR")} €`,
+      value: `${stats.mrr.toLocaleString("fr-FR")} FCFA`,
       sub: `${stats.proCount} abonnés Pro`,
       icon: DollarSign, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/15",
     },
@@ -220,7 +220,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews, planDistributi
               <div className="flex items-center justify-between">
                 <span className="text-xs text-white/40">ARR estimé</span>
                 <span className="text-xs font-semibold text-emerald-400">
-                  {(stats.mrr * 12).toLocaleString("fr-FR")} €
+                  {(stats.mrr * 12).toLocaleString("fr-FR")} FCFA
                 </span>
               </div>
             </div>
@@ -235,7 +235,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews, planDistributi
         <div className="flex items-center justify-between mb-6">
           <div>
             <p className="text-sm font-semibold text-white/60">MRR — 12 derniers mois</p>
-            <p className="text-2xl font-bold text-white mt-0.5">{stats.mrr.toLocaleString("fr-FR")} €</p>
+            <p className="text-2xl font-bold text-white mt-0.5">{stats.mrr.toLocaleString("fr-FR")} FCFA</p>
           </div>
           <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center">
             <DollarSign className="w-4 h-4 text-emerald-400" />
@@ -255,12 +255,12 @@ export function AdminOverview({ stats, recentSignups, dailyViews, planDistributi
                 tick={{ fontSize: 11, fill: "rgba(255,255,255,0.25)" }} />
               <YAxis tickLine={false} axisLine={false}
                 tick={{ fontSize: 11, fill: "rgba(255,255,255,0.25)" }}
-                tickFormatter={v => `${v}€`} />
+                tickFormatter={v => `${v}F`} />
               <Tooltip
                 contentStyle={{ background: "#111827", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, fontSize: 12 }}
                 labelStyle={{ color: "rgba(255,255,255,0.5)" }}
                 itemStyle={{ color: "#10b981" }}
-                formatter={(v: number) => [`${v} €`, "MRR"]}
+                formatter={(v: number) => [`${v} FCFA`, "MRR"]}
               />
               <Area type="monotone" dataKey="MRR" stroke="#10b981" fill="url(#mrrGrad)" strokeWidth={2} dot={false} />
             </AreaChart>

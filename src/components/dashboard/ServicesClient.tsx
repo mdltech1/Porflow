@@ -191,7 +191,7 @@ export function ServicesClient({ initialServices }: { initialServices: Service[]
             </div>
             <div className="space-y-1.5">
               <Label className="text-white/40 text-xs">Tarif</Label>
-              <Input value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="À partir de 500€, Sur devis..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+              <Input value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="À partir de 50 000 FCFA, Sur devis..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
           </div>
           <DialogFooter>

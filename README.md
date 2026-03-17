@@ -18,7 +18,7 @@ Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créen
 | Charts | Recharts |
 | Upload | UploadThing |
 | Email | Resend |
-| Paiement | PayDunya (Wave, Orange Money) |
+| Paiement | PayTech SN (Orange Money, Wave, etc.) |
 | Toast | Sonner |
 | Dates | date-fns |
 | Validation | Zod v4 |
@@ -64,11 +64,9 @@ UPLOADTHING_TOKEN=
 RESEND_API_KEY=
 RESEND_FROM_EMAIL=noreply@votredomaine.com
 
-# Paiement (PayDunya)
-PAYDUNYA_MASTER_KEY=
-PAYDUNYA_PRIVATE_KEY=
-PAYDUNYA_TOKEN=
-PAYDUNYA_MODE=test   # ou "live" en production
+PAYTECH_API_KEY=
+PAYTECH_API_SECRET=
+PAYTECH_MODE=test   # ou "live" en production
 
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -119,7 +117,7 @@ src/
 │   │   ├── og/                  # Génération image OG dynamique
 │   │   ├── uploadthing/         # Gestion uploads fichiers
 │   │   └── webhooks/
-│   │       └── stripe/          # Webhook paiement (mise à jour plan)
+│   │       └── paytech/         # Webhook paiement (mise à jour plan)
 │   └── [username]/          # Portfolio public dynamique
 │
 ├── actions/                 # Server Actions (logique métier)
@@ -226,21 +224,21 @@ const userId = getUserId(session) // retourne string, throw si undefined
 
 ---
 
-## Paiement (PayDunya)
+## Paiement (PayTech SN)
 
-Le flux de paiement utilise PayDunya (Wave, Orange Money, cartes Visa/Mastercard).
+Le flux de paiement utilise PayTech SN (Orange Money, Free Money, Wave, cartes Visa/Mastercard).
 
 1. L'utilisateur clique **Passer à Pro** dans `/dashboard/billing`
-2. `createCheckoutSessionAction(interval)` crée une session de paiement
-3. L'utilisateur est redirigé vers la page de paiement PayDunya
-4. Après paiement réussi, le webhook met à jour `users.plan = "pro"`
+2. `createCheckoutSessionAction(interval)` crée une session de paiement via PayTech
+3. L'utilisateur est redirigé vers la page de paiement PayTech
+4. Après paiement réussi, le webhook IPN met à jour `users.plan = "pro"`
 
 ### Webhooks en développement
 
 ```bash
 # Utiliser ngrok pour exposer localhost
 ngrok http 3000
-# Configurer l'URL webhook PayDunya : https://xxxx.ngrok.io/api/webhooks/paydunya
+# Configurer l'URL webhook PayTech : https://xxxx.ngrok.io/api/webhooks/paytech
 ```
 
 ---
@@ -276,8 +274,8 @@ Chaque visite sur un portfolio public est enregistrée (sauf pour le propriétai
 1. Pousser le code sur GitHub
 2. Importer le projet sur Vercel
 3. Ajouter toutes les variables d'environnement dans **Settings → Environment Variables**
-4. Changer `PAYDUNYA_MODE=live` et utiliser les clés live PayDunya
-5. Configurer le webhook PayDunya avec l'URL de production
+4. Changer `PAYTECH_MODE=live` et utiliser les clés live PayTech SN
+5. Configurer le webhook PayTech avec l'URL de production
 
 ---
 
