@@ -32,7 +32,7 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
         </div>
       </div>
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { label: "Total visites", value: totalVisits.toLocaleString("fr-FR"), icon: Eye, color: "text-indigo-400", bg: "bg-indigo-500/10" },
           { label: "Meilleur jour", value: maxDay.toString(), icon: TrendingUp, color: "text-violet-400", bg: "bg-violet-500/10" },
@@ -86,7 +86,7 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
             {countries.map((c, i) => (
               <li key={c.country} className="flex items-center gap-3">
                 <span className="text-xs text-white/20 w-4 text-right">{i + 1}</span>
-                <span className="text-sm text-white/60 w-28 truncate">{c.country}</span>
+                <span className="text-sm text-white/60 w-20 sm:w-28 truncate">{c.country}</span>
                 <div className="flex-1 bg-white/5 rounded-full h-1.5 overflow-hidden">
                   <div className="bg-indigo-500 h-1.5 rounded-full transition-all" style={{ width: `${(c.visits / maxCountry) * 100}%` }} />
                 </div>

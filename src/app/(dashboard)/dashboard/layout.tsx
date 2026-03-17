@@ -39,19 +39,22 @@ export default async function DashboardLayout({ children }: { children: React.Re
         unreadCount={unreadCount}
       />
 
-      <div className="pl-60">
+      <div className="md:pl-60">
         {/* Top bar */}
-        <header className="sticky top-0 z-20 bg-[#0A0A0F]/90 backdrop-blur border-b border-white/6 px-8 h-14 flex items-center justify-end">
+        <header className="sticky top-0 z-20 bg-[#0A0A0F]/90 backdrop-blur border-b border-white/6 px-4 md:px-8 h-14 flex items-center justify-end">
+          {/* Espace pour le bouton hamburger sur mobile */}
+          <div className="flex-1 md:hidden" />
           {portfolio?.username && (
             <Link href={`/${portfolio.username}`} target="_blank"
               className="inline-flex items-center gap-2 text-xs text-white/40 hover:text-white/70 transition-colors font-medium">
               <ExternalLink className="w-3.5 h-3.5" />
-              Voir mon portfolio
+              <span className="hidden sm:inline">Voir mon portfolio</span>
+              <span className="sm:hidden">Portfolio</span>
             </Link>
           )}
         </header>
 
-        <main className="p-8 max-w-5xl mx-auto">
+        <main className="p-4 sm:p-6 md:p-8 max-w-5xl mx-auto">
           {children}
         </main>
       </div>

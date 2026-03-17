@@ -245,7 +245,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
 
       {/* Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-[#111118] border border-white/10 text-white max-w-lg">
+        <DialogContent className="bg-[#111118] border border-white/10 text-white w-full max-w-lg mx-4 sm:mx-auto">
           <DialogHeader>
             <DialogTitle className="text-white">{editingProject ? "Modifier le projet" : "Nouveau projet"}</DialogTitle>
           </DialogHeader>

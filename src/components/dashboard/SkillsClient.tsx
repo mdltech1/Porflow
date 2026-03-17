@@ -240,7 +240,7 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-[#111118] border border-white/10 text-white max-w-md">
+        <DialogContent className="bg-[#111118] border border-white/10 text-white w-full max-w-lg mx-4 sm:mx-auto">
           <DialogHeader>
             <DialogTitle className="text-white">{editingSkill ? "Modifier la compétence" : "Nouvelle compétence"}</DialogTitle>
           </DialogHeader>

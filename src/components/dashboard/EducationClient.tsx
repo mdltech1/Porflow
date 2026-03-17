@@ -189,7 +189,7 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-[#111118] border border-white/10 text-white max-w-lg">
+        <DialogContent className="bg-[#111118] border border-white/10 text-white w-full max-w-lg mx-4 sm:mx-auto">
           <DialogHeader><DialogTitle className="text-white">{editingItem ? "Modifier la formation" : "Nouvelle formation"}</DialogTitle></DialogHeader>
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
