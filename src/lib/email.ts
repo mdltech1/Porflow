@@ -1,7 +1,4 @@
-/**
- * Email helper — uses Resend API if RESEND_API_KEY is set,
- * otherwise logs to console (development mode).
- */
+import nodemailer from "nodemailer"
 
 interface EmailPayload {
   to: string
@@ -9,12 +6,26 @@ interface EmailPayload {
   html: string
 }
 
-export async function sendEmail({ to, subject, html }: EmailPayload) {
-  const apiKey = process.env.RESEND_API_KEY
-  const fromEmail = process.env.EMAIL_FROM ?? "Portflow <noreply@portflow.site>"
+function createTransporter() {
+  const user = process.env.GMAIL_USER
+  const pass = process.env.GMAIL_APP_PASSWORD
 
-  if (!apiKey) {
-    // Development fallback — log to console
+  if (!user || !pass) return null
+
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  })
+}
+
+export async function sendEmail({ to, subject, html }: EmailPayload) {
+  const transporter = createTransporter()
+  const fromName = process.env.EMAIL_FROM_NAME ?? "Portflow"
+  const fromEmail = process.env.GMAIL_USER ?? "noreply@portflow.site"
+  const from = `${fromName} <${fromEmail}>`
+
+  if (!transporter) {
+    // Fallback dev — log to console
     console.log("\n📧 [EMAIL — dev mode, not sent]")
     console.log(`To: ${to}`)
     console.log(`Subject: ${subject}`)
@@ -22,20 +33,11 @@ export async function sendEmail({ to, subject, html }: EmailPayload) {
     return { success: true }
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ from: fromEmail, to, subject, html }),
-  })
-
-  if (!res.ok) {
-    const err = await res.text()
-    console.error("[sendEmail] Resend error:", err)
-    return { success: false, error: err }
+  try {
+    await transporter.sendMail({ from, to, subject, html })
+    return { success: true }
+  } catch (err) {
+    console.error("[sendEmail] Gmail SMTP error:", err)
+    return { success: false, error: String(err) }
   }
-
-  return { success: true }
 }
