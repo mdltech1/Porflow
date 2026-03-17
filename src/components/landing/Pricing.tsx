@@ -67,7 +67,7 @@ export function Pricing() {
                 "px-5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2",
                 interval === "yearly" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
               )}>
-              Annuel
+              Annuel{" "}
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">
                 -22%
               </span>
@@ -91,7 +91,7 @@ export function Pricing() {
                 <p className="text-sm font-semibold text-white/50">Gratuit</p>
               </div>
               <div className="flex items-end gap-1.5">
-                <span className="text-5xl font-black text-white">0€</span>
+                <span className="text-5xl font-black text-white">0 FCFA</span>
                 <span className="text-white/30 text-sm mb-2">pour toujours</span>
               </div>
               <p className="text-xs text-white/25 mt-1">Pour démarrer sans risque</p>
@@ -139,25 +139,25 @@ export function Pricing() {
                 <Crown className="w-4 h-4 text-indigo-400" />
                 <p className="text-sm font-semibold text-indigo-300">Pro</p>
               </div>
-              <div className="flex items-end gap-1.5">
+              <div className="flex items-end gap-1.5 overflow-hidden">
                 <motion.span
                   key={interval}
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-5xl font-black text-white"
+                  className="text-4xl sm:text-5xl font-black text-white"
                 >
-                  {interval === "yearly" ? "7" : "9"}€
+                  {interval === "yearly" ? "4 583" : "5 900"} FCFA
                 </motion.span>
-                <span className="text-white/30 text-sm mb-2">/mois</span>
+                <span className="text-white/30 text-sm mb-2 shrink-0">/mois</span>
               </div>
               {interval === "yearly" ? (
                 <div className="mt-1 space-y-0.5">
-                  <p className="text-xs text-emerald-400 font-semibold">Facturé 84€ en une fois par an</p>
-                  <p className="text-xs text-white/25">Économisez 24€ par rapport au mensuel</p>
+                  <p className="text-xs text-emerald-400 font-semibold">Facturé 55 000 FCFA par an</p>
+                  <p className="text-xs text-white/25">Économisez 15 800 FCFA par rapport au mensuel</p>
                 </div>
               ) : (
                 <div className="mt-1 space-y-0.5">
-                  <p className="text-xs text-white/40 font-semibold">Facturé 9€ chaque mois</p>
+                  <p className="text-xs text-white/40 font-semibold">Facturé 5 900 FCFA par mois</p>
                   <p className="text-xs text-white/25">Sans engagement · résiliable à tout moment</p>
                 </div>
               )}
@@ -176,13 +176,13 @@ export function Pricing() {
               href="/dashboard/billing"
               className="w-full py-3 rounded-xl text-sm font-bold text-center bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all"
             >
-              Essayer Pro — 14 jours gratuits
+              Passer à Pro
             </Link>
           </motion.div>
         </div>
 
         <p className="text-center text-white/20 text-xs mt-8">
-          Aucune carte requise pour le plan gratuit · Résiliable à tout moment · Paiement sécurisé par PayDunya (Wave, Orange Money)
+          Aucune carte requise pour le plan gratuit · Résiliable à tout moment · Paiement sécurisé par PayTech SN (Orange Money, Wave, etc.)
         </p>
       </div>
     </section>

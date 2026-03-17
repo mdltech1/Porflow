@@ -114,7 +114,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
     portfolio: { ...BASE_PORTFOLIO, template: "business", themeColor: "#1D4ED8" },
     projects: [
       { ...BASE_PROJECT, id: "p1", title: "Transformation Digitale — Crédit Agricole", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80", technologies: ["Change Management", "Azure", "PMO"], description: "3 000 collaborateurs accompagnés. ROI de 240% en 18 mois.", link: "#" },
-      { ...BASE_PROJECT, id: "p2", title: "Stratégie Go-to-Market — HealthTech", imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80", technologies: ["Strategy", "Fundraising"], description: "Levée de fonds série A de 8M€.", order: 1 },
+      { ...BASE_PROJECT, id: "p2", title: "Stratégie Go-to-Market — HealthTech", imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80", technologies: ["Strategy", "Fundraising"], description: "Levée de fonds série A de 5,2 milliards FCFA.", order: 1 },
       { ...BASE_PROJECT, id: "p3", title: "Optimisation Supply Chain — L'Oréal", imageUrl: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&q=80", technologies: ["Supply Chain", "SAP"], description: "Réduction des coûts logistiques de 18%.", order: 2 },
     ],
     skills: [
@@ -236,8 +236,8 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
     },
     portfolio: { ...BASE_PORTFOLIO, template: "founder", themeColor: "#10B981" },
     projects: [
-      { ...BASE_PROJECT, id: "p1", title: "NexusAI — Acquisition pour 8M€", imageUrl: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80", technologies: ["AI", "SaaS", "B2B"], description: "Plateforme d'IA générative pour les équipes support. 200+ clients entreprises." },
-      { ...BASE_PROJECT, id: "p2", title: "FlowCommerce — 0 à 1M€ ARR", imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80", technologies: ["E-commerce", "Marketplace"], description: "Marketplace B2B atteignant 1M€ ARR en 18 mois.", order: 1 },
+      { ...BASE_PROJECT, id: "p1", title: "NexusAI — Acquisition pour 5,2 milliards FCFA", imageUrl: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80", technologies: ["AI", "SaaS", "B2B"], description: "Plateforme d'IA générative pour les équipes support. 200+ clients entreprises." },
+      { ...BASE_PROJECT, id: "p2", title: "FlowCommerce — 0 à 655M FCFA ARR", imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80", technologies: ["E-commerce", "Marketplace"], description: "Marketplace B2B atteignant 655M FCFA ARR en 18 mois.", order: 1 },
       { ...BASE_PROJECT, id: "p3", title: "GrowthOS — SaaS Marketing", imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80", technologies: ["Growth", "Analytics"], description: "2 500 utilisateurs, revendu en 2023.", order: 2 },
     ],
     skills: [
@@ -247,7 +247,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       { ...BASE_SKILL, id: "s4", name: "Leadership", level: 90 },
     ],
     experiences: [
-      { ...BASE_EXP, id: "e1", company: "NexusAI", role: "Founder & CEO", startDate: "2021", description: "De l'idée à l'acquisition. 12 employés, 8M€." },
+      { ...BASE_EXP, id: "e1", company: "NexusAI", role: "Founder & CEO", startDate: "2021", description: "De l'idée à l'acquisition. 12 employés, 5,2 milliards FCFA." },
       { ...BASE_EXP, id: "e2", company: "Y Combinator", role: "Alumni W20", startDate: "2020", endDate: "2021" },
     ],
     education: [], services: [],

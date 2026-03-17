@@ -34,8 +34,8 @@ export default function CGUPage() {
         <p>Portflow propose plusieurs plans :</p>
         <ul>
           <li><strong>Plan Gratuit</strong> : 1 portfolio, sous-domaine portflow.site/username, fonctionnalités de base</li>
-          <li><strong>Plan Pro (9€/mois)</strong> : domaine personnalisé, analytics avancées</li>
-          <li><strong>Plan Business (29€/mois)</strong> : plusieurs portfolios, fonctionnalités premium</li>
+          <li><strong>Plan Pro (5 900 FCFA/mois)</strong> : domaine personnalisé, analytics avancées</li>
+          <li><strong>Plan Business (19 000 FCFA/mois)</strong> : plusieurs portfolios, fonctionnalités premium</li>
         </ul>
         <p>Les prix sont indiqués TTC. Portflow se réserve le droit de modifier ses tarifs avec un préavis de 30 jours.</p>
       </Section>
@@ -74,7 +74,7 @@ export default function CGUPage() {
   )
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { readonly title: string; readonly children: React.ReactNode }) {
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-4 pb-2 border-b border-white/6">{title}</h2>
