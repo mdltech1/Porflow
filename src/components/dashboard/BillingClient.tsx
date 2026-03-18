@@ -171,7 +171,7 @@ function UpgradeCard({
 }) {
   return (
     <div className="rounded-2xl border border-indigo-500/30 bg-indigo-600/5 overflow-hidden">
-      <div className="px-7 pt-7 pb-5 border-b border-white/6">
+      <div className="px-4 sm:px-7 pt-5 sm:pt-7 pb-5 border-b border-white/6">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h2 className="font-bold text-white text-xl">Passer à Pro</h2>
@@ -199,7 +199,7 @@ function UpgradeCard({
         </div>
       </div>
 
-      <div className="p-7 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div className="p-4 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
         <ul className="space-y-3">
           {PRO_FEATURES.map(f => (
             <li key={f.label} className="flex items-center gap-2.5 text-sm text-white/70">
@@ -213,10 +213,10 @@ function UpgradeCard({
         <div className="flex flex-col items-start gap-6">
           <div>
             <div className="flex items-end gap-1.5">
-              <span className="text-5xl font-black text-white">
+              <span className="text-3xl sm:text-5xl font-black text-white">
                 {interval === "yearly" ? "55 000" : "5 900"}
               </span>
-              <span className="text-white/30 mb-2 text-sm text-nowrap">
+              <span className="text-white/30 mb-1 sm:mb-2 text-sm text-nowrap">
                 FCFA/{interval === "yearly" ? "an" : "mois"}
               </span>
             </div>

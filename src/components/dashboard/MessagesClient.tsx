@@ -71,30 +71,32 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
             {/* Header row */}
             <button
               onClick={() => handleExpand(msg)}
-              className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
+              className="w-full flex items-start sm:items-center gap-3 px-4 py-3.5 text-left"
             >
-              <div className="shrink-0">
+              <div className="shrink-0 mt-0.5 sm:mt-0">
                 {msg.isRead
                   ? <MailOpen className="w-4 h-4 text-white/20" />
                   : <Mail className="w-4 h-4 text-indigo-400" />
                 }
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className={cn("text-sm font-semibold truncate", msg.isRead ? "text-white/60" : "text-white")}>
                     {msg.senderName}
                   </span>
                   {!msg.isRead && (
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
                   )}
+                  <span className="text-xs text-white/25 truncate">{msg.senderEmail}</span>
                 </div>
-                <span className="text-xs text-white/30 truncate block">{msg.senderEmail}</span>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="flex items-center gap-1 text-xs text-white/20">
+                    <Clock className="w-3 h-3" />
+                    {format(new Date(msg.createdAt), "d MMM yyyy", { locale: fr })}
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="hidden sm:flex items-center gap-1 text-xs text-white/20">
-                  <Clock className="w-3 h-3" />
-                  {format(new Date(msg.createdAt), "d MMM yyyy", { locale: fr })}
-                </span>
+              <div className="shrink-0 mt-0.5 sm:mt-0">
                 {expanded === msg.id
                   ? <ChevronUp className="w-4 h-4 text-white/20" />
                   : <ChevronDown className="w-4 h-4 text-white/20" />

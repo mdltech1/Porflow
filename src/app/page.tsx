@@ -207,7 +207,7 @@ export default async function LandingPage() {
           {/* ── Bottom bar ── */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/6">
             <div className="flex items-center gap-4">
-              <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow</p>
+              <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow by MDL Solutions</p>
               <span className="text-white/10">·</span>
               <p className="text-xs text-white/20">Fait avec ♥ à Dakar</p>
             </div>

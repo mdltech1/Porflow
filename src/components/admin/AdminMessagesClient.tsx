@@ -142,9 +142,17 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                   <span className="text-sm font-semibold text-white/80">{m.senderName}</span>
                   <span className="text-xs text-white/30">{m.senderEmail}</span>
                   {!readIds.has(m.id) && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/20">
-                      Nouveau
-                    </span>
+                    <>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/20">
+                        Nouveau
+                      </span>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); markRead(m.id) }}
+                        className="text-[10px] font-semibold text-white/30 hover:text-indigo-300 px-2 py-0.5 rounded-lg hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all"
+                      >
+                        Marquer lu
+                      </button>
+                    </>
                   )}
                 </div>
                 <p className="text-xs text-white/40 truncate">{m.message}</p>
