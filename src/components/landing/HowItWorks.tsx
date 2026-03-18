@@ -47,7 +47,7 @@ export function HowItWorks() {
         <motion.div
           animate={{ opacity: [0.05, 0.1, 0.05] }}
           transition={{ duration: 6, repeat: Infinity }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full blur-[100px]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-600px] h-300px] rounded-full blur-[100px]"
           style={{ background: "radial-gradient(ellipse, #6366f1, transparent)" }}
         />
       </div>

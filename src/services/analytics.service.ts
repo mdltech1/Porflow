@@ -1,9 +1,35 @@
 import { db } from "@/db"
 import { analytics } from "@/db/schema"
-import { eq, gte, sql, count, desc } from "drizzle-orm"
+import { and, eq, gte, sql, count, desc } from "drizzle-orm"
+
+const BOT_PATTERNS = /bot|crawler|spider|crawling|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|teoma|ia_archiver|facebookexternalhit|twitterbot|linkedinbot|whatsapp|curl|wget|python|axios|node-fetch|headless|phantom|selenium/i
+
+function isBot(userAgent?: string): boolean {
+  if (!userAgent) return false
+  return BOT_PATTERNS.test(userAgent)
+}
 
 export async function trackVisit(portfolioId: string, ip?: string, country?: string, userAgent?: string) {
   try {
+    // Ignorer les bots
+    if (isBot(userAgent)) return
+
+    // Déduplication : même IP → pas de 2ème visite dans les 30 dernières minutes
+    if (ip) {
+      const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000)
+      const recent = await db
+        .select({ count: count() })
+        .from(analytics)
+        .where(
+          and(
+            eq(analytics.portfolioId, portfolioId),
+            eq(analytics.visitorIp, ip),
+            gte(analytics.visitedAt, thirtyMinutesAgo)
+          )
+        )
+      if ((recent[0]?.count ?? 0) > 0) return
+    }
+
     await db.insert(analytics).values({ portfolioId, visitorIp: ip, country, userAgent })
   } catch {
     // Fire-and-forget: ignore errors

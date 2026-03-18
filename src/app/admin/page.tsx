@@ -61,11 +61,11 @@ export default async function AdminPage() {
   ])
 
   const proCount = planDistribution.find(p => p.plan === "pro")?.count ?? 0
-  const mrr = proCount * 9
+  const mrr = proCount * 5900
 
   const mrrData = mrrHistory.map(r => ({
     month: r.month,
-    MRR: Number(r.proCount) * 9,
+    MRR: Number(r.proCount) * 5900,
   }))
 
   return (

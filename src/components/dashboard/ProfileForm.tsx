@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { profileSchema, type ProfileInput } from "@/lib/validations/profile"
 import { updateProfileAction } from "@/actions/profile"
+// import { generateBioAction } from "@/actions/ai"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -15,6 +16,7 @@ import type { User } from "@/db/schema"
 
 export function ProfileForm({ user }: { user: User }) {
   const [isPending, startTransition] = useTransition()
+  // const [isGenerating, startGenerating] = useTransition()
 
   const form = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
@@ -35,6 +37,20 @@ export function ProfileForm({ user }: { user: User }) {
   }
 
   const image = form.watch("image")
+
+  // function handleGenerateBio() {
+  //   const name = form.getValues("name")
+  //   const profession = form.getValues("profession")
+  //   startGenerating(async () => {
+  //     const result = await generateBioAction({ name, profession })
+  //     if (result.error) {
+  //       toast.error(result.error)
+  //     } else if (result.bio) {
+  //       form.setValue("bio", result.bio)
+  //       toast.success("Bio générée !")
+  //     }
+  //   })
+  // }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 max-w-2xl">

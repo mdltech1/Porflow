@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
 import { completeOnboardingAction, checkUsernameAvailability } from "@/actions/profile"
+// import { generateBioAction } from "@/actions/ai"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -51,6 +52,7 @@ export default function OnboardingPage() {
   const { data: session, update } = useSession()
   const [step, setStep] = useState(0)
   const [isPending, startTransition] = useTransition()
+  // const [isGeneratingBio, startGeneratingBio] = useTransition()
 
   const [name, setName] = useState(session?.user?.name ?? "")
   const [profession, setProfession] = useState("")

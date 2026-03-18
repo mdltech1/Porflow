@@ -26,12 +26,10 @@ export const users = pgTable("users", {
   profession: text("profession"),
   plan: text("plan").notNull().default("free"), // free | pro
   planInterval: text("plan_interval"), // monthly | yearly | null
-  stripeCustomerId: text("stripe_customer_id").unique(),
-  stripeSubscriptionId: text("stripe_subscription_id").unique(),
-  stripePriceId: text("stripe_price_id"),
-  stripeCurrentPeriodEnd: timestamp("stripe_current_period_end", { mode: "date" }),
+  subscriptionEndsAt: timestamp("subscription_ends_at", { mode: "date" }),
   role: text("role").notNull().default("user"), // user | admin
   onboardingCompleted: boolean("onboarding_completed").notNull().default(false),
+  aiUsage: jsonb("ai_usage").$type<{ bioDate?: string; bioCount?: number }>(),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 })
 

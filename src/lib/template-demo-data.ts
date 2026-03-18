@@ -45,8 +45,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Ingénieure Data & ML", bio: "Je transforme les données en insights actionnables. Spécialisée en machine learning et pipelines de données à grande échelle.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "minimal", themeColor: "#7C3AED" },
     projects: [
@@ -77,8 +76,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Designer UX/UI", bio: "Je transforme des idées complexes en interfaces élégantes. 5 ans d'expérience dans le digital.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "creative", themeColor: "#DB2777" },
     projects: [
@@ -108,8 +106,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Consultante en stratégie", bio: "Senior consultant avec 8 ans d'expérience en transformation digitale. Anciennement chez McKinsey.",
       emailVerified: null, passwordHash: null, plan: "business", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "business", themeColor: "#1D4ED8" },
     projects: [
@@ -138,8 +135,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Développeur Full-Stack", bio: "Passionné par React, Node.js et les architectures cloud. Je construis des applications web performantes et scalables.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "developer", themeColor: "#10B981" },
     projects: [
@@ -170,8 +166,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Photographe & Vidéaste", bio: "Photographie de mode et publicité basé à Paris. Mes travaux ont été publiés dans Vogue, Elle et Marie Claire.",
       emailVerified: null, passwordHash: null, plan: "free", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "artist", themeColor: "#F59E0B" },
     projects: [
@@ -202,8 +197,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Consultant Indépendant", bio: "J'accompagne les PME dans leur croissance. 12 ans d'expérience en stratégie d'entreprise et développement commercial.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "consultant", themeColor: "#4F46E5" },
     projects: [
@@ -231,8 +225,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Founder & CEO", bio: "Serial entrepreneur. J'ai fondé 3 startups, dont une revendue à un grand groupe tech. Passionné de produit et de growth.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "founder", themeColor: "#10B981" },
     projects: [
@@ -260,8 +253,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Photographe Fine Art", bio: "Mes photographies explorent la frontière entre réel et onirique. Exposée dans 12 pays, publiée dans National Geographic.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "photographer", themeColor: "#E5E7EB" },
     projects: [
@@ -290,8 +282,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Maître de Conférences — Informatique", bio: "Chercheuse en intelligence artificielle et traitement du langage naturel. 40+ publications internationales, citation H-index 18.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "academic", themeColor: "#1E3A5F" },
     projects: [
@@ -322,8 +313,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Créateur de Contenu & Réalisateur", bio: "1,2M abonnés YouTube. Je crée des documentaires et du contenu éducatif sur la tech et l'entrepreneuriat.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "video", themeColor: "#EF4444" },
     projects: [
@@ -351,8 +341,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Product Designer", bio: "Je conçois des produits numériques qui combinent esthétique et performance. Spécialiste bento grids et design systems.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "designer", themeColor: "#7C3AED" },
     projects: [
@@ -380,8 +369,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       profession: "Agence Créative Digitale", bio: "Nous créons des expériences numériques mémorables pour des marques ambitieuses. Design, tech et stratégie sous un même toit.",
       emailVerified: null, passwordHash: null, plan: "pro", role: "user",
       onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, stripeCustomerId: null, stripeSubscriptionId: null,
-      stripePriceId: null, stripeCurrentPeriodEnd: null,
+      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "agency", themeColor: "#000000" },
     projects: [

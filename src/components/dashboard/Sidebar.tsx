@@ -68,7 +68,7 @@ function NavLink({ href, label, icon: Icon, badge, pathname, unreadCount }: NavL
       <Icon className={cn("w-4 h-4 shrink-0", active ? "text-indigo-400" : "")} />
       <span className="flex-1">{label}</span>
       {badge && unreadCount > 0 && (
-        <span className="text-[10px] font-bold bg-indigo-500 text-white px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none">
+        <span className="text-[10px] font-bold bg-indigo-500 text-white px-1.5 py-0.5 rounded-full min-w-18px] text-center leading-none">
           {unreadCount > 99 ? "99+" : unreadCount}
         </span>
       )}
@@ -87,10 +87,9 @@ interface SidebarProps {
 
 export function Sidebar({ user, username, plan, role, unreadCount = 0 }: SidebarProps) {
   const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-
-  // Fermer le menu quand on change de page
-  useEffect(() => { setOpen(false) }, [pathname])
+  // Stocker le pathname au moment de l'ouverture — open devient false automatiquement si pathname change
+  const [openedAt, setOpenedAt] = useState<string | null>(null)
+  const open = openedAt === pathname
 
   // Bloquer le scroll du body quand le menu est ouvert
   useEffect(() => {
@@ -123,7 +122,7 @@ export function Sidebar({ user, username, plan, role, unreadCount = 0 }: Sidebar
           <span className="font-bold text-white text-sm tracking-tight">Portflow</span>
         </Link>
         {/* Bouton fermer — mobile uniquement */}
-        <button onClick={() => setOpen(false)}
+        <button onClick={() => setOpenedAt(null)}
           className="md:hidden text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/8 transition-colors">
           <X className="w-5 h-5" />
         </button>
@@ -206,7 +205,7 @@ export function Sidebar({ user, username, plan, role, unreadCount = 0 }: Sidebar
     <>
       {/* Bouton hamburger — mobile uniquement */}
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => setOpenedAt(pathname)}
         className="md:hidden fixed top-3 left-4 z-40 p-2 rounded-xl bg-[#0F0F13] border border-white/10 text-white/60 hover:text-white transition-colors shadow-lg">
         <Menu className="w-5 h-5" />
       </button>
@@ -215,8 +214,8 @@ export function Sidebar({ user, username, plan, role, unreadCount = 0 }: Sidebar
       {open && (
         <button
           className="md:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm w-full h-full text-transparent border-none cursor-default"
-          onClick={() => setOpen(false)}
-          onKeyDown={(e) => { if (e.key === "Escape") setOpen(false) }}
+          onClick={() => setOpenedAt(null)}
+          onKeyDown={(e) => { if (e.key === "Escape") setOpenedAt(null) }}
           aria-label="Fermer le menu"
         >
           Fermer

@@ -49,9 +49,7 @@ export async function requestPasswordResetAction(email: string) {
     html: `
       <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; background: #0F0F13; color: #fff; border-radius: 16px; padding: 40px;">
         <div style="text-align: center; margin-bottom: 32px;">
-          <div style="display: inline-flex; align-items: center; gap: 10px; background: #4F46E5; border-radius: 12px; padding: 10px 16px;">
-            <span style="font-size: 18px; font-weight: bold; color: white;">⚡ Portflow</span>
-          </div>
+          <img src="${appUrl}/logo-email.svg" width="120" height="32" alt="Portflow" style="display:inline-block;" />
         </div>
         <h1 style="font-size: 22px; font-weight: bold; color: white; margin-bottom: 12px;">
           Réinitialisation du mot de passe

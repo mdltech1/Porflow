@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     await db.update(users).set({
       plan: "pro",
       planInterval: interval === "yearly" ? "yearly" : "monthly",
-      stripeCurrentPeriodEnd: expiresAt, // réutilisé comme planExpiresAt
+      subscriptionEndsAt: expiresAt,
     }).where(eq(users.id, userId))
 
     return NextResponse.json({ received: true })

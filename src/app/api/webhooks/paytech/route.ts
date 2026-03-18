@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     await db.update(users).set({
       plan: "pro",
       planInterval: interval === "yearly" ? "yearly" : "monthly",
-      stripeCurrentPeriodEnd: expiresAt, // Réutilisé comme date de fin d'abonnement
+      subscriptionEndsAt: expiresAt,
     }).where(eq(users.id, userId));
 
     return NextResponse.json({ success: true });

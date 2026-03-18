@@ -34,8 +34,8 @@ export default function CGUPage() {
         <p>Portflow propose plusieurs plans :</p>
         <ul>
           <li><strong>Plan Gratuit</strong> : 1 portfolio, sous-domaine portflow.site/username, fonctionnalités de base</li>
-          <li><strong>Plan Pro (5 900 FCFA/mois)</strong> : domaine personnalisé, analytics avancées</li>
-          <li><strong>Plan Business (19 000 FCFA/mois)</strong> : plusieurs portfolios, fonctionnalités premium</li>
+          <li><strong>Plan Pro (5 900 FCFA/mois ou 55 000 FCFA/an)</strong> : tous les templates, analytics avancées, export PDF, sans branding</li>
+          <li><strong>Plan Business (sur devis)</strong> : domaine personnalisé, SSL, support dédié et tout le plan Pro</li>
         </ul>
         <p>Les prix sont indiqués TTC. Portflow se réserve le droit de modifier ses tarifs avec un préavis de 30 jours.</p>
       </Section>
