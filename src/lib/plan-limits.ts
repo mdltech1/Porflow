@@ -5,40 +5,40 @@ const FREE_LIMITS = {
   templates: ["minimal", "creative"],
 }
 
-export type PlanName = "free" | "pro"
+export type PlanName = "free" | "pro" | "business"
 
 export function getPlanLimits(plan: string) {
-  if (plan === "pro") {
+  if (plan === "pro" || plan === "business") {
     return { projects: Infinity, skills: Infinity, templates: ALL_TEMPLATES }
   }
   return FREE_LIMITS
 }
 
 export function canUseTemplate(plan: string, templateId: string): boolean {
-  if (plan === "pro") return true
+  if (plan === "pro" || plan === "business") return true
   return FREE_LIMITS.templates.includes(templateId)
 }
 
 export function canAddProject(plan: string, currentCount: number): boolean {
-  if (plan === "pro") return true
+  if (plan === "pro" || plan === "business") return true
   return currentCount < FREE_LIMITS.projects
 }
 
 export function canAddSkill(plan: string, currentCount: number): boolean {
-  if (plan === "pro") return true
+  if (plan === "pro" || plan === "business") return true
   return currentCount < FREE_LIMITS.skills
 }
 
 export function hasAnalytics(plan: string): boolean {
-  return plan === "pro"
+  return plan === "pro" || plan === "business"
 }
 
 export function canRemoveBranding(plan: string): boolean {
-  return plan === "pro"
+  return plan === "pro" || plan === "business"
 }
 
 export function canUseCustomDomain(plan: string): boolean {
-  return plan === "pro"
+  return plan === "business"
 }
 
 // Templates disponibles par plan
