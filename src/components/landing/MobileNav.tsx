@@ -8,7 +8,7 @@ import { Menu, X, ArrowRight } from "lucide-react"
 const LINKS = [
   { label: "Templates", href: "#templates" },
   { label: "Fonctionnalités", href: "#how-it-works" },
-  { label: "Tarifs", href: "#pricing" },
+
   { label: "FAQ", href: "#faq" },
 ]
 

@@ -6,7 +6,7 @@ import { projects, portfolios, users } from "@/db/schema"
 import { eq, and } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 import { projectSchema } from "@/lib/validations/project"
-import { canAddProject } from "@/lib/plan-limits"
+
 
 function dbError(err: unknown): string {
   if (err instanceof Error) {
@@ -44,10 +44,6 @@ export async function createProjectAction(data: {
 
     const { portfolio, plan } = await getPortfolioWithPlan(session.user.id)
     const existing = await db.query.projects.findMany({ where: eq(projects.portfolioId, portfolio.id) })
-
-    if (!canAddProject(plan, existing.length)) {
-      return { error: "Limite du plan Gratuit atteinte (6 projets max). Passez à Pro pour en ajouter plus.", limitReached: true }
-    }
 
     await db.insert(projects).values({
       portfolioId: portfolio.id,

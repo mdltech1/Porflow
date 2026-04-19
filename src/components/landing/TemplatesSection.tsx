@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
-import { ArrowRight, Maximize2, ExternalLink, ChevronLeft, Lock } from "lucide-react"
-import { FREE_TEMPLATES } from "@/lib/plan-limits"
+import { ArrowRight, Maximize2, ExternalLink, ChevronLeft } from "lucide-react"
 import { PortfolioTemplate } from "@/components/templates"
 import { DEMO_DATA } from "@/lib/template-demo-data"
 
@@ -75,7 +74,6 @@ export function TemplatesSection() {
           {/* Template list */}
           <div className="space-y-1 max-h-135 overflow-y-auto pr-1">
             {TEMPLATES.map((t) => {
-              const isPro = !FREE_TEMPLATES.includes(t.id)
               return (
                 <motion.button
                   key={t.id}
@@ -88,10 +86,7 @@ export function TemplatesSection() {
                 >
                   <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: t.color }} />
                   <p className={["flex-1 text-sm font-semibold", active === t.id ? "text-white" : "text-white/50"].join(" ")}>{t.name}</p>
-                  {isPro
-                    ? <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg bg-indigo-500/15 text-indigo-300"><Lock className="w-2.5 h-2.5" />Pro</span>
-                    : <span className={["text-[10px] font-bold px-2 py-1 rounded-lg", t.tagColor].join(" ")}>{t.tag}</span>
-                  }
+                  <span className={["text-[10px] font-bold px-2 py-1 rounded-lg", t.tagColor].join(" ")}>{t.tag}</span>
                 </motion.button>
               )
             })}
@@ -145,27 +140,6 @@ export function TemplatesSection() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Overlay flou pour les templates Pro */}
-                {!FREE_TEMPLATES.includes(active) && (
-                  <motion.div
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-10"
-                    style={{ backdropFilter: "blur(12px)", background: "rgba(10,10,15,0.55)" }}
-                  >
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center">
-                      <Lock className="w-6 h-6 text-indigo-300" />
-                    </div>
-                    <div className="text-center">
-                      <p className="text-white font-bold text-lg">Template Pro</p>
-                      <p className="text-white/40 text-sm mt-1">Disponible dès 5 900 FCFA/mois</p>
-                    </div>
-                    <Link href="/signup"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)]">
-                      Débloquer tous les templates
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </motion.div>
-                )}
 
                 {/* Fade bottom */}
                 <div

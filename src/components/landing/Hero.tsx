@@ -157,21 +157,6 @@ export function Hero() {
 
           {/* Left */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/20 bg-amber-500/8 text-sm text-amber-300/80 mb-8"
-            >
-              <motion.span
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-                className="w-2 h-2 rounded-full bg-amber-400"
-              />
-              Offre Fondateur · Accès à vie à 25 000 FCFA
-              <ArrowRight className="w-3.5 h-3.5" />
-            </motion.div>
-
             <div className="overflow-hidden">
               <motion.h1
                 initial={{ opacity: 0, y: 40 }}
