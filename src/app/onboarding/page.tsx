@@ -10,9 +10,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap, Lock, Crown } from "lucide-react"
+import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { FREE_TEMPLATES } from "@/lib/plan-limits"
+
 import { PortfolioTemplate } from "@/components/templates"
 import { DEMO_DATA } from "@/lib/template-demo-data"
 
@@ -246,27 +246,18 @@ export default function OnboardingPage() {
                   {/* Liste templates */}
                   <div className="space-y-1 overflow-y-auto max-h-72 pr-1">
                     {TEMPLATES.map((t) => {
-                      const isFree = FREE_TEMPLATES.includes(t.id)
-                      const isLocked = !isFree
                       const isSelected = template === t.id
                       return (
                         <button key={t.id}
                           onClick={() => setTemplate(t.id)}
-                          disabled={isLocked}
                           className={cn(
                             "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all border",
-                            isLocked
-                              ? "border-transparent text-white/20 cursor-not-allowed opacity-50 pointer-events-none"
-                              : isSelected
-                                ? "bg-white/8 border-white/15 text-white"
-                                : "border-transparent text-white/40 hover:text-white/70 hover:bg-white/4"
+                            isSelected
+                              ? "bg-white/8 border-white/15 text-white"
+                              : "border-transparent text-white/40 hover:text-white/70 hover:bg-white/4"
                           )}>
                           <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: isSelected ? "#6366f1" : "#374151" }} />
                           <span className="flex-1 text-xs font-semibold truncate">{t.name}</span>
-                          {isLocked && <Lock className="w-3 h-3 text-white/25 shrink-0" />}
-                          {isLocked && (
-                            <span className="text-[9px] font-bold text-indigo-300/70">Pro</span>
-                          )}
                         </button>
                       )
                     })}
@@ -274,27 +265,7 @@ export default function OnboardingPage() {
 
                   {/* Preview */}
                   <div className="relative rounded-xl overflow-hidden bg-white/3 border border-white/8" style={{ height: 280 }}>
-                    {(() => {
-                      const isFree = FREE_TEMPLATES.includes(template)
-                      const isLocked = !isFree
-                      return (
-                        <>
-                          <TemplateScaledPreview id={template} />
-                          {isLocked && (
-                            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center">
-                                <Crown className="w-5 h-5 text-indigo-300" />
-                              </div>
-                              <div className="text-center">
-                                <p className="text-sm font-bold text-white">Template Pro</p>
-                                <p className="text-xs text-white/40 mt-1">Disponible dès 5 900 FCFA/mois</p>
-                              </div>
-                              <p className="text-xs text-indigo-400">Créez votre compte gratuit d&apos;abord →</p>
-                            </div>
-                          )}
-                        </>
-                      )
-                    })()}
+                    <TemplateScaledPreview id={template} />
                   </div>
                 </div>
 

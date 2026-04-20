@@ -11,9 +11,9 @@ import { Switch } from "@/components/ui/switch"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { toast } from "sonner"
-import { Loader2, Eye, Save, X, AlignLeft, AlignCenter, AlignRight, Type, Maximize2, Circle, Square, GripVertical, Plus, LayoutList, LayoutGrid, Zap, Wind, Minus, BarChart2, Tag, Grid3x3, Lock, Crown } from "lucide-react"
+import { Loader2, Eye, Save, X, AlignLeft, AlignCenter, AlignRight, Type, Maximize2, Circle, Square, GripVertical, Plus, LayoutList, LayoutGrid, Zap, Wind, Minus, BarChart2, Tag, Grid3x3 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { FREE_TEMPLATES } from "@/lib/plan-limits"
+
 import Link from "next/link"
 
 type DesignOptions = {
@@ -224,37 +224,17 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
 
         {/* ── Templates ── */}
         <TabsContent value="template" className="mt-4 space-y-4">
-          {user.plan !== "pro" && (
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
-              <Crown className="w-4 h-4 text-indigo-400 shrink-0" />
-              <p className="text-sm text-white/60 flex-1">
-                10 templates verrouillés.{" "}
-                <Link href="/dashboard/billing" className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors">
-                  Passer à Pro →
-                </Link>
-              </p>
-            </div>
-          )}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {TEMPLATES.map((t) => {
-              const isFree = FREE_TEMPLATES.includes(t.id)
-              const isLocked = user.plan !== "pro" && !isFree
               const isSelected = template === t.id
               return (
                 <button key={t.id}
-                  onClick={() => !isLocked && setTemplate(t.id)}
-                  disabled={isLocked}
-                  title={isLocked ? "Réservé au plan Pro" : t.desc}
+                  onClick={() => setTemplate(t.id)}
+                  title={t.desc}
                   className={cn(
                     "relative p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all text-center",
-                    isSelected ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3",
-                    isLocked ? "opacity-50 cursor-not-allowed" : "hover:border-white/20",
+                    isSelected ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20",
                   )}>
-                  {isLocked && (
-                    <div className="absolute top-2 right-2 w-5 h-5 rounded-md bg-white/8 flex items-center justify-center">
-                      <Lock className="w-3 h-3 text-white/40" />
-                    </div>
-                  )}
                   <span className="text-2xl">{t.emoji}</span>
                   <div>
                     <p className="text-xs font-semibold text-white/80">{t.name}</p>

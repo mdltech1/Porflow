@@ -8,7 +8,7 @@ import Link from "next/link"
 import {
   Eye, FolderKanban, ExternalLink, ArrowRight, Plus,
   Palette, BarChart3, Sparkles, Briefcase, GraduationCap,
-  Package, CheckCircle2, Circle, ChevronRight, User, FileDown, Lock,
+  Package, CheckCircle2, Circle, ChevronRight, User, FileDown,
 } from "lucide-react"
 
 export default async function DashboardPage() {
@@ -92,13 +92,11 @@ export default async function DashboardPage() {
     { label: "Vues totales", value: totalViews, icon: Eye, href: "/dashboard/analytics", color: "text-emerald-400", bg: "bg-emerald-500/10" },
   ]
 
-  const isPro = dbUser?.plan === "pro"
-
   const QUICK_ACTIONS = [
     { href: "/dashboard/projects", label: "Nouveau projet", icon: Plus, desc: "Enrichissez votre portfolio", pro: false },
     { href: "/dashboard/design", label: "Personnaliser le design", icon: Palette, desc: "Templates, couleurs, mise en page", pro: false },
     { href: "/dashboard/analytics", label: "Voir les analytics", icon: BarChart3, desc: "Suivez vos visites", pro: false },
-    { href: isPro ? "/api/cv" : "/dashboard/billing", label: "Exporter en PDF", icon: FileDown, desc: isPro ? "Télécharger votre CV au format PDF" : "Fonctionnalité Pro — Passer à Pro", pro: !isPro },
+    { href: "/api/cv", label: "Exporter en PDF", icon: FileDown, desc: "Télécharger votre CV au format PDF", pro: false },
   ]
 
   return (
@@ -119,21 +117,12 @@ export default async function DashboardPage() {
           <span className={`text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-full ${portfolio.isPublished ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-400"}`}>
             {portfolio.isPublished ? "● Publié" : "○ Brouillon"}
           </span>
-          {isPro ? (
-            // eslint-disable-next-line @next/next/no-html-link-for-pages
-            <a href="/api/cv"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
-              <FileDown className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exporter CV</span>
-            </a>
-          ) : (
-            <Link href="/dashboard/billing"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/30 hover:text-indigo-400 hover:border-indigo-500/30 hover:bg-indigo-500/5 text-xs sm:text-sm transition-all group">
-              <Lock className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exporter CV</span>
-              <span className="hidden sm:inline text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400">Pro</span>
-            </Link>
-          )}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/api/cv"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
+            <FileDown className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Exporter CV</span>
+          </a>
           <Link href={portfolioUrl} target="_blank"
             className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
             <ExternalLink className="w-3.5 h-3.5" />

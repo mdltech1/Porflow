@@ -6,36 +6,28 @@ import { Plus, Minus } from "lucide-react"
 
 const FAQS = [
   {
-    q: "Portflow est-il vraiment gratuit ?",
-    a: "Oui, le plan gratuit est disponible pour toujours sans carte bancaire. Il inclut 1 portfolio publié, 2 templates et jusqu'à 6 projets. Vous pouvez passer à Pro quand vous en avez besoin.",
-  },
-  {
-    q: "Quels moyens de paiement acceptez-vous ?",
-    a: "Nous acceptons Orange Money, Wave, Free Money, et les cartes bancaires via PayTech SN. Le paiement est 100% sécurisé et vous recevez une confirmation instantanée.",
-  },
-  {
-    q: "Puis-je annuler mon abonnement Pro à tout moment ?",
-    a: "Oui, vous pouvez résilier à tout moment depuis votre tableau de bord. Vous continuez à profiter du plan Pro jusqu'à la fin de la période payée, sans frais supplémentaires.",
-  },
-  {
-    q: "Qu'est-ce que l'offre Lifetime Fondateur ?",
-    a: "C'est une offre unique à 25 000 FCFA qui vous donne accès au plan Pro pour toujours — sans abonnement mensuel ou annuel. Elle expire le 30 avril 2026 et ne sera plus disponible après cette date.",
+    q: "Portflow est-il gratuit ?",
+    a: "Oui, Portflow est entièrement gratuit. Créez votre compte, choisissez votre template et publiez votre portfolio — sans carte bancaire, sans limite.",
   },
   {
     q: "Ai-je besoin de compétences techniques pour utiliser Portflow ?",
     a: "Aucune compétence technique n'est requise. Portflow est conçu pour être utilisé par n'importe qui — étudiants, professionnels, créatifs. Si vous savez remplir un formulaire, vous pouvez créer un portfolio.",
   },
   {
+    q: "Puis-je changer de template après la création ?",
+    a: "Oui, vous pouvez changer de template à tout moment depuis votre tableau de bord, sans perdre vos données. Tous les templates sont disponibles librement.",
+  },
+  {
+    q: "Comment fonctionne l'export CV PDF ?",
+    a: "En un clic depuis votre tableau de bord, Portflow génère un CV professionnel en PDF à partir de vos données : expériences, compétences, projets et formation. Il est prêt à être envoyé à un recruteur.",
+  },
+  {
     q: "Puis-je utiliser mon propre nom de domaine ?",
-    a: "Oui, avec le plan Business. Votre portfolio sera accessible via votre propre domaine (ex: votreprenom.com). Contactez-nous sur WhatsApp pour en savoir plus — nous gérons toute la configuration DNS pour vous.",
+    a: "Oui, votre portfolio peut être accessible via votre propre domaine (ex: votreprenom.com). Contactez-nous sur WhatsApp pour en savoir plus — nous gérons toute la configuration DNS pour vous.",
   },
   {
     q: "Mes données sont-elles en sécurité ?",
     a: "Oui. Toutes vos données sont chiffrées, hébergées sur des serveurs sécurisés et ne sont jamais vendues à des tiers. Vous pouvez supprimer votre compte et toutes vos données à tout moment depuis les paramètres.",
-  },
-  {
-    q: "Comment fonctionne l'export CV PDF ?",
-    a: "En un clic depuis votre tableau de bord (plan Pro uniquement), Portflow génère un CV professionnel en PDF à partir de vos données : expériences, compétences, projets et formation. Il est prêt à être envoyé à un recruteur.",
   },
 ]
 

@@ -3,7 +3,8 @@ import Link from "next/link"
 import { Hero } from "@/components/landing/Hero"
 import { HowItWorks } from "@/components/landing/HowItWorks"
 import { TemplatesSection } from "@/components/landing/TemplatesSection"
-import { Pricing } from "@/components/landing/Pricing"
+
+import { Stats } from "@/components/landing/Stats"
 import { FAQ } from "@/components/landing/FAQ"
 import { MobileNav } from "@/components/landing/MobileNav"
 import { ScrollProgress } from "@/components/landing/ScrollProgress"
@@ -46,7 +47,7 @@ export default async function LandingPage() {
           <div className="hidden md:flex items-center gap-8">
             <Link href="#templates" className="text-sm text-white/50 hover:text-white transition-colors">Templates</Link>
             <Link href="#how-it-works" className="text-sm text-white/50 hover:text-white transition-colors">Fonctionnalités</Link>
-            <Link href="#pricing" className="text-sm text-white/50 hover:text-white transition-colors">Tarifs</Link>
+
             <Link href="#faq" className="text-sm text-white/50 hover:text-white transition-colors">FAQ</Link>
           </div>
 
@@ -72,9 +73,9 @@ export default async function LandingPage() {
       </nav>
 
       <Hero />
+      <Stats />
       <HowItWorks />
       <TemplatesSection />
-      <Pricing />
       <FAQ />
 
       {/* Footer */}
@@ -154,7 +155,7 @@ export default async function LandingPage() {
                 {[
                   { label: "Templates", href: "#templates" },
                   { label: "Fonctionnalités", href: "#how-it-works" },
-                  { label: "Tarifs", href: "#pricing" },
+
                   { label: "FAQ", href: "#faq" },
                 ].map(l => (
                   <li key={l.label}>

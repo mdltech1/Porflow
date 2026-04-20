@@ -5,7 +5,7 @@ import { db } from "@/db"
 import { skills, portfolios, users } from "@/db/schema"
 import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
-import { canAddSkill } from "@/lib/plan-limits"
+
 
 function dbError(err: unknown): string {
   if (err instanceof Error) {
@@ -34,10 +34,6 @@ export async function createSkillAction(data: { name: string; level: number; cat
   try {
     const { portfolioId, plan } = await getPortfolioWithPlan()
     const existing = await db.query.skills.findMany({ where: eq(skills.portfolioId, portfolioId) })
-
-    if (!canAddSkill(plan, existing.length)) {
-      return { error: "Limite du plan Gratuit atteinte (8 compétences max). Passez à Pro pour en ajouter plus.", limitReached: true }
-    }
 
     await db.insert(skills).values({
       portfolioId,
