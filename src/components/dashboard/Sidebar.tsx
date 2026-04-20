@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import {
   LayoutDashboard, User, FolderKanban, Palette,
   BarChart3, Settings, LogOut, ExternalLink, Zap, Sparkles, Briefcase,
-  GraduationCap, Package, Inbox, CreditCard, Crown, Shield, Menu, X,
+  GraduationCap, Package, Inbox, Shield, Menu, X,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -38,7 +38,6 @@ const NAV_GROUPS = [
     id: "account",
     label: null,
     items: [
-      { href: "/dashboard/billing",  label: "Abonnement",  icon: CreditCard },
       { href: "/dashboard/settings", label: "Paramètres",  icon: Settings },
     ],
   },
@@ -80,12 +79,11 @@ function NavLink({ href, label, icon: Icon, badge, pathname, unreadCount }: NavL
 interface SidebarProps {
   readonly user: { readonly name?: string | null; readonly email?: string | null; readonly image?: string | null }
   readonly username?: string
-  readonly plan?: string
   readonly role?: string
   readonly unreadCount?: number
 }
 
-export function Sidebar({ user, username, plan, role, unreadCount = 0 }: SidebarProps) {
+export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps) {
   const pathname = usePathname()
   // Stocker le pathname au moment de l'ouverture — open devient false automatiquement si pathname change
   const [openedAt, setOpenedAt] = useState<string | null>(null)
@@ -97,19 +95,11 @@ export function Sidebar({ user, username, plan, role, unreadCount = 0 }: Sidebar
     return () => { document.body.style.overflow = "" }
   }, [open])
 
-  const planBadge = (() => {
-    if (role === "admin") {
-      return (
-        <span className="flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide">
-          <Shield className="w-2.5 h-2.5" />Admin
-        </span>
-      )
-    }
-    if (plan === "pro") {
-      return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide">Pro</span>
-    }
-    return <span className="text-[10px] text-white/30">Plan Gratuit</span>
-  })()
+  const planBadge = role === "admin" ? (
+    <span className="flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 uppercase tracking-wide">
+      <Shield className="w-2.5 h-2.5" />Admin
+    </span>
+  ) : null
 
   const sidebarContent = (
     <>
@@ -165,17 +155,6 @@ export function Sidebar({ user, username, plan, role, unreadCount = 0 }: Sidebar
           </Link>
         )}
 
-        {plan !== "pro" && (
-          <Link href="/dashboard/billing"
-            className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-indigo-600/10 border border-indigo-500/20 hover:bg-indigo-600/15 transition-colors group">
-            <Crown className="w-4 h-4 text-indigo-400 shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-indigo-300">Passer à Pro</p>
-              <p className="text-[10px] text-indigo-400/60">4 583 FCFA/mois · annuel</p>
-            </div>
-            <Zap className="w-3 h-3 text-indigo-400/50 group-hover:text-indigo-400 transition-colors" />
-          </Link>
-        )}
 
         {/* User card */}
         <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/3 border border-white/5">

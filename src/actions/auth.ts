@@ -20,6 +20,11 @@ export async function loginAction(email: string, password: string) {
       switch (error.type) {
         case "CredentialsSignin":
           return { error: "Email ou mot de passe incorrect" }
+        case "CallbackRouteError":
+          return {
+            error:
+              "Connexion impossible au service d'authentification. Verifiez la configuration de la base de donnees.",
+          }
         default:
           return { error: "Une erreur s'est produite" }
       }
@@ -45,7 +50,7 @@ export async function signupAction(formData: {
   })
 
   if (existingUser) {
-    return { error: "Un compte existe déjà avec cet email" }
+    return { error: "Un compte existe deja avec cet email" }
   }
 
   const passwordHash = await bcrypt.hash(password, 12)
@@ -65,7 +70,13 @@ export async function signupAction(formData: {
     })
   } catch (error) {
     if (error instanceof AuthError) {
-      return { error: "Compte créé mais connexion échouée" }
+      if (error.type === "CallbackRouteError") {
+        return {
+          error:
+            "Compte cree, mais connexion impossible (base de donnees non accessible).",
+        }
+      }
+      return { error: "Compte cree mais connexion echouee" }
     }
     throw error
   }

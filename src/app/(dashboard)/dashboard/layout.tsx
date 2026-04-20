@@ -34,7 +34,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <Sidebar
         user={{ name: dbUser?.name, email: dbUser?.email, image: dbUser?.image }}
         username={portfolio?.username}
-        plan={dbUser?.plan}
         role={dbUser?.role}
         unreadCount={unreadCount}
       />
