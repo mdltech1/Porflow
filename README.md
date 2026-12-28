@@ -61,6 +61,9 @@ npm run db:seed      # Données de démo, base locale uniquement
 > Une base créée avec `db:push` n'a pas d'historique de migrations : continuez avec `db:push`,
 > car `db:migrate` tenterait de recréer les tables existantes.
 
+Le mot de passe des comptes de démo est aléatoire et affiché à la fin du seed. Pour le renouveler :
+`npm run db:rotate-demo` (simulation), puis `npm run db:rotate-demo apply`.
+
 ### 5. Lancer en développement
 
 ```bash

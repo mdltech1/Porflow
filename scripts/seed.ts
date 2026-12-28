@@ -6,6 +6,7 @@
 
 import { config } from "dotenv"
 config({ path: ".env.local" })
+import { randomBytes } from "node:crypto"
 import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"
 import bcrypt from "bcryptjs"
@@ -29,7 +30,9 @@ function randomDate(daysAgo: number) {
 
 // ─── Données de démo ────────────────────────────────────────────────────────
 
-const PASSWORD_HASH = bcrypt.hashSync("Demo@1234", 10)
+// Aléatoire à chaque exécution, ou fixé avec SEED_PASSWORD. Affiché à la fin du script.
+const PASSWORD = process.env.SEED_PASSWORD || randomBytes(18).toString("base64url")
+const PASSWORD_HASH = bcrypt.hashSync(PASSWORD, 12)
 
 const USERS: Array<{
   name: string; email: string; profession: string; bio: string
@@ -357,7 +360,7 @@ const SERVICES_BY_PROFESSION: Record<string, Array<{
 // ─── Seed ────────────────────────────────────────────────────────────────────
 
 async function seed() {
-  // Le mot de passe de démo est public : jamais de seed sur une base distante par erreur.
+  // Jamais de données fictives sur une base distante par erreur.
   const { hostname } = new URL(process.env.DATABASE_URL ?? "postgresql://localhost")
   if (!["localhost", "127.0.0.1", "[::1]"].includes(hostname) && process.env.ALLOW_REMOTE_SEED !== "true") {
     throw new Error(`Seed refusé sur l'hôte distant ${hostname} (ALLOW_REMOTE_SEED=true pour forcer)`)
@@ -491,7 +494,7 @@ async function seed() {
 
   console.log("\n✨ Seed terminé !\n")
   console.log("┌──────────────────────────────────────────────────────────────┐")
-  console.log("│  IDENTIFIANTS DE CONNEXION (mot de passe : Demo@1234)        │")
+  console.log("│  IDENTIFIANTS DE CONNEXION                                   │")
   console.log("├──────────────────────────────────────────────────────────────┤")
   console.log("│  sophie@portflow.demo  →  Creative                           │")
   console.log("│  lucas@portflow.demo   →  Developer                          │")
@@ -503,6 +506,8 @@ async function seed() {
   console.log("│  /sophie-martin  /lucas-bernard  /emma-rousseau              │")
   console.log("│  /theo-dupont    /camille-leroy                              │")
   console.log("└──────────────────────────────────────────────────────────────┘")
+
+  console.log(`\nMot de passe des comptes créés pendant cette exécution : ${PASSWORD}`)
 
   await pool.end()
 }
