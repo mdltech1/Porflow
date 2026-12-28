@@ -54,7 +54,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           className="flex items-end justify-between mb-16"
         >
           <div>
-            <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Projets sélectionnés</p>
+            <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Projets sélectionnés</p>
             <h2 className={cn(syne.className, "text-3xl md:text-6xl font-extrabold tracking-tight text-white")}>
               {sectionTitle("projects")}
             </h2>
@@ -101,7 +101,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                     {p.link && <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-white/60 transition-all shrink-0" />}
                   </div>
                   {p.description && (
-                    <p className="text-sm text-white/40 leading-relaxed line-clamp-2 mb-2">{p.description}</p>
+                    <p className="text-sm text-white/55 leading-relaxed line-clamp-2 mb-2">{p.description}</p>
                   )}
                   {p.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
@@ -161,18 +161,18 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                     <h3 className={cn(syne.className, "text-2xl font-extrabold text-white leading-tight")}>{p.title}</h3>
                     {p.link && (
                       <a
-                        href={p.link}
+                        href={p.link} aria-label={`Voir le projet ${p.title}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:text-white hover:border-white/30 transition-all shrink-0"
+                        className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/55 hover:text-white hover:border-white/30 transition-all shrink-0"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
                   {p.description && (
-                    <p className="text-white/40 text-sm leading-relaxed mb-5 line-clamp-2">{p.description}</p>
+                    <p className="text-white/55 text-sm leading-relaxed mb-5 line-clamp-2">{p.description}</p>
                   )}
                   {p.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-2">
@@ -180,7 +180,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                         <span
                           key={t}
                           className="text-xs px-3 py-1.5 rounded-full border"
-                          style={{ borderColor: `${primary}25`, color: `${primary}80` }}
+                          style={{ borderColor: `${primary}25`, color: primary }}
                         >
                           {t}
                         </span>
@@ -213,7 +213,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
             >
               <div className="flex justify-between items-center mb-2">
                 <span className="font-semibold text-white/80 text-sm">{s.name}</span>
-                {s.level != null && <span className="text-xs text-white/30 font-mono">{s.level}%</span>}
+                {s.level != null && <span className="text-xs text-white/55 font-mono">{s.level}%</span>}
               </div>
               {s.level != null && (
                 <div className="h-0.75 bg-white/6 rounded-full overflow-hidden">
@@ -292,7 +292,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Expertise</p>
+          <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Expertise</p>
           <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("skills")}
           </h2>
@@ -312,7 +312,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Parcours</p>
+          <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Parcours</p>
           <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("experience")}
           </h2>
@@ -334,13 +334,13 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="shrink-0 md:w-36 pt-1">
-                <span className="font-mono text-xs text-white/25">{e.startDate} — {e.endDate ?? "Présent"}</span>
+                <span className="font-mono text-xs text-white/55">{e.startDate} — {e.endDate ?? "Présent"}</span>
               </div>
               <div className="flex-1">
                 <h3 className={cn(syne.className, "font-bold text-white text-2xl leading-tight")}>{e.role}</h3>
                 <p className="text-sm font-semibold mt-1" style={{ color: primary }}>{e.company}</p>
                 {e.description && (
-                  <p className="text-sm text-white/35 mt-4 leading-relaxed max-w-xl">{e.description}</p>
+                  <p className="text-sm text-white/55 mt-4 leading-relaxed max-w-xl">{e.description}</p>
                 )}
               </div>
             </motion.div>
@@ -360,7 +360,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Académique</p>
+          <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Académique</p>
           <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("education")}
           </h2>
@@ -379,7 +379,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="shrink-0 md:w-36 pt-1">
-                <span className="font-mono text-xs text-white/25">{e.startDate} — {e.endDate ?? "Présent"}</span>
+                <span className="font-mono text-xs text-white/55">{e.startDate} — {e.endDate ?? "Présent"}</span>
               </div>
               <div className="flex-1">
                 <h3 className={cn(syne.className, "font-bold text-white text-2xl leading-tight")}>
@@ -387,7 +387,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                 </h3>
                 <p className="text-sm font-semibold mt-1" style={{ color: primary }}>{e.school}</p>
                 {e.description && (
-                  <p className="text-sm text-white/35 mt-4 leading-relaxed max-w-xl">{e.description}</p>
+                  <p className="text-sm text-white/55 mt-4 leading-relaxed max-w-xl">{e.description}</p>
                 )}
               </div>
             </motion.div>
@@ -407,7 +407,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Prestations</p>
+          <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Prestations</p>
           <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             {sectionTitle("services")}
           </h2>
@@ -435,7 +435,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                 )}
               </div>
               {s.description && (
-                <p className="text-sm text-white/40 leading-relaxed">{s.description}</p>
+                <p className="text-sm text-white/55 leading-relaxed">{s.description}</p>
               )}
             </motion.div>
           ))}
@@ -454,7 +454,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs text-white/30 uppercase tracking-[0.3em] mb-4">Contact</p>
+          <p className="text-xs text-white/55 uppercase tracking-[0.3em] mb-4">Contact</p>
           <h2 className={cn(syne.className, "text-3xl md:text-5xl font-extrabold text-white mb-14")}>
             Travaillons <span style={{ color: primary }}>ensemble</span>
           </h2>
@@ -467,7 +467,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           className="max-w-lg"
         >
           {user.email && (
-            <p className="text-sm text-white/40 mb-6 leading-relaxed">
+            <p className="text-sm text-white/55 mb-6 leading-relaxed">
               Envoyez-moi un message directement ou écrivez à{" "}
               <a href={`mailto:${user.email}`} className="font-medium hover:underline" style={{ color: primary }}>
                 {user.email}
@@ -536,13 +536,13 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           transition={{ duration: 0.5 }}
           className="flex items-center justify-between relative z-10"
         >
-          <div className={cn(syne.className, "text-sm font-bold text-white/30 uppercase tracking-[0.2em]")}>
+          <div className={cn(syne.className, "text-sm font-bold text-white/55 uppercase tracking-[0.2em]")}>
             {words[0]}
           </div>
           {sc.contact && user.email && (
             <a
               href={`mailto:${user.email}`}
-              className="text-sm font-semibold px-5 py-2.5 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/5 transition-all text-white/50 hover:text-white"
+              className="text-sm font-semibold px-5 py-2.5 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/5 transition-all text-white/55 hover:text-white"
             >
               Disponible
             </a>
@@ -555,16 +555,16 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="text-sm font-medium uppercase tracking-[0.3em] mb-10 text-white/25"
+            className="text-sm font-medium uppercase tracking-[0.3em] mb-10 text-white/55"
           >
             {user.profession}
           </motion.p>
 
           {/* Masked text reveal */}
-          <div className="overflow-hidden">
+          <h1 className="overflow-hidden">
             {words.map((word, i) => (
-              <div key={`${word}-${i}`} className="overflow-hidden">
-                <motion.div
+              <span key={`${word}-${i}`} className="block overflow-hidden">
+                <motion.span className="block"
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ delay: 0.3 + i * 0.13, duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
@@ -581,17 +581,17 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
                       <span style={{ color: primary }}>{word}</span>
                     )}
                   </span>
-                </motion.div>
-              </div>
+                </motion.span>
+              </span>
             ))}
-          </div>
+          </h1>
 
           {user.bio && (
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75, duration: 0.55 }}
-              className="mt-10 text-lg text-white/40 max-w-lg leading-relaxed"
+              className="mt-10 text-lg text-white/55 max-w-lg leading-relaxed"
             >
               {user.bio}
             </motion.p>
@@ -627,7 +627,7 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="flex items-center gap-4 text-white/20 text-[10px] uppercase tracking-widest relative z-10"
+          className="flex items-center gap-4 text-white/55 text-[10px] uppercase tracking-widest relative z-10"
         >
           <div className="w-12 h-px bg-white/10" />
           Scroll
@@ -637,8 +637,8 @@ export function CreativeTemplate({ user, portfolio, projects, skills, experience
       {sc.order.map((id) => renderSection(id))}
 
       <footer className="py-10 text-center border-t border-white/6">
-        <span className="text-xs text-white/12">
-          {user.name} · <Link href="/" className="hover:text-white/30 transition-colors">Portflow</Link>
+        <span className="text-xs text-white/55">
+          {user.name} · <Link href="/" className="hover:text-white/80 transition-colors">Portflow</Link>
         </span>
       </footer>
     </div>

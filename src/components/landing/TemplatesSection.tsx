@@ -1,8 +1,8 @@
 "use client"
 
 import { SITE_HOST } from "@/lib/site"
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect, useRef } from "react"
+import { motion, AnimatePresence, useInView } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight, Maximize2, ExternalLink, ChevronLeft } from "lucide-react"
 import { PortfolioTemplate } from "@/components/templates"
@@ -16,18 +16,20 @@ const TEMPLATES = [
   { id: "artist",       name: "Artiste",      tag: "Visuel",        color: "#F59E0B", tagColor: "bg-amber-500/15 text-amber-300" },
   { id: "consultant",   name: "Consultant",   tag: "Services",      color: "#4F46E5", tagColor: "bg-indigo-500/15 text-indigo-300" },
   { id: "founder",      name: "Founder",      tag: "Startup",       color: "#10B981", tagColor: "bg-emerald-500/15 text-emerald-300" },
-  { id: "photographer", name: "Photographe",  tag: "Galerie",       color: "#E5E7EB", tagColor: "bg-white/10 text-white/50" },
+  { id: "photographer", name: "Photographe",  tag: "Galerie",       color: "#E5E7EB", tagColor: "bg-white/10 text-white/55" },
   { id: "academic",     name: "Académique",   tag: "Recherche",     color: "#1E3A5F", tagColor: "bg-blue-900/30 text-blue-300" },
   { id: "video",        name: "Vidéaste",     tag: "Cinéma",        color: "#EF4444", tagColor: "bg-red-500/15 text-red-300" },
   { id: "designer",     name: "Designer",     tag: "Bento",         color: "#7C3AED", tagColor: "bg-violet-500/15 text-violet-300" },
-  { id: "agency",       name: "Agence",       tag: "Éditorial",     color: "#000000", tagColor: "bg-white/8 text-white/40" },
+  { id: "agency",       name: "Agence",       tag: "Éditorial",     color: "#000000", tagColor: "bg-white/8 text-white/55" },
 ]
 
 function TemplatePreview({ id, scale = 0.4 }: { id: string; scale?: number }) {
   const data = DEMO_DATA[id]
   if (!data) return null
   return (
+    // Aperçu décoratif : hors de la navigation clavier et des lecteurs d'écran.
     <div
+      inert
       className="absolute top-0 left-0 origin-top-left pointer-events-none"
       style={{ width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})` }}
     >
@@ -39,6 +41,10 @@ function TemplatePreview({ id, scale = 0.4 }: { id: string; scale?: number }) {
 export function TemplatesSection() {
   const [active, setActive] = useState("minimal")
   const [fullscreen, setFullscreen] = useState<string | null>(null)
+
+  // Le template d'aperçu n'est chargé qu'à l'approche de la section.
+  const previewRef = useRef<HTMLDivElement>(null)
+  const showPreview = useInView(previewRef, { once: true, margin: "300px" })
 
   const activeTemplate = TEMPLATES.find(t => t.id === active)!
   const activeData = DEMO_DATA[active]
@@ -66,12 +72,12 @@ export function TemplatesSection() {
               choisissez le vôtre
             </span>
           </h2>
-          <p className="text-white/40 max-w-lg mx-auto">
+          <p className="text-white/55 max-w-lg mx-auto">
             {"Chaque template est entièrement personnalisable. Couleur, police, sections — tout s'adapte à votre identité."}
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[240px_1fr] gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 items-start">
           {/* Template list */}
           <div className="space-y-1 max-h-135 overflow-y-auto pr-1">
             {TEMPLATES.map((t) => {
@@ -86,7 +92,7 @@ export function TemplatesSection() {
                   ].join(" ")}
                 >
                   <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: t.color }} />
-                  <p className={["flex-1 text-sm font-semibold", active === t.id ? "text-white" : "text-white/50"].join(" ")}>{t.name}</p>
+                  <p className={["flex-1 text-sm font-semibold", active === t.id ? "text-white" : "text-white/55"].join(" ")}>{t.name}</p>
                   <span className={["text-[10px] font-bold px-2 py-1 rounded-lg", t.tagColor].join(" ")}>{t.tag}</span>
                 </motion.button>
               )
@@ -116,20 +122,22 @@ export function TemplatesSection() {
                   <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="bg-white/5 border border-white/8 rounded-lg px-6 py-1.5 text-xs text-white/30 font-mono">
+                  <div className="bg-white/5 border border-white/8 rounded-lg px-6 py-1.5 text-xs text-white/55 font-mono">
                     {SITE_HOST}/demo
                   </div>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Voir le template en plein écran"
                   onClick={() => setFullscreen(active)}
-                  className="text-white/20 hover:text-white/60 transition-colors p-1 rounded-lg hover:bg-white/5"
+                  className="text-white/55 hover:text-white/80 transition-colors p-1 rounded-lg hover:bg-white/5"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Template render at scale */}
-              <div className="relative overflow-hidden bg-white" style={{ height: "520px" }}>
+              <div ref={previewRef} className="relative overflow-hidden bg-white" style={{ height: "520px" }}>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active}
@@ -137,7 +145,7 @@ export function TemplatesSection() {
                     transition={{ duration: 0.2 }}
                     className="absolute inset-0"
                   >
-                    <TemplatePreview id={active} scale={0.4} />
+                    {showPreview && <TemplatePreview id={active} scale={0.4} />}
                   </motion.div>
                 </AnimatePresence>
 
@@ -152,7 +160,7 @@ export function TemplatesSection() {
                 <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between">
                   <div>
                     <p className="text-white text-sm font-bold">{activeTemplate.name}</p>
-                    <p className="text-white/40 text-xs">{activeData?.user.profession}</p>
+                    <p className="text-white/55 text-xs">{activeData?.user.profession}</p>
                   </div>
                   <div className="flex gap-2">
                     <button
@@ -175,16 +183,16 @@ export function TemplatesSection() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between mt-3 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mt-3 px-1">
               <div className="flex items-center gap-2">
                 <span className={["text-xs font-bold px-2.5 py-1 rounded-lg", activeTemplate.tagColor].join(" ")}>
                   {activeTemplate.tag}
                 </span>
-                <span className="text-white/30 text-xs">Personnalisable à 100%</span>
+                <span className="text-white/55 text-xs">Personnalisable à 100%</span>
               </div>
               <Link
                 href={`/signup?template=${active}`}
-                className="text-xs text-white/40 hover:text-white/80 flex items-center gap-1 transition-colors"
+                className="text-xs text-white/55 hover:text-white/80 flex items-center gap-1 transition-colors"
               >
                 <ExternalLink className="w-3 h-3" />
                 Commencer avec ce template
@@ -201,10 +209,10 @@ export function TemplatesSection() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-100 bg-black/90 backdrop-blur-sm flex flex-col"
             onClick={() => setFullscreen(null)}
-            role="dialog" aria-modal="true"
+            role="dialog" aria-modal="true" aria-label="Aperçu du template"
           >
             <div
-              className="flex items-center justify-between px-6 py-4 border-b border-white/10 shrink-0 bg-[#0A0A0F]"
+              className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-white/10 shrink-0 bg-[#0A0A0F]"
               onClick={e => e.stopPropagation()}
             >
               {/* Bouton retour bien visible */}
@@ -216,10 +224,10 @@ export function TemplatesSection() {
                 Retour aux templates
               </button>
 
-              <div className="flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
+              <div className="hidden lg:flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: TEMPLATES.find(t => t.id === fullscreen)?.color }} />
                 <span className="text-white/60 text-sm font-mono">{SITE_HOST}/demo</span>
-                <span className="text-white/20 text-xs ml-1">— Aperçu</span>
+                <span className="text-white/55 text-xs ml-1">— Aperçu</span>
               </div>
 
               <Link

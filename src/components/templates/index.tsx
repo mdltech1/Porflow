@@ -1,6 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import { MotionConfig } from "framer-motion"
 import type { PortfolioData } from "@/db/schema"
 import type { TemplateName } from "@/lib/templates"
 
@@ -22,5 +23,11 @@ const TEMPLATE_MAP = {
 
 export function PortfolioTemplate({ data }: { data: PortfolioData }) {
   const Template = TEMPLATE_MAP[data.portfolio.template as TemplateName] ?? TEMPLATE_MAP.minimal
-  return <Template {...data} />
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="light bg-background text-foreground scheme-light">
+        <Template {...data} />
+      </div>
+    </MotionConfig>
+  )
 }

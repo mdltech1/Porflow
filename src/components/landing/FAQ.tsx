@@ -48,7 +48,7 @@ export function FAQ() {
             Questions{" "}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-violet-400">fréquentes</span>
           </h2>
-          <p className="mt-4 text-white/40 max-w-md mx-auto">
+          <p className="mt-4 text-white/55 max-w-md mx-auto">
             Tout ce que vous devez savoir avant de commencer.
           </p>
         </motion.div>
@@ -85,7 +85,7 @@ export function FAQ() {
                     transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <p className="px-6 pb-5 text-sm text-white/50 leading-relaxed border-t border-white/5 pt-4">
+                    <p className="px-6 pb-5 text-sm text-white/55 leading-relaxed border-t border-white/5 pt-4">
                       {faq.a}
                     </p>
                   </motion.div>
@@ -99,7 +99,7 @@ export function FAQ() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center text-sm text-white/30 mt-10"
+          className="text-center text-sm text-white/55 mt-10"
         >
           Vous avez une autre question ?{" "}
           <a

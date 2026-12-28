@@ -1,3 +1,4 @@
+import { readableTextOn } from "@/lib/color"
 import { formatDate } from "@/lib/dates"
 import { describe, expect, it } from "vitest"
 import { toCsv } from "@/lib/csv"
@@ -59,5 +60,15 @@ describe("formatDate", () => {
       if (previous === undefined) delete process.env.TZ
       else process.env.TZ = previous
     }
+  })
+})
+
+describe("readableTextOn", () => {
+  it("choisit un texte lisible selon la couleur de fond", () => {
+    expect(readableTextOn("#1D4ED8")).toBe("#ffffff")
+    expect(readableTextOn("#000000")).toBe("#ffffff")
+    expect(readableTextOn("#F59E0B")).toBe("#000000")
+    expect(readableTextOn("#10B981")).toBe("#000000")
+    expect(readableTextOn("couleur invalide")).toBe("#ffffff")
   })
 })

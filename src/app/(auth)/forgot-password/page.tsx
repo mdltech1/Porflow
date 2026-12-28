@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] flex items-center justify-center p-4 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0A0A0F] flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none"
         style={{
@@ -58,10 +58,10 @@ export default function ForgotPasswordPage() {
                 <CheckCircle2 className="w-7 h-7 text-emerald-400" />
               </div>
               <h1 className="text-xl font-bold text-white mb-2">Email envoyé !</h1>
-              <p className="text-white/40 text-sm leading-relaxed mb-6">
+              <p className="text-white/55 text-sm leading-relaxed mb-6">
                 Si un compte existe avec <strong className="text-white/60">{email}</strong>, vous recevrez un lien de réinitialisation dans quelques minutes.
               </p>
-              <p className="text-white/25 text-xs mb-6">
+              <p className="text-white/55 text-xs mb-6">
                 Pensez à vérifier vos spams.
               </p>
               <Link href="/login"
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
                 </div>
                 <div>
                   <h1 className="text-xl font-bold text-white">Mot de passe oublié</h1>
-                  <p className="text-white/30 text-xs mt-0.5">On vous envoie un lien de réinitialisation</p>
+                  <p className="text-white/55 text-xs mt-0.5">On vous envoie un lien de réinitialisation</p>
                 </div>
               </div>
 
@@ -92,7 +92,7 @@ export default function ForgotPasswordPage() {
 
               <form method="post" onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="forgot-password-adresse-email" className="text-white/40 text-xs">Adresse email</Label>
+                  <Label htmlFor="forgot-password-adresse-email" className="text-white/55 text-xs">Adresse email</Label>
                   <Input id="forgot-password-adresse-email"
                     type="email"
                     placeholder="vous@exemple.com"
@@ -100,7 +100,7 @@ export default function ForgotPasswordPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     autoFocus
-                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10"
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 h-10"
                   />
                 </div>
 
@@ -114,14 +114,14 @@ export default function ForgotPasswordPage() {
           )}
         </div>
 
-        <p className="text-center text-sm text-white/25 mt-6">
+        <p className="text-center text-sm text-white/55 mt-6">
           <Link href="/login"
-            className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 transition-colors">
+            className="inline-flex items-center gap-1.5 text-white/55 hover:text-white/80 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Retour à la connexion
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   )
 }

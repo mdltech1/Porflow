@@ -1,5 +1,6 @@
 "use client"
 
+import { readableTextOn } from "@/lib/color"
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
 import Link from "next/link"
 import Image from "@/components/ui/SafeImage"
@@ -32,6 +33,7 @@ const DEFAULT_TITLES: Record<string, string> = {
 
 export function DeveloperTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor
+  const onPrimary = readableTextOn(primary)
   const raw = portfolio.sectionsVisible as Partial<SectionsConfig>
   const d = getDesignTokens(portfolio.designOptions as Parameters<typeof getDesignTokens>[0])
   const sc: SectionsConfig = {
@@ -75,9 +77,9 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
           <section key="projects" id="projects" className="mb-24">
             {/* // projects — code comment style header */}
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
+              <h2 className={cn(mono.className, "text-sm text-[#7d8590]")}>
                 <span style={{ color: primary }}>{"//"}</span> {sectionTitle("projects").toLowerCase()}
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
               <span className={cn(mono.className, "text-xs text-[#7d8590]")}>{projects.length} items</span>
             </motion.div>
@@ -193,7 +195,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
                         </div>
                         {p.link && (
                           <a
-                            href={p.link}
+                            href={p.link} aria-label={`Voir le projet ${p.title}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[#7d8590] hover:text-[#e6edf3] transition-colors shrink-0"
@@ -232,10 +234,10 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
           <section key="skills" id="skills" className="mb-24">
             {/* # competences — markdown heading style */}
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm")}>
+              <h2 className={cn(mono.className, "text-sm")}>
                 <span style={{ color: primary }}>#</span>{" "}
                 <span className="text-[#e6edf3]">{sectionTitle("skills").toLowerCase()}</span>
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
 
@@ -286,7 +288,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
               </div>
             ) : (
               /* Default: two-column terminal/config style */
-              <div className="grid sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {skills.map((s, i) => (
                   <motion.div
                     key={s.id}
@@ -319,9 +321,9 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
           <section key="experience" id="experience" className="mb-24">
             {/* > git log --experience */}
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
+              <h2 className={cn(mono.className, "text-sm text-[#7d8590]")}>
                 <span style={{ color: primary }}>&gt;</span> git log --{sectionTitle("experience").toLowerCase()}
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
             <div className="space-y-4">
@@ -371,9 +373,9 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
         return (
           <section key="education" id="education" className="mb-24">
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
+              <h2 className={cn(mono.className, "text-sm text-[#7d8590]")}>
                 <span style={{ color: primary }}>&gt;</span> git log --{sectionTitle("education").toLowerCase()}
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
             <div className="space-y-4">
@@ -420,10 +422,10 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
         return (
           <section key="services" id="services" className="mb-24">
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm")}>
+              <h2 className={cn(mono.className, "text-sm")}>
                 <span style={{ color: primary }}>#</span>{" "}
                 <span className="text-[#e6edf3]">{sectionTitle("services").toLowerCase()}</span>
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -461,9 +463,9 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
         return (
           <section key="contact" id="contact" className="mb-24">
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
-              <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
+              <h2 className={cn(mono.className, "text-sm text-[#7d8590]")}>
                 <span style={{ color: primary }}>{"//"}</span> {sectionTitle("contact").toLowerCase()}
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
             <motion.div {...inView(0.05)} className="max-w-lg">
@@ -628,7 +630,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black hover:opacity-90 transition-all"
-                    style={{ backgroundColor: primary }}
+                    style={{ backgroundColor: primary, color: onPrimary }}
                   >
                     <Mail className="w-4 h-4" />
                     Me contacter

@@ -10,7 +10,7 @@ export default function MentionsLegalesPage() {
       <div className="mb-12">
         <p className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Portflow</p>
         <h1 className="text-3xl font-black text-white mb-3">Mentions légales</h1>
-        <p className="text-white/40 text-sm">Conformément aux articles 6-III et 19 de la Loi n° 2004-575 du 21 juin 2004</p>
+        <p className="text-white/55 text-sm">Conformément aux articles 6-III et 19 de la Loi n° 2004-575 du 21 juin 2004</p>
       </div>
 
       <Section title="Éditeur du site">
@@ -33,12 +33,12 @@ export default function MentionsLegalesPage() {
       </Section>
 
       <Section title="Données personnelles">
-        <p>Portflow traite des données à caractère personnel conformément au RGPD (Règlement UE 2016/679). Pour plus d&apos;informations, consultez notre <Link href="/confidentialite" className="text-indigo-400 hover:text-indigo-300">politique de confidentialité</Link>.</p>
-        <p>Pour exercer vos droits : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
+        <p>Portflow traite des données à caractère personnel conformément au RGPD (Règlement UE 2016/679). Pour plus d&apos;informations, consultez notre <Link href="/confidentialite" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">politique de confidentialité</Link>.</p>
+        <p>Pour exercer vos droits : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
 
       <Section title="Cookies">
-        <p>Ce site utilise des cookies essentiels au fonctionnement du service (session, authentification). Pour plus d&apos;informations, consultez notre <Link href="/cookies" className="text-indigo-400 hover:text-indigo-300">politique de cookies</Link>.</p>
+        <p>Ce site utilise des cookies essentiels au fonctionnement du service (session, authentification). Pour plus d&apos;informations, consultez notre <Link href="/cookies" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">politique de cookies</Link>.</p>
       </Section>
 
       <Section title="Liens hypertextes">
@@ -56,7 +56,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-4 pb-2 border-b border-white/6">{title}</h2>
-      <div className="space-y-3 text-white/50 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-white/70">
+      <div className="space-y-3 text-white/55 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:text-white/70">
         {children}
       </div>
     </section>
@@ -66,7 +66,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-4 py-2 border-b border-white/4 last:border-0">
-      <span className="text-white/30 text-sm w-36 shrink-0">{label}</span>
+      <span className="text-white/55 text-sm w-36 shrink-0">{label}</span>
       <span className="text-white/60 text-sm">{value}</span>
     </div>
   )

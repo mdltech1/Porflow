@@ -287,7 +287,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
     },
     portfolio: { ...BASE_PORTFOLIO, template: "video", themeColor: "#EF4444" },
     projects: [
-      { ...BASE_PROJECT, id: "p1", title: "Comment j'ai lancé une startup en 30 jours", imageUrl: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", technologies: ["YouTube", "Vlog"], description: "4,2M de vues · 98K likes. Ma vidéo la plus vue.", link: "https://youtube.com" },
+      { ...BASE_PROJECT, id: "p1", title: "Comment j'ai lancé une startup en 30 jours", imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80", technologies: ["YouTube", "Vlog"], description: "4,2M de vues · 98K likes. Ma vidéo la plus vue.", link: "https://youtube.com" },
       { ...BASE_PROJECT, id: "p2", title: "Documentaire — Silicon Valley", imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80", technologies: ["Documentaire", "Tech"], description: "3 semaines d'immersion. 1,8M de vues.", order: 1, link: "https://youtube.com" },
       { ...BASE_PROJECT, id: "p3", title: "Series — L'IA expliquée simplement", imageUrl: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80", technologies: ["Éducatif", "IA"], description: "10 épisodes · 800K vues cumulées.", order: 2, link: "https://youtube.com" },
     ],
@@ -338,7 +338,7 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
     portfolio: { ...BASE_PORTFOLIO, template: "agency", themeColor: "#000000" },
     projects: [
       { ...BASE_PROJECT, id: "p1", title: "Hermès — Refonte Site E-commerce", imageUrl: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80", technologies: ["Next.js", "Shopify", "Three.js"], description: "Expérience 3D immersive. +62% de conversion mobile." },
-      { ...BASE_PROJECT, id: "p2", title: "Renault — Campagne Lancement EV", imageUrl: "https://images.unsplash.com/photo-1593941707882-a5bba53a0d6a?w=800&q=80", technologies: ["Motion", "WebGL"], description: "Campagne interactive vue 18M fois en 3 jours.", order: 1 },
+      { ...BASE_PROJECT, id: "p2", title: "Renault — Campagne Lancement EV", imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80", technologies: ["Motion", "WebGL"], description: "Campagne interactive vue 18M fois en 3 jours.", order: 1 },
       { ...BASE_PROJECT, id: "p3", title: "Deezer — App Mobile Redesign", imageUrl: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80", technologies: ["UX", "iOS", "Android"], description: "Refonte totale. 4,9/5 sur l'App Store.", order: 2 },
     ],
     skills: [

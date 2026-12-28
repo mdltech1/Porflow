@@ -62,7 +62,7 @@ function NavLink({ href, label, icon: Icon, badge, pathname, unreadCount }: NavL
         "flex items-center gap-3 px-3 py-2.5 md:py-2 rounded-lg text-sm transition-all",
         active
           ? "bg-white/8 text-white font-medium"
-          : "text-white/40 hover:text-white/70 hover:bg-white/4"
+          : "text-white/55 hover:text-white/80 hover:bg-white/4"
       )}
     >
       <Icon className={cn("w-4 h-4 shrink-0", active ? "text-indigo-400" : "")} />
@@ -114,7 +114,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
         </Link>
         {/* Bouton fermer — mobile uniquement */}
         <button onClick={() => setOpenedAt(null)}
-          className="md:hidden text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/8 transition-colors" aria-label="Fermer">
+          className="md:hidden text-white/55 hover:text-white p-1 rounded-lg hover:bg-white/8 transition-colors" aria-label="Fermer">
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -125,7 +125,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
         {NAV_GROUPS.map((group) => (
           <div key={group.id}>
             {group.label && (
-              <p className="px-3 mb-1 text-[10px] font-semibold uppercase tracking-widest text-white/20">
+              <p className="px-3 mb-1 text-[10px] font-semibold uppercase tracking-widest text-white/55">
                 {group.label}
               </p>
             )}
@@ -142,7 +142,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
       <div className="px-3 pb-4 space-y-2 border-t border-white/6 pt-4">
         {username && (
           <Link href={`/${username}`} target="_blank"
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-white/30 hover:text-white/60 hover:bg-white/4 transition-all">
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-white/55 hover:text-white/80 hover:bg-white/4 transition-all">
             <ExternalLink className="w-3.5 h-3.5" />
             <span className="truncate">{SITE_HOST}/{username}</span>
           </Link>
@@ -150,7 +150,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
 
         {role === "admin" && (
           <Link href="/admin"
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-indigo-400/60 hover:text-indigo-300 hover:bg-indigo-500/8 transition-all">
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/8 transition-all">
             <Shield className="w-3.5 h-3.5" />
             Admin
           </Link>
@@ -171,8 +171,8 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
               {planBadge}
             </div>
           </div>
-          <button onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-white/20 hover:text-white/60 transition-colors p-1"
+          <button type="button" aria-label="Se déconnecter" onClick={() => signOut({ callbackUrl: "/login" })}
+            className="text-white/55 hover:text-white/80 transition-colors p-1"
             title="Se déconnecter">
             <LogOut className="w-3.5 h-3.5" />
           </button>

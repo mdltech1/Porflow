@@ -1,5 +1,6 @@
 "use client"
 
+import { readableTextOn } from "@/lib/color"
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
 import Link from "next/link"
 import Image from "@/components/ui/SafeImage"
@@ -36,6 +37,7 @@ const DEFAULT_TITLES: Record<string, string> = {
 
 export function MinimalTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor
+  const onPrimary = readableTextOn(primary)
   const raw = portfolio.sectionsVisible as Partial<SectionsConfig>
   const sc: SectionsConfig = {
     projects: raw.projects ?? true,
@@ -56,9 +58,9 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
   function SectionHeader({ id }: { id: string }) {
     return (
       <motion.div {...inView()} className="flex items-center gap-4 mb-10">
-        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-300 whitespace-nowrap">
+        <h2 className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-500 whitespace-nowrap">
           {sectionTitle(id)}
-        </span>
+        </h2>
         <div className="flex-1 h-px bg-gray-100" />
       </motion.div>
     )
@@ -107,7 +109,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                       <div className="flex items-center gap-2 mb-1.5">
                         <h3 className={cn("font-bold text-gray-900", d.fontSizeBase.body)}>{p.title}</h3>
                         {p.link && (
-                          <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 transition-all shrink-0" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-gray-600 transition-all shrink-0" />
                         )}
                       </div>
                       {p.description && (
@@ -120,7 +122,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                           {p.technologies.map((t) => (
                             <span
                               key={t}
-                              className="bg-gray-100 rounded-full px-3 py-1 text-xs font-medium text-gray-500 hover:text-gray-800 hover:bg-gray-200 transition-colors cursor-default"
+                              className="bg-gray-100 rounded-full px-3 py-1 text-xs font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-200 transition-colors cursor-default"
                             >
                               {t}
                             </span>
@@ -162,7 +164,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                       <div className="flex items-center gap-2 mb-1.5">
                         <h3 className={cn("font-bold text-gray-900", d.fontSizeBase.body)}>{p.title}</h3>
                         {p.link && (
-                          <ArrowUpRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 shrink-0 transition-colors" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-gray-600 shrink-0 transition-colors" />
                         )}
                       </div>
                       {p.description && (
@@ -171,7 +173,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                       {p.technologies.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {p.technologies.map((t) => (
-                            <span key={t} className={cn("text-xs px-2.5 py-1 bg-gray-100 text-gray-500 rounded-full font-medium", d.radius.badge)}>
+                            <span key={t} className={cn("text-xs px-2.5 py-1 bg-gray-100 text-gray-600 rounded-full font-medium", d.radius.badge)}>
                               {t}
                             </span>
                           ))}
@@ -197,7 +199,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                   <motion.div key={s.id} {...inView(i * 0.06)}>
                     <div className="flex justify-between items-center mb-2">
                       <span className={cn("font-medium text-gray-700", d.fontSizeBase.body)}>{s.name}</span>
-                      {s.level != null && <span className="text-xs font-mono text-gray-400">{s.level}%</span>}
+                      {s.level != null && <span className="text-xs font-mono text-gray-500">{s.level}%</span>}
                     </div>
                     {s.level != null && (
                       <div className={cn("h-1 bg-gray-100 overflow-hidden", d.radius.badge)}>
@@ -272,9 +274,9 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                   className="grid grid-cols-[100px_1fr] gap-6 -mx-4 px-4 py-4 rounded-xl hover:bg-gray-50 transition-colors group"
                 >
                   <div className="pt-0.5">
-                    <div className="font-mono text-[11px] text-gray-400 leading-relaxed">
+                    <div className="font-mono text-[11px] text-gray-500 leading-relaxed">
                       <div>{e.startDate}</div>
-                      <div className="text-gray-300">— {e.endDate ?? "Présent"}</div>
+                      <div className="text-gray-500">— {e.endDate ?? "Présent"}</div>
                     </div>
                   </div>
                   <div className="border-l border-gray-100 pl-6 relative">
@@ -285,7 +287,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                     <p className="font-semibold text-gray-900 text-sm leading-tight">{e.role}</p>
                     <p className="text-sm font-medium mt-0.5" style={{ color: primary }}>{e.company}</p>
                     {e.description && (
-                      <p className="text-xs text-gray-400 mt-2 leading-relaxed">{e.description}</p>
+                      <p className="text-xs text-gray-500 mt-2 leading-relaxed">{e.description}</p>
                     )}
                   </div>
                 </motion.div>
@@ -308,9 +310,9 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                   className="grid grid-cols-[100px_1fr] gap-6 -mx-4 px-4 py-4 rounded-xl hover:bg-gray-50 transition-colors group"
                 >
                   <div className="pt-0.5">
-                    <div className="font-mono text-[11px] text-gray-400 leading-relaxed">
+                    <div className="font-mono text-[11px] text-gray-500 leading-relaxed">
                       <div>{e.startDate}</div>
-                      <div className="text-gray-300">— {e.endDate ?? "Présent"}</div>
+                      <div className="text-gray-500">— {e.endDate ?? "Présent"}</div>
                     </div>
                   </div>
                   <div className="border-l border-gray-100 pl-6 relative">
@@ -323,7 +325,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                     </p>
                     <p className="text-sm font-medium mt-0.5" style={{ color: primary }}>{e.school}</p>
                     {e.description && (
-                      <p className="text-xs text-gray-400 mt-2 leading-relaxed">{e.description}</p>
+                      <p className="text-xs text-gray-500 mt-2 leading-relaxed">{e.description}</p>
                     )}
                   </div>
                 </motion.div>
@@ -416,7 +418,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
               ) : (
                 <div
                   className="w-20 h-20 rounded-2xl flex items-center justify-center text-white text-2xl font-black shadow-lg"
-                  style={{ backgroundColor: primary, boxShadow: `0 8px 24px ${primary}30` }}
+                  style={{ backgroundColor: primary, color: onPrimary, boxShadow: `0 8px 24px ${primary}30` }}
                 >
                   {user.name?.[0]?.toUpperCase()}
                 </div>
@@ -467,7 +469,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="flex items-center gap-3 py-2 text-xs font-medium uppercase tracking-widest text-gray-400 hover:text-gray-900 transition-colors group"
+                    className="flex items-center gap-3 py-2 text-xs font-medium uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors group"
                   >
                     <span className="w-6 h-px bg-gray-200 group-hover:w-10 transition-all duration-300 group-hover:bg-gray-900" />
                     {label}
@@ -491,14 +493,14 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
           </aside>
 
           {/* Main content */}
-          <main className={cn("py-20 space-y-24", d.gap.section)}>
+          <div className={cn("py-20 space-y-24", d.gap.section)}>
             {sc.order.map((id) => renderSection(id))}
-          </main>
+          </div>
         </div>
       </div>
 
       <footer className="border-t border-gray-50 py-6 text-center">
-        <span className="text-xs text-gray-300">
+        <span className="text-xs text-gray-500">
           {user.name}
           <span className="mx-2">—</span>
           Créé avec <Link href="/" className="hover:text-gray-500 transition-colors">Portflow</Link>

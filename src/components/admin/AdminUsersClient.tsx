@@ -41,7 +41,7 @@ function UserActions({ user }: { user: AdminUser }) {
       <button
         onClick={() => { setOpen(o => !o); setConfirmDelete(false) }}
         disabled={pending}
-        className="flex items-center gap-1 text-xs text-white/30 hover:text-white/70 border border-white/8 hover:border-white/20 px-2 py-1.5 rounded-lg transition-all">
+        className="flex items-center gap-1 text-xs text-white/55 hover:text-white/80 border border-white/8 hover:border-white/20 px-2 py-1.5 rounded-lg transition-all">
         Actions
         <ChevronDown className={cn("w-3 h-3 transition-transform", open && "rotate-180")} />
       </button>
@@ -107,11 +107,11 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
             className="text-2xl font-bold text-white">Utilisateurs</motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-            className="text-white/30 text-sm mt-1">{users.length} membres inscrits</motion.p>
+            className="text-white/55 text-sm mt-1">{users.length} membres inscrits</motion.p>
         </div>
         <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
           onClick={() => exportUsers(filtered)}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/25 transition-all">
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10 text-white/55 hover:text-white hover:border-white/25 transition-all">
           <Download className="w-3.5 h-3.5" />
           Exporter CSV
         </motion.button>
@@ -127,7 +127,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
         ].map(k => (
           <div key={k.label} className="bg-white/3 border border-white/6 rounded-2xl p-4 text-center">
             <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
-            <p className="text-xs text-white/30 mt-0.5">{k.label}</p>
+            <p className="text-xs text-white/55 mt-0.5">{k.label}</p>
           </div>
         ))}
       </motion.div>
@@ -139,14 +139,14 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Rechercher par nom ou email..."
-            className="w-full bg-white/3 border border-white/8 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" />
+            className="w-full bg-white/3 border border-white/8 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-indigo-500/50 transition-colors" />
         </div>
       </motion.div>
 
       {/* Table */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}
         className="bg-white/3 border border-white/6 rounded-2xl overflow-hidden">
-        <div className="hidden md:grid md:grid-cols-[minmax(0,2fr)_80px_80px_100px_90px] gap-4 px-6 py-3 border-b border-white/6 text-[10px] text-white/25 font-bold uppercase tracking-widest">
+        <div className="hidden md:grid md:grid-cols-[minmax(0,2fr)_80px_80px_100px_90px] gap-4 px-6 py-3 border-b border-white/6 text-[10px] text-white/55 font-bold uppercase tracking-widest">
           <span>Utilisateur</span>
           <span>Portfolios</span>
           <span>Onboarding</span>
@@ -158,7 +158,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
           {filtered.length === 0 ? (
             <div className="py-16 text-center">
               <Users className="w-8 h-8 text-white/10 mx-auto mb-3" />
-              <p className="text-white/25 text-sm">Aucun utilisateur trouvé</p>
+              <p className="text-white/55 text-sm">Aucun utilisateur trouvé</p>
             </div>
           ) : filtered.map((u, i) => (
             <motion.div key={u.id}
@@ -172,16 +172,16 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-white/80 truncate">{u.name ?? "—"}</p>
-                  <p className="text-xs text-white/25 truncate">{u.email}</p>
+                  <p className="text-xs text-white/55 truncate">{u.email}</p>
                 </div>
               </div>
-              <span className="text-sm font-semibold text-white/50">{u.portfolioCount}</span>
+              <span className="text-sm font-semibold text-white/55">{u.portfolioCount}</span>
               <span>
                 {u.onboardingCompleted
                   ? <CheckCircle className="w-4 h-4 text-emerald-400" />
                   : <XCircle className="w-4 h-4 text-white/15" />}
               </span>
-              <span className="text-xs text-white/25">
+              <span className="text-xs text-white/55">
                 {formatDate(u.createdAt, "dd MMM yyyy")}
               </span>
               <div className="flex justify-end">
@@ -193,7 +193,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
       </motion.div>
 
       {filtered.length > 0 && (
-        <p className="text-xs text-white/20 text-right">
+        <p className="text-xs text-white/55 text-right">
           {filtered.length} résultat{filtered.length > 1 ? "s" : ""}
         </p>
       )}

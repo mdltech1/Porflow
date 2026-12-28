@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <div className="mb-12">
         <p className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Portflow</p>
         <h1 className="text-3xl font-black text-white mb-3">Politique de confidentialité</h1>
-        <p className="text-white/40 text-sm">Dernière mise à jour : 12 mars 2026</p>
+        <p className="text-white/55 text-sm">Dernière mise à jour : 12 mars 2026</p>
       </div>
 
       <Section title="1. Introduction">
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           <li><strong>Droit à la portabilité</strong> : exporter vos données sur demande</li>
           <li><strong>Droit d&apos;opposition</strong> : vous opposer à certains traitements</li>
         </ul>
-        <p>Pour exercer ces droits, contactez-nous sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a>.</p>
+        <p>Pour exercer ces droits, contactez-nous sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">WhatsApp</a>.</p>
       </Section>
 
       <Section title="6. Conservation des données">
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="8. Contact">
-        <p>Pour toute question relative à cette politique, contactez notre délégué à la protection des données sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
+        <p>Pour toute question relative à cette politique, contactez notre délégué à la protection des données sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )
@@ -79,7 +79,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-4 pb-2 border-b border-white/6">{title}</h2>
-      <div className="space-y-3 text-white/50 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
+      <div className="space-y-3 text-white/55 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
         {children}
       </div>
     </section>

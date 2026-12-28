@@ -25,7 +25,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
   const inputClass = cn(
     "w-full px-4 py-2.5 text-sm rounded-xl border outline-none transition-all",
     isDark
-      ? "bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-white/30"
+      ? "bg-white/5 border-white/10 text-white placeholder:text-white/50 focus:border-white/30"
       : "bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-400"
   )
 
@@ -58,7 +58,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
         <p className={cn("font-semibold text-sm", isDark ? "text-white" : "text-gray-900")}>
           Message envoyé !
         </p>
-        <p className={cn("text-xs", isDark ? "text-white/40" : "text-gray-500")}>
+        <p className={cn("text-xs", isDark ? "text-white/55" : "text-gray-500")}>
           Je vous répondrai dans les plus brefs délais.
         </p>
         <button

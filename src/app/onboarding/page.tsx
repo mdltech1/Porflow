@@ -97,7 +97,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0A0A0F] flex flex-col items-center justify-center p-4 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none"
         style={{
@@ -125,7 +125,7 @@ export default function OnboardingPage() {
                 "w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300",
                 i < step  ? "bg-indigo-600 text-white" :
                 i === step ? "bg-indigo-600 text-white ring-2 ring-indigo-400/40 ring-offset-2 ring-offset-[#0A0A0F]" :
-                             "bg-white/8 text-white/25"
+                             "bg-white/8 text-white/55"
               )}>
                 {i < step ? <Check className="w-3.5 h-3.5" /> : i + 1}
               </div>
@@ -151,26 +151,26 @@ export default function OnboardingPage() {
               <div className="space-y-5">
                 <div>
                   <h2 className="text-xl font-bold text-white">Vos informations</h2>
-                  <p className="text-sm text-white/35 mt-1">La base de votre portfolio</p>
+                  <p className="text-sm text-white/55 mt-1">La base de votre portfolio</p>
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="onboarding-nom-d-affichage" className="text-white/40 text-xs">Nom d&apos;affichage *</Label>
+                  <Label htmlFor="onboarding-nom-d-affichage" className="text-white/55 text-xs">Nom d&apos;affichage *</Label>
                   <Input id="onboarding-nom-d-affichage" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
-                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="onboarding-profession" className="text-white/40 text-xs">Profession</Label>
+                  <Label htmlFor="onboarding-profession" className="text-white/55 text-xs">Profession</Label>
                   <Input id="onboarding-profession" value={profession} onChange={(e) => setProfession(e.target.value)} placeholder="Développeur Full-Stack"
-                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="onboarding-bio" className="text-white/40 text-xs">Bio</Label>
-                    <span className="text-xs text-white/20">{bio.length}/500</span>
+                    <Label htmlFor="onboarding-bio" className="text-white/55 text-xs">Bio</Label>
+                    <span className="text-xs text-white/55">{bio.length}/500</span>
                   </div>
                   <Textarea id="onboarding-bio" value={bio} onChange={(e) => setBio(e.target.value)}
                     placeholder="Parlez de vous en quelques mots..." rows={3} maxLength={500}
-                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 resize-none" />
                 </div>
               </div>
             )}
@@ -180,25 +180,25 @@ export default function OnboardingPage() {
               <div className="space-y-5">
                 <div>
                   <h2 className="text-xl font-bold text-white">Vos compétences</h2>
-                  <p className="text-sm text-white/35 mt-1">Optionnel — vous pouvez en ajouter plus tard</p>
+                  <p className="text-sm text-white/55 mt-1">Optionnel — vous pouvez en ajouter plus tard</p>
                 </div>
                 <div className="flex gap-2">
                   <Input value={skillInput} onChange={(e) => setSkillInput(e.target.value)}
                     placeholder="React, Figma, Python..."
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addSkill())}
-                    className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
-                  <button type="button" onClick={addSkill}
+                    className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
+                  <button type="button" aria-label="Ajouter la compétence" onClick={addSkill}
                     className="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 flex items-center justify-center shrink-0 transition-all">
                     <Plus className="w-4 h-4 text-white" />
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2 min-h-12">
                   {skills.length === 0 ? (
-                    <p className="text-sm text-white/20 self-center">Aucune compétence ajoutée</p>
+                    <p className="text-sm text-white/55 self-center">Aucune compétence ajoutée</p>
                   ) : skills.map((s, i) => (
                     <span key={i} className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 bg-indigo-500/15 text-indigo-300 rounded-lg border border-indigo-500/20">
                       {s.name}
-                      <button onClick={() => setSkills((p) => p.filter((_, j) => j !== i))} className="text-indigo-400/60 hover:text-indigo-300" aria-label="Retirer">
+                      <button type="button" onClick={() => setSkills((p) => p.filter((_, j) => j !== i))} className="text-indigo-400 hover:text-indigo-300" aria-label="Retirer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
@@ -212,20 +212,20 @@ export default function OnboardingPage() {
               <div className="space-y-5">
                 <div>
                   <h2 className="text-xl font-bold text-white">Votre URL publique</h2>
-                  <p className="text-sm text-white/35 mt-1">L&apos;adresse de votre portfolio</p>
+                  <p className="text-sm text-white/55 mt-1">L&apos;adresse de votre portfolio</p>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="onboarding-nom-d-utilisateur" className="text-white/40 text-xs">Nom d&apos;utilisateur *</Label>
+                  <Label htmlFor="onboarding-nom-d-utilisateur" className="text-white/55 text-xs">Nom d&apos;utilisateur *</Label>
                   <div className="flex items-center">
-                    <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
+                    <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/55 whitespace-nowrap">
                       {SITE_HOST}/
                     </span>
                     <Input id="onboarding-nom-d-utilisateur" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())}
                       placeholder="jean-dupont"
-                      className="rounded-l-none bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                      className="rounded-l-none bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
                   </div>
                   <div className="text-xs h-4">
-                    {usernameStatus === "checking" && <span className="text-white/30 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" />Vérification...</span>}
+                    {usernameStatus === "checking" && <span className="text-white/55 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" />Vérification...</span>}
                     {usernameStatus === "available" && <span className="text-emerald-400 flex items-center gap-1"><Check className="w-3 h-3" />Disponible !</span>}
                     {usernameStatus === "taken" && <span className="text-red-400">Ce nom est déjà pris</span>}
                     {usernameStatus === "invalid" && <span className="text-red-400">3-30 caractères, lettres minuscules et tirets uniquement</span>}
@@ -239,7 +239,7 @@ export default function OnboardingPage() {
               <div className="space-y-4">
                 <div>
                   <h2 className="text-xl font-bold text-white">Choisissez un template</h2>
-                  <p className="text-sm text-white/35 mt-1">Vous pourrez le changer à tout moment</p>
+                  <p className="text-sm text-white/55 mt-1">Vous pourrez le changer à tout moment</p>
                 </div>
 
                 <div className="grid grid-cols-[180px_1fr] gap-4">
@@ -254,7 +254,7 @@ export default function OnboardingPage() {
                             "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all border",
                             isSelected
                               ? "bg-white/8 border-white/15 text-white"
-                              : "border-transparent text-white/40 hover:text-white/70 hover:bg-white/4"
+                              : "border-transparent text-white/55 hover:text-white/80 hover:bg-white/4"
                           )}>
                           <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: isSelected ? "#6366f1" : "#374151" }} />
                           <span className="flex-1 text-xs font-semibold truncate">{t.name}</span>
@@ -270,7 +270,7 @@ export default function OnboardingPage() {
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <Label className="text-white/40 text-xs">Couleur principale</Label>
+                  <Label className="text-white/55 text-xs">Couleur principale</Label>
                   <div className="flex items-center gap-2 flex-wrap">
                     {PRESET_COLORS.map((c) => (
                       <button key={c} onClick={() => setThemeColor(c)}
@@ -280,7 +280,7 @@ export default function OnboardingPage() {
                     ))}
                     <input type="color" value={themeColor} onChange={(e) => setThemeColor(e.target.value)}
                       className="w-7 h-7 rounded-full cursor-pointer border border-white/20 bg-transparent" />
-                    <span className="text-xs font-mono text-white/30">{themeColor}</span>
+                    <span className="text-xs font-mono text-white/55">{themeColor}</span>
                   </div>
                 </div>
               </div>
@@ -291,7 +291,7 @@ export default function OnboardingPage() {
         {/* Nav */}
         <div className="flex items-center justify-between mt-5">
           <button onClick={() => setStep((s) => s - 1)} disabled={step === 0}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/40 hover:text-white hover:border-white/20 text-sm font-medium transition-all disabled:opacity-20 disabled:cursor-not-allowed">
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/55 hover:text-white hover:border-white/20 text-sm font-medium transition-all disabled:opacity-20 disabled:cursor-not-allowed">
             <ChevronLeft className="w-4 h-4" /> Précédent
           </button>
 
@@ -309,6 +309,6 @@ export default function OnboardingPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   )
 }

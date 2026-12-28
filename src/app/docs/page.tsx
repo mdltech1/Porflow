@@ -94,7 +94,7 @@ export default function DocsPage() {
             </div>
             <span className="font-bold text-white text-sm">Portflow</span>
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/55 hover:text-white/80 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Retour
           </Link>
@@ -109,7 +109,7 @@ export default function DocsPage() {
             Documentation
           </div>
           <h1 className="text-4xl font-black text-white mb-4">Tout ce qu&apos;il faut savoir<br />pour créer votre portfolio</h1>
-          <p className="text-white/40 max-w-lg mx-auto">Guides, fonctionnalités, FAQ — tout est ici pour vous aider à tirer le meilleur de Portflow.</p>
+          <p className="text-white/55 max-w-lg mx-auto">Guides, fonctionnalités, FAQ — tout est ici pour vous aider à tirer le meilleur de Portflow.</p>
         </div>
 
         {/* Quick start */}
@@ -128,7 +128,7 @@ export default function DocsPage() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white/80 mb-0.5">{s.label}</p>
-                  <p className="text-sm text-white/40 leading-relaxed">{s.detail}</p>
+                  <p className="text-sm text-white/55 leading-relaxed">{s.detail}</p>
                 </div>
               </div>
             ))}
@@ -145,7 +145,7 @@ export default function DocsPage() {
                   <f.icon className={`w-4 h-4 ${f.color}`} />
                 </div>
                 <h3 className="text-sm font-bold text-white mb-1.5">{f.title}</h3>
-                <p className="text-sm text-white/40 leading-relaxed">{f.desc}</p>
+                <p className="text-sm text-white/55 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -161,7 +161,7 @@ export default function DocsPage() {
                   <ChevronRight className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-white/80 mb-1.5">{item.q}</p>
-                    <p className="text-sm text-white/40 leading-relaxed">{item.a}</p>
+                    <p className="text-sm text-white/55 leading-relaxed">{item.a}</p>
                   </div>
                 </div>
               </div>
@@ -180,14 +180,14 @@ export default function DocsPage() {
 
       <footer className="border-t border-white/6 py-8 mt-8">
         <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Portflow</p>
           <div className="flex gap-6">
             {[
               { label: "Confidentialité", href: "/confidentialite" },
               { label: "CGU", href: "/cgu" },
               { label: "Mentions légales", href: "/mentions-legales" },
             ].map(l => (
-              <Link key={l.label} href={l.href} className="text-xs text-white/25 hover:text-white/60 transition-colors">{l.label}</Link>
+              <Link key={l.label} href={l.href} className="text-xs text-white/55 hover:text-white/80 transition-colors">{l.label}</Link>
             ))}
           </div>
         </div>

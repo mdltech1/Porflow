@@ -67,7 +67,7 @@ export function HowItWorks() {
               5 minutes
             </span>
           </h2>
-          <p className="mt-4 text-white/40 max-w-xl mx-auto">
+          <p className="mt-4 text-white/55 max-w-xl mx-auto">
             Pas de code. Pas de design complexe. Juste votre contenu, sublimé.
           </p>
         </motion.div>
@@ -120,7 +120,7 @@ export function HowItWorks() {
               </div>
 
               <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
-              <p className="text-sm text-white/40 leading-relaxed">{step.desc}</p>
+              <p className="text-sm text-white/55 leading-relaxed">{step.desc}</p>
             </motion.div>
           ))}
         </div>

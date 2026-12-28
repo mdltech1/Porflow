@@ -47,7 +47,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <div className="flex-1 md:hidden" />
           {portfolio?.username && (
             <Link href={`/${portfolio.username}`} target="_blank"
-              className="inline-flex items-center gap-2 text-xs text-white/40 hover:text-white/70 transition-colors font-medium">
+              className="inline-flex items-center gap-2 text-xs text-white/55 hover:text-white/80 transition-colors font-medium">
               <ExternalLink className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Voir mon portfolio</span>
               <span className="sm:hidden">Portfolio</span>

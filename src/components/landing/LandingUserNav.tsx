@@ -16,7 +16,7 @@ export function LandingUserNav() {
       </Link>
       <button
         onClick={() => signOut({ callbackUrl: "/" })}
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-white/40 hover:text-white hover:bg-white/6 text-sm transition-all"
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-white/55 hover:text-white hover:bg-white/6 text-sm transition-all"
         title="Se déconnecter"
       >
         <LogOut className="w-3.5 h-3.5" />

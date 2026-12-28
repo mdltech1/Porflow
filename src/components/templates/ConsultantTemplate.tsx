@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { DM_Sans } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
+import { readableTextOn } from "@/lib/color"
 import { ExternalLink, ArrowRight, Check, Calendar } from "lucide-react"
 import Image from "@/components/ui/SafeImage"
 import { ContactForm } from "@/components/portfolio/ContactForm"
@@ -18,6 +19,7 @@ const fade = (delay = 0) => ({
 
 export function ConsultantTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor || "#4F46E5"
+  const onPrimary = readableTextOn(primary)
   const sections = portfolio.sectionsVisible
 
   return (
@@ -42,7 +44,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
             )}
           </div>
           <a href="#contact"
-            style={{ backgroundColor: primary }}
+            style={{ backgroundColor: primary, color: onPrimary }}
             className="px-4 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm">
             Me contacter
           </a>
@@ -63,7 +65,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
               {user.name}
             </motion.h1>
             {user.profession && (
-              <motion.p {...fade(0.15)} className="text-2xl font-medium text-stone-400 mb-6">
+              <motion.p {...fade(0.15)} className="text-2xl font-medium text-stone-500 mb-6">
                 {user.profession}
               </motion.p>
             )}
@@ -75,7 +77,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
             <motion.div {...fade(0.25)} className="flex flex-wrap items-center gap-3">
               <a href="#contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-md"
-                style={{ backgroundColor: primary, boxShadow: `0 4px 24px ${primary}40` }}>
+                style={{ backgroundColor: primary, color: onPrimary, boxShadow: `0 4px 24px ${primary}40` }}>
                 Travaillons ensemble <ArrowRight className="w-4 h-4" />
               </a>
               {sections.projects && projects.length > 0 && (
@@ -92,19 +94,19 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                 {projects.length > 0 && (
                   <div>
                     <p className="text-3xl font-extrabold text-stone-900">{projects.length}+</p>
-                    <p className="text-xs font-medium text-stone-400 mt-1 uppercase tracking-wide">Projets livrés</p>
+                    <p className="text-xs font-medium text-stone-500 mt-1 uppercase tracking-wide">Projets livrés</p>
                   </div>
                 )}
                 {experiences.length > 0 && (
                   <div>
                     <p className="text-3xl font-extrabold text-stone-900">{experiences.length * 2}+</p>
-                    <p className="text-xs font-medium text-stone-400 mt-1 uppercase tracking-wide">Années d&apos;exp.</p>
+                    <p className="text-xs font-medium text-stone-500 mt-1 uppercase tracking-wide">Années d&apos;exp.</p>
                   </div>
                 )}
                 {skills.length > 0 && (
                   <div>
                     <p className="text-3xl font-extrabold text-stone-900">{skills.length}</p>
-                    <p className="text-xs font-medium text-stone-400 mt-1 uppercase tracking-wide">Compétences</p>
+                    <p className="text-xs font-medium text-stone-500 mt-1 uppercase tracking-wide">Compétences</p>
                   </div>
                 )}
               </motion.div>
@@ -127,7 +129,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
               <div className="aspect-[4/5] rounded-3xl flex items-center justify-center"
                 style={{ background: `linear-gradient(135deg, ${primary}18, ${primary}08)`, border: `1px solid ${primary}20` }}>
                 <div className="w-28 h-28 rounded-full flex items-center justify-center text-5xl font-extrabold text-white"
-                  style={{ backgroundColor: primary }}>
+                  style={{ backgroundColor: primary, color: onPrimary }}>
                   {user.name?.charAt(0)}
                 </div>
               </div>
@@ -162,7 +164,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                   )}
                   {s.price && (
                     <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-                      <span className="text-xs text-stone-400 uppercase tracking-wide font-medium">À partir de</span>
+                      <span className="text-xs text-stone-500 uppercase tracking-wide font-medium">À partir de</span>
                       <span className="font-extrabold text-lg" style={{ color: primary }}>{s.price}</span>
                     </div>
                   )}
@@ -194,10 +196,10 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                   )}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4 mb-2">
-                      <h3 className="text-lg font-bold text-stone-900">{p.title}</h3>
+                      <h3 className="min-w-0 break-words text-lg font-bold text-stone-900">{p.title}</h3>
                       {p.link && (
-                        <a href={p.link} target="_blank" rel="noopener noreferrer"
-                          className="shrink-0 w-8 h-8 rounded-lg bg-stone-100 flex items-center justify-center hover:bg-stone-200 transition-colors text-stone-400 hover:text-stone-600">
+                        <a href={p.link} aria-label={`Voir le projet ${p.title}`} target="_blank" rel="noopener noreferrer"
+                          className="shrink-0 w-8 h-8 rounded-lg bg-stone-100 flex items-center justify-center hover:bg-stone-200 transition-colors text-stone-600 hover:text-stone-600">
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
@@ -206,7 +208,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                     {p.technologies.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {p.technologies.map((t) => (
-                          <span key={t} className="px-2.5 py-1 bg-stone-100 text-stone-500 text-xs font-medium rounded-full">{t}</span>
+                          <span key={t} className="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs font-medium rounded-full">{t}</span>
                         ))}
                       </div>
                     )}
@@ -234,7 +236,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                   className="flex items-center gap-2.5 px-5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:border-stone-300 hover:bg-white transition-all duration-200">
                   <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: primary }} />
                   <span className="font-semibold text-stone-700 text-sm">{s.name}</span>
-                  <span className="text-xs text-stone-400 font-medium">{s.level}%</span>
+                  <span className="text-xs text-stone-500 font-medium">{s.level}%</span>
                 </motion.div>
               ))}
             </div>
@@ -256,7 +258,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
               {experiences.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-10 py-8 border-b border-stone-100 last:border-0">
-                  <p className="text-sm text-stone-400 font-medium tabular-nums pt-0.5">
+                  <p className="text-sm text-stone-500 font-medium tabular-nums pt-0.5">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
@@ -285,13 +287,13 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
               {education.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-10 py-8 border-b border-stone-100 last:border-0">
-                  <p className="text-sm text-stone-400 font-medium tabular-nums pt-0.5">
+                  <p className="text-sm text-stone-500 font-medium tabular-nums pt-0.5">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className="font-bold text-stone-900 text-lg mb-1">{e.degree}</h3>
                     <p className="font-semibold text-sm mb-1" style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className="text-stone-400 text-sm">{e.field}</p>}
+                    {e.field && <p className="text-stone-500 text-sm">{e.field}</p>}
                     {e.description && <p className="text-stone-500 text-sm leading-relaxed mt-2">{e.description}</p>}
                   </div>
                 </motion.div>
@@ -325,8 +327,8 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
       {/* ── Footer ── */}
       <footer className="border-t border-stone-100 py-8 bg-white">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-stone-400 text-sm">© {new Date().getFullYear()} {user.name} · Tous droits réservés</p>
-          <p className="text-stone-300 text-xs">Propulsé par Portflow</p>
+          <p className="text-stone-500 text-sm">© {new Date().getFullYear()} {user.name} · Tous droits réservés</p>
+          <p className="text-stone-500 text-xs">Propulsé par Portflow</p>
         </div>
       </footer>
     </div>
