@@ -1,264 +1,162 @@
 # Portflow
 
-Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créent leur portfolio en quelques minutes, choisissent un template et partagent leur URL publique (`porflow.vercel.app/username`).
+[![CI](https://github.com/mdltech1/Porflow/actions/workflows/ci.yml/badge.svg)](https://github.com/mdltech1/Porflow/actions/workflows/ci.yml)
 
----
+Portflow permet de créer un portfolio en ligne sans coder : on choisit un template, on ajoute ses projets, on publie à l'adresse `porflow.vercel.app/votre-nom`.
 
-## Stack technique
+**Site en ligne : [porflow.vercel.app](https://porflow.vercel.app)** · Exemples : [développeur](https://porflow.vercel.app/lucas-bernard), [designer](https://porflow.vercel.app/sophie-martin), [consultante](https://porflow.vercel.app/emma-rousseau)
 
-| Couche | Technologie |
+![Page d'accueil de Portflow](docs/accueil.webp)
+
+## Fonctionnalités
+
+- **Portfolio** : projets, compétences, expériences, formations et services, à réordonner par glisser-déposer (souris, tactile ou clavier).
+- **12 templates** personnalisables : couleur, police, mise en page, ordre et titre des sections.
+- **Export du CV en PDF**, généré à partir des données du portfolio.
+- **Formulaire de contact** sur chaque portfolio, avec messagerie dans le dashboard et notification par email.
+- **Statistiques** : visites sur 30 jours et pays, sans stocker l'adresse IP des visiteurs.
+- **Comptes** : email et mot de passe, Google ou GitHub, réinitialisation du mot de passe, suppression du compte.
+- **Administration** : utilisateurs, portfolios, messages et export CSV.
+
+| Dashboard | Choix du template |
 |---|---|
-| Framework | Next.js 16 (App Router) |
-| Langage | TypeScript 5 |
-| Base de données | PostgreSQL + Drizzle ORM |
-| Auth | Auth.js v5 (beta) — Credentials + Google + GitHub |
-| UI | Tailwind CSS v4 + Shadcn UI v4 |
-| Animations | Framer Motion |
-| Drag & Drop | @dnd-kit/sortable |
-| Charts | Recharts |
-| Upload | UploadThing |
-| Email | Resend ou Gmail SMTP |
-| Toast | Sonner |
-| Dates | date-fns |
-| Validation | Zod v4 |
-| Tests | Vitest (unitaires + intégration PostgreSQL) |
+| ![Dashboard de Portflow : compteurs, étapes à compléter et actions rapides](docs/dashboard.webp) | ![Page Design : les 12 templates et les onglets de personnalisation](docs/design.webp) |
+| **Portfolio publié** | **Statistiques** |
+| ![Portfolio de démonstration d'un développeur](docs/portfolio.webp) | ![Page Analytics : visites sur 30 jours et pays](docs/analytics.webp) |
 
----
+## Stack
 
-## Démarrage rapide
-
-### 1. Prérequis
-
-- Node.js 22+
-- PostgreSQL (local ou Neon/Supabase)
-
-### 2. Installation
-
-```bash
-git clone <repo>
-cd portflow
-npm install
-```
-
-### 3. Variables d'environnement
-
-```bash
-cp .env.example .env.local
-npx auth secret            # génère AUTH_SECRET
-```
-
-Seules `DATABASE_URL` et `AUTH_SECRET` sont obligatoires. Le rôle de chaque variable est décrit dans [`.env.example`](.env.example).
-
-### 4. Base de données
-
-```bash
-npm run db:push      # Crée les tables (développement)
-# ou
-npm run db:migrate   # Applique les migrations (production)
-npm run db:seed      # Données de démo, base locale uniquement
-```
-
-> Une base créée avec `db:push` n'a pas d'historique de migrations : continuez avec `db:push`,
-> car `db:migrate` tenterait de recréer les tables existantes.
-
-Le mot de passe des comptes de démo est aléatoire et affiché à la fin du seed. Pour le renouveler :
-`npm run db:rotate-demo` (simulation), puis `npm run db:rotate-demo apply`.
-
-### 5. Lancer en développement
-
-```bash
-npm run dev
-```
-
-L'application est disponible sur `http://localhost:3000`.
-
----
+| Rôle | Choix |
+|---|---|
+| Framework | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
+| Données | PostgreSQL, Drizzle ORM |
+| Authentification | Auth.js v5 (bêta) |
+| Validation | Zod 4 |
+| Interface | Tailwind CSS 4, Shadcn UI, Framer Motion, dnd-kit, Recharts |
+| Services | UploadThing (images), Resend ou Gmail SMTP (emails), Vercel (hébergement) |
+| Tests | Vitest, unitaires et intégration sur une vraie base PostgreSQL |
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  N[Navigateur] --> P[proxy.ts<br/>redirections]
+  P --> S[Pages et composants serveur]
+  N --> A[Server Actions<br/>session, Zod, propriété]
+  S --> V[services/<br/>requêtes]
+  A --> V
+  V --> D[(PostgreSQL)]
+```
 
 ```
 src/
 ├── app/
-│   ├── (auth)/              # Login, signup, mot de passe oublié
-│   ├── (dashboard)/         # Dashboard utilisateur (protégé)
-│   │   └── dashboard/
-│   │       ├── page.tsx         # Vue d'ensemble
-│   │       ├── profile/         # Infos personnelles
-│   │       ├── projects/        # Projets (CRUD + drag & drop)
-│   │       ├── skills/          # Compétences
-│   │       ├── experiences/     # Expériences professionnelles
-│   │       ├── education/       # Formation
-│   │       ├── services/        # Services proposés
-│   │       ├── design/          # Choix du template et personnalisation
-│   │       ├── analytics/       # Statistiques de visites
-│   │       ├── messages/        # Messages reçus via le formulaire contact
-│   │       └── settings/        # Paramètres (nom d'utilisateur, visibilité)
-│   ├── (legal)/             # CGU, politique confidentialité, mentions légales
-│   ├── admin/               # Backoffice admin
-│   ├── api/
-│   │   ├── auth/[...nextauth]/  # Auth.js handlers
-│   │   ├── og/                  # Génération image OG dynamique
-│   │   └── uploadthing/         # Gestion uploads fichiers
-│   └── [username]/          # Portfolio public dynamique
-│
-├── actions/                 # Server Actions (logique métier)
-├── components/
-│   ├── dashboard/           # Composants client du dashboard
-│   ├── landing/             # Hero, Templates, FAQ
-│   ├── portfolio/           # ContactForm
-│   ├── templates/           # 12 templates de portfolio
-│   └── ui/                  # Composants Shadcn (Button, Dialog, etc.)
-├── db/
-│   ├── schema.ts            # Schéma Drizzle (toutes les tables)
-│   └── index.ts             # Instance db
-├── lib/
-│   ├── action-utils.ts      # Session, propriété et erreurs des Server Actions
-│   ├── rate-limit.ts        # Limitation de débit (PostgreSQL)
-│   ├── request.ts           # IP cliente et empreintes HMAC
-│   ├── validations/         # Schémas Zod
-│   └── design-tokens.ts     # Convertit designOptions → classes Tailwind
-├── services/
-│   ├── owned-items.service.ts # CRUD filtré par propriétaire
-│   ├── portfolio.service.ts # Requêtes portfolio
-│   └── analytics.service.ts # Tracking et statistiques visites
-├── types/
-│   └── next-auth.d.ts       # Augmentation types session
-├── auth.ts                  # Config Auth.js
-└── proxy.ts                 # Redirections des routes protégées
+│   ├── (auth)/          # Connexion, inscription, mot de passe oublié
+│   ├── (dashboard)/     # Espace utilisateur
+│   ├── (legal)/         # CGU, confidentialité, cookies, mentions légales
+│   ├── [username]/      # Portfolio public
+│   ├── admin/           # Administration
+│   ├── api/             # Auth.js, export CV, images de partage, uploads
+│   ├── blog/, docs/, support/
+│   └── onboarding/      # Création du portfolio après l'inscription
+├── actions/             # Server Actions : écritures demandées par l'utilisateur
+├── components/          # Dashboard, accueil, templates, composants Shadcn
+├── db/                  # Schéma Drizzle et connexion
+├── lib/                 # Validation, limitation de débit, emails, PDF
+├── services/            # Requêtes partagées, filtrées par propriétaire
+├── auth.ts              # Configuration Auth.js
+└── proxy.ts             # Redirections des routes protégées
+drizzle/                 # Migrations SQL
+tests/                   # Tests unitaires et d'intégration
 ```
 
----
+## Choix techniques
 
-## Templates disponibles
-
-| Template | Description |
-|---|---|
-| Minimal | Design épuré, typographie claire |
-| Creative | Sombre, animations Framer Motion |
-| Business | Corporate, professionnel |
-| Developer | Thème dark, orienté code |
-| Artist | Galerie visuelle |
-| Consultant | Profil exécutif |
-| Founder | Startup / entrepreneur |
-| Photographer | Portfolio photo |
-| Designer | Bento grid, orienté design |
-| Agency | Éditorial, agence |
-| Academic | CV académique, publications |
-| Video | Vidéaste, YouTube/Vimeo |
-
----
-
-## Base de données
-
-### Tables principales
-
-| Table | Description |
-|---|---|
-| `users` | Comptes utilisateurs, version de session |
-| `portfolios` | Config portfolio (template, couleur, police, sections) |
-| `projects` | Projets du portfolio |
-| `skills` | Compétences |
-| `experiences` | Expériences professionnelles |
-| `education` | Formation |
-| `services` | Services proposés |
-| `contactMessages` | Messages reçus |
-| `analytics` | Visites portfolio |
-| `passwordResets` | Empreintes des jetons de réinitialisation |
-| `rateLimits` | Compteurs de limitation de débit |
-| `accounts` | Comptes OAuth (Auth.js) |
-| `sessions` | Sessions (Auth.js) |
-| `verificationTokens` | Tokens vérification email (Auth.js) |
-
----
+| Décision | Raison | Contrepartie |
+|---|---|---|
+| JWT comparé à la base à chaque lecture (`sessionVersion`) | Un changement de rôle, une réinitialisation de mot de passe ou une suppression de compte prend effet immédiatement | Au moins une requête SQL par requête authentifiée |
+| Limitation de débit dans PostgreSQL | Compteur partagé entre les instances serverless, sans service supplémentaire | Une écriture par tentative |
+| Un fichier JavaScript par template | Le visiteur ne télécharge que le template affiché | `components/templates/index.tsx` doit rester un composant client |
+| Portfolios publics rendus à la demande | La page dépend de la session du propriétaire et enregistre la visite | Pas de cache statique |
+| CSP avec `'unsafe-inline'` pour les scripts | Un nonce imposerait le rendu dynamique de toutes les pages | Protection XSS moins stricte |
 
 ## Sécurité
 
-- **Autorisation** : chaque écriture est filtrée par le portfolio déduit de la session. Un identifiant étranger ne correspond à aucune ligne.
-- **Sessions** : JWT confronté à la base à chaque lecture (`sessionVersion`). Une réinitialisation de mot de passe, un changement de rôle ou une suppression de compte prennent effet immédiatement.
+- **Autorisation** : chaque écriture est filtrée par le portfolio déduit de la session. L'identifiant d'un autre utilisateur ne correspond à aucune ligne. Des tests d'intégration le vérifient.
 - **Données publiques** : seules les colonnes de `PUBLIC_USER_COLUMNS` peuvent atteindre un composant client.
 - **Validation** : toutes les entrées passent par Zod côté serveur. Les liens sont limités à `http(s)`.
-- **Limitation de débit** : connexion, inscription, réinitialisation, contact et vérification de nom d'utilisateur.
+- **Limitation de débit** : connexion, inscription, réinitialisation, contact et vérification du nom d'utilisateur.
 - **Mots de passe** : bcrypt (coût 12). Les jetons de réinitialisation sont hachés, à usage unique et valables 1 h.
-- **Vie privée** : les adresses IP des visiteurs ne sont jamais stockées, seulement une empreinte HMAC.
+- **Vie privée** : seule une empreinte HMAC de l'adresse IP est conservée. Elle évite de compter deux fois un visiteur en 30 minutes.
 - **En-têtes** : CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`.
 
-La limitation par IP s'appuie sur les en-têtes du proxy (`x-vercel-forwarded-for`, `x-real-ip`, `x-forwarded-for`). Hors Vercel, placez l'application derrière un proxy qui les réécrit.
+La limitation par IP s'appuie sur les en-têtes du proxy. Hors Vercel, placez l'application derrière un proxy qui les réécrit (`x-real-ip`, `x-forwarded-for`).
 
 ### Limites connues
 
 - L'adresse email n'est pas vérifiée à l'inscription.
-- La CSP autorise `'unsafe-inline'` pour les scripts, afin de conserver des pages statiques.
 - Les images UploadThing ne sont pas effacées à la suppression du compte.
 
----
+## Installation
 
-## Upload de fichiers
-
-Géré par **UploadThing** :
-
-| Endpoint | Limite | Usage |
-|---|---|---|
-| `avatar` | 4 MB | Photo de profil |
-| `projectImage` | 8 MB | Image de projet |
-
----
-
-## Email
-
-`src/lib/email.ts` utilise Resend si `RESEND_API_KEY` et `RESEND_FROM_EMAIL` sont définis, sinon Gmail SMTP. En développement, sans fournisseur, le message s'affiche dans la console. Il sert aux notifications de contact (Reply-To du visiteur) et à la réinitialisation du mot de passe.
-
----
-
-## Analytics
-
-Chaque visite sur un portfolio public est enregistrée (sauf pour le propriétaire). Le dashboard affiche :
-- Courbe des 30 derniers jours
-- Top 10 pays
-- Total des visites
-
----
-
-## Déploiement (Vercel)
-
-1. Pousser le code sur GitHub
-2. Importer le projet sur Vercel
-3. Ajouter toutes les variables d'environnement dans **Settings → Environment Variables**
-4. Mettre à jour la base de production (`npm run db:push` ou `db:migrate`) avant de déployer
-
----
-
-## Scripts disponibles
+Prérequis : Node.js 22 ou plus, et une base PostgreSQL.
 
 ```bash
-npm run dev          # Serveur de développement
-npm run build        # Build de production
-npm run start        # Démarrer en production
-npm run lint         # Vérifier le code (ESLint)
-npm run typecheck    # Vérifier les types
-npm test             # Tests unitaires et d'intégration
-npm run db:push      # Synchroniser le schéma avec la DB (dev)
-npm run db:migrate   # Appliquer les migrations (prod)
-npm run db:studio    # Ouvrir Drizzle Studio (UI pour la DB)
+git clone https://github.com/mdltech1/Porflow.git
+cd Porflow
+npm install
+cp .env.example .env.local
+npx auth secret        # génère AUTH_SECRET
 ```
 
----
+Renseignez `DATABASE_URL` dans `.env.local`, puis :
+
+```bash
+npm run db:push        # crée les tables
+npm run db:seed        # données de démo, base locale uniquement
+npm run dev            # http://localhost:3000
+```
+
+Le mot de passe des comptes de démo s'affiche à la fin du seed. Google, GitHub, l'envoi d'images et les emails sont facultatifs : chaque variable est décrite dans [`.env.example`](.env.example). Sans fournisseur d'email, les messages s'affichent dans la console en développement.
 
 ## Tests
 
 ```bash
-createdb portflow_test
-TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/portflow_test npm test
-npx vitest run --project unit   # sans base de données
+npx vitest run --project unit    # sans base de données
 ```
 
-Les tests d'intégration vident les tables : le nom de la base doit se terminer par `_test`. La CI GitHub Actions exécute lint, types, tests, build et audit des dépendances.
+Les tests d'intégration demandent une base dédiée. **Ils vident les tables** : son nom doit se terminer par `_test`.
 
----
+```bash
+createdb portflow_test
+TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/portflow_test npm test
+```
 
-## Notes techniques
+Sous PowerShell, définissez d'abord la variable : `$env:TEST_DATABASE_URL = "postgresql://..."`, puis lancez `npm test`.
 
-**Shadcn v4 + Base UI** — `Button` et `Dialog` utilisent Radix, car Base UI ne supporte pas `asChild`.
+À chaque pull request, la CI exécute le lint, la vérification des types, les tests, le build et l'audit des dépendances.
 
-**Templates** — chaque template est chargé dans son propre chunk. `src/components/templates/index.tsx` doit rester un composant client pour que ce découpage fonctionne.
+## Déploiement sur Vercel
 
-**Portfolios publics** — rendus à la demande, car la page dépend de la session (barre du propriétaire) et enregistre la visite.
+1. Importez le dépôt dans Vercel.
+2. Ajoutez les variables d'environnement, avec `NEXT_PUBLIC_APP_URL` égal à l'adresse du site.
+3. Mettez à jour la base de production **avant** de déployer.
+
+Utilisez toujours la même commande sur une base donnée : `npm run db:migrate` pour une base créée par migrations, `npm run db:push` pour une base créée avec `db:push`, qui n'a pas d'historique de migrations.
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` puis `npm start` | Version de production |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Vérification des types |
+| `npm test` | Tests unitaires et d'intégration |
+| `npm run db:generate` | Crée une migration après un changement de schéma |
+| `npm run db:studio` | Interface Drizzle Studio |
+| `npm run db:rotate-demo` | Simule le renouvellement des mots de passe de démo (ajoutez `apply` pour l'appliquer) |
+
+## Auteur
+
+Projet conçu et réalisé par **Mame Diarra Laye Djité**.

@@ -161,10 +161,6 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
                           className="object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                         />
                         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #161b22 0%, transparent 60%)" }} />
-                        {/* Decorative stars */}
-                        <div className={cn(mono.className, "absolute top-3 right-3 text-[10px] text-yellow-400/60 flex items-center gap-1")}>
-                          ★ {(p.technologies.length * 137 + p.title.length * 31 + 42) % 900 + 100}
-                        </div>
                       </div>
                     ) : (
                       /* Code block preview for projects without image */
