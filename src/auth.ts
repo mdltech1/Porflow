@@ -1,16 +1,35 @@
-import NextAuth from "next-auth"
+import { cache } from "react"
+import NextAuth, { CredentialsSignin } from "next-auth"
 import { DrizzleAdapter } from "@auth/drizzle-adapter"
 import Google from "next-auth/providers/google"
 import GitHub from "next-auth/providers/github"
 import Credentials from "next-auth/providers/credentials"
 import bcrypt from "bcryptjs"
-import { eq } from "drizzle-orm"
+import { eq, sql } from "drizzle-orm"
 import { db } from "@/db"
 import { users, accounts, sessions, verificationTokens } from "@/db/schema"
-import { authConfig } from "@/auth.config"
+import { consumeRateLimit } from "@/lib/rate-limit"
+import { getClientIp } from "@/lib/request"
+import { loginSchema } from "@/lib/validations/auth"
+
+class RateLimitedSignin extends CredentialsSignin {
+  code = "rate_limited"
+}
+
+// Hash factice : la durée de réponse reste la même que le compte existe ou non.
+const DUMMY_HASH = "$2b$12$WbIiPJnlFCVgPr.hj1eLcOkicpzl/eG/5kOrN.pCnsYlZQpRTfxqK"
+
+/** État courant du compte, lu une seule fois par rendu serveur. */
+const getAccountState = cache(async (userId: string) =>
+  db.query.users.findFirst({
+    where: eq(users.id, userId),
+    columns: { role: true, onboardingCompleted: true, sessionVersion: true },
+  })
+)
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  ...authConfig,
+  session: { strategy: "jwt" },
+  pages: { signIn: "/login", error: "/login" },
   adapter: DrizzleAdapter(db, {
     usersTable: users,
     accountsTable: accounts,
@@ -18,72 +37,60 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     verificationTokensTable: verificationTokens,
   }),
   providers: [
-    Google({
-      clientId: process.env.AUTH_GOOGLE_ID,
-      clientSecret: process.env.AUTH_GOOGLE_SECRET,
-    }),
-    GitHub({
-      clientId: process.env.AUTH_GITHUB_ID,
-      clientSecret: process.env.AUTH_GITHUB_SECRET,
-    }),
+    Google,
+    GitHub,
     Credentials({
-      name: "credentials",
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
+      // La limite est appliquée ici et non dans loginAction, car /api/auth/callback/credentials
+      // est aussi appelable directement.
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null
+        const parsed = loginSchema.safeParse(credentials)
+        if (!parsed.success) return null
+        const { email, password } = parsed.data
+
+        const ip = (await getClientIp()) ?? "unknown"
+        const allowed = await Promise.all([
+          consumeRateLimit("loginIp", ip),
+          consumeRateLimit("loginAccount", `${email}|${ip}`),
+        ])
+        if (allowed.includes(false)) throw new RateLimitedSignin()
 
         const user = await db.query.users.findFirst({
-          where: eq(users.email, credentials.email as string),
+          where: eq(sql`lower(${users.email})`, email),
         })
+        const passwordMatch = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)
+        if (!user?.passwordHash || !passwordMatch) return null
 
-        if (!user || !user.passwordHash) return null
-
-        const passwordMatch = await bcrypt.compare(
-          credentials.password as string,
-          user.passwordHash
-        )
-        if (!passwordMatch) return null
-
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          image: user.image,
-          role: user.role,
-          onboardingCompleted: user.onboardingCompleted,
-        }
+        return { id: user.id, email: user.email, name: user.name, image: user.image }
       },
     }),
   ],
   callbacks: {
-    async jwt({ token, user, trigger }) {
-      if (user) {
-        token.id = user.id
-        token.role = (user as { role?: string }).role
-        token.onboardingCompleted = (user as { onboardingCompleted?: boolean }).onboardingCompleted
-      }
-      // Refresh from DB on explicit update trigger (e.g. after onboarding)
-      if (trigger === "update" && token.id) {
-        const dbUser = await db.query.users.findFirst({
-          where: eq(users.id, token.id as string),
-        })
-        if (dbUser) {
-          token.role = dbUser.role
-          token.onboardingCompleted = dbUser.onboardingCompleted
-        }
-      }
+    /**
+     * Le JWT est confronté à la base à chaque lecture : suppression de compte, changement
+     * de rôle et réinitialisation du mot de passe prennent effet immédiatement.
+     */
+    async jwt({ token, user }) {
+      if (user?.id) token.id = user.id
+      if (!token.id) return null
+
+      const account = await getAccountState(token.id)
+      if (!account) return null
+
+      if (user) token.sessionVersion = account.sessionVersion
+      else if ((token.sessionVersion ?? 0) !== account.sessionVersion) return null
+
+      token.role = account.role
+      token.onboardingCompleted = account.onboardingCompleted
       return token
     },
-    async session({ session, token }) {
-      if (token) {
-        session.user.id = token.id as string
-        session.user.role = token.role as string
-        ;(session.user as { onboardingCompleted?: boolean }).onboardingCompleted =
-          token.onboardingCompleted as boolean
-      }
+    session({ session, token }) {
+      session.user.id = token.id!
+      session.user.role = token.role!
+      session.user.onboardingCompleted = token.onboardingCompleted!
       return session
     },
   },

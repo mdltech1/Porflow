@@ -4,10 +4,10 @@ import { motion } from "framer-motion"
 import { Space_Grotesk } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ArrowUpRight, TrendingUp, Zap, Layers } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] })
+const spaceGrotesk = Space_Grotesk({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -116,7 +116,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
                 <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
                   {sections.titles?.projects || "Ventures"}
                 </p>
-                <h2 className="text-4xl font-bold text-white">Ce que j'ai construit</h2>
+                <h2 className="text-4xl font-bold text-white">Ce que j&apos;ai construit</h2>
               </div>
               <span className="text-sm font-medium text-white/20 tabular-nums">{String(projects.length).padStart(2, "0")} projets</span>
             </motion.div>

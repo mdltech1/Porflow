@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { LayoutTemplate, Users, Clock, Star } from "lucide-react"
+import { LayoutTemplate, Clock, Star } from "lucide-react"
 
 const STATS = [
-  { icon: Users,          value: 500,  suffix: "+", label: "Portfolios créés",         color: "text-indigo-400",  bg: "bg-indigo-500/10" },
   { icon: LayoutTemplate, value: 12,   suffix: "",  label: "Templates disponibles",    color: "text-violet-400",  bg: "bg-violet-500/10" },
   { icon: Clock,          value: 5,    suffix: "mn",label: "Pour créer le vôtre",      color: "text-emerald-400", bg: "bg-emerald-500/10" },
   { icon: Star,           value: 100,  suffix: "%", label: "Gratuit, sans limite",     color: "text-amber-400",   bg: "bg-amber-500/10" },
@@ -77,7 +76,7 @@ export function Stats() {
         >
           Portflow en chiffres
         </motion.p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {STATS.map((stat, i) => (
             <StatCard key={stat.label} stat={stat} index={i} />
           ))}

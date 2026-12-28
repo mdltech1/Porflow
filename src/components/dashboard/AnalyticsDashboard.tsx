@@ -2,8 +2,7 @@
 
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { Area, AreaChart, XAxis, YAxis, CartesianGrid } from "recharts"
-import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { formatDate } from "@/lib/dates"
 import { Eye, Globe, TrendingUp } from "lucide-react"
 
 interface Props {
@@ -16,7 +15,7 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
   const maxDay = Math.max(...visits.map((v) => v.visits), 1)
 
   const chartData = visits.map((v) => ({
-    date: format(new Date(v.date), "dd MMM", { locale: fr }),
+    date: formatDate(v.date, "dd MMM"),
     Visites: v.visits,
   }))
 

@@ -16,6 +16,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [message, setMessage] = useState("")
+  const [website, setWebsite] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState("")
 
@@ -33,7 +34,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
     setStatus("loading")
     setErrorMsg("")
 
-    const result = await sendContactMessageAction(portfolioId, { name, email, message })
+    const result = await sendContactMessageAction(portfolioId, { name, email, message, website })
 
     if (result.success) {
       setStatus("success")
@@ -71,11 +72,11 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form method="post" onSubmit={handleSubmit} className="space-y-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
           type="text"
-          placeholder="Votre nom"
+          placeholder="Votre nom" aria-label="Votre nom" autoComplete="name" maxLength={100}
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -83,7 +84,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
         />
         <input
           type="email"
-          placeholder="Votre email"
+          placeholder="Votre email" aria-label="Votre email" autoComplete="email" maxLength={254}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -91,7 +92,7 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
         />
       </div>
       <textarea
-        placeholder="Votre message..."
+        placeholder="Votre message..." aria-label="Votre message" minLength={10} maxLength={2000}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         required
@@ -99,8 +100,16 @@ export function ContactForm({ portfolioId, primaryColor, theme = "light" }: Cont
         className={cn(inputClass, "resize-none")}
       />
 
+      {/* Champ piège pour les robots */}
+      <div className="hidden" aria-hidden="true">
+        <input
+          type="text" name="website" tabIndex={-1} autoComplete="off"
+          value={website} onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       {status === "error" && (
-        <div className="flex items-center gap-2 text-xs text-red-400">
+        <div role="alert" className="flex items-center gap-2 text-xs text-red-400">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
           {errorMsg}
         </div>

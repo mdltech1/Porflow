@@ -232,7 +232,7 @@ export function Hero() {
           <StatItem value="5 min" label="Temps de création" />
           <StatItem value="12" label="Templates premium" animate={12} />
           <StatItem value="100%" label="Sans code" />
-          <StatItem value="Gratuit" label="Pour commencer" />
+          <StatItem value="Gratuit" label="Sans abonnement" />
         </motion.div>
       </div>
     </section>

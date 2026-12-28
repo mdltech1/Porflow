@@ -15,10 +15,6 @@ export default function DashboardError({
     console.error("[Dashboard Error]", error)
   }, [error])
 
-  const isDbError = error.message?.toLowerCase().includes("connect") ||
-    error.message?.toLowerCase().includes("database") ||
-    error.message?.toLowerCase().includes("relation")
-
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-6">
       <div className="text-center max-w-md">
@@ -27,12 +23,10 @@ export default function DashboardError({
         </div>
 
         <h2 className="text-xl font-bold text-white mb-2">
-          {isDbError ? "Erreur de connexion" : "Quelque chose s'est mal passé"}
+          Quelque chose s&apos;est mal passé
         </h2>
         <p className="text-white/40 text-sm mb-1">
-          {isDbError
-            ? "Impossible de contacter la base de données. Vérifiez que PostgreSQL est démarré."
-            : error.message || "Une erreur inattendue s'est produite."}
+          Impossible d&apos;afficher cette page pour le moment. Veuillez réessayer.
         </p>
         {error.digest && (
           <p className="text-white/20 text-xs font-mono mt-1 mb-6">ref : {error.digest}</p>

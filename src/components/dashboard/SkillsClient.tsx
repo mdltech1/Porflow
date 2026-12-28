@@ -27,7 +27,7 @@ function SortableSkillCard({ skill, onEdit, onDelete }: { skill: Skill; onEdit: 
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-center gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners}>
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners} aria-label="Réordonner">
           <GripVertical className="w-4 h-4" />
         </button>
 
@@ -48,11 +48,11 @@ function SortableSkillCard({ skill, onEdit, onDelete }: { skill: Skill; onEdit: 
 
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
           <button onClick={() => onEdit(skill)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => onDelete(skill.id)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
@@ -247,25 +247,25 @@ export function SkillsClient({ initialSkills }: { initialSkills: Skill[] }) {
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Nom *</Label>
-              <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              <Label htmlFor="skillsclient-nom" className="text-white/40 text-xs">Nom *</Label>
+              <Input id="skillsclient-nom" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder="React, Python, Figma..."
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Catégorie</Label>
-              <Input value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
+              <Label htmlFor="skillsclient-categorie" className="text-white/40 text-xs">Catégorie</Label>
+              <Input id="skillsclient-categorie" value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
                 placeholder="Frontend, Backend, Design..."
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-white/40 text-xs">Niveau</Label>
+                <Label htmlFor="skillsclient-niveau" className="text-white/40 text-xs">Niveau</Label>
                 <span className="text-sm font-bold text-indigo-400">{form.level}%</span>
               </div>
-              <input
+              <input id="skillsclient-niveau"
                 type="range" min={10} max={100} step={5}
                 value={form.level}
                 onChange={(e) => setForm((f) => ({ ...f, level: Number(e.target.value) }))}

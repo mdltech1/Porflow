@@ -1,7 +1,7 @@
 "use client"
 
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import Link from "next/link"
 import { Syne, Inter } from "next/font/google"
 import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react"
@@ -10,8 +10,8 @@ import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const syne = Syne({ subsets: ["latin"], weight: ["700", "800"], display: "swap" })
-const inter = Inter({ subsets: ["latin"], display: "swap" })
+const syne = Syne({ preload: false, subsets: ["latin"], weight: ["700", "800"], display: "swap" })
+const inter = Inter({ preload: false, subsets: ["latin"], display: "swap" })
 
 const DEFAULT_TITLES: Record<string, string> = {
   projects: "Projets",

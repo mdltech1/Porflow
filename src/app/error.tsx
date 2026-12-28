@@ -21,7 +21,7 @@ export default function GlobalError({
           <AlertTriangle className="w-8 h-8 text-red-400" />
         </div>
         <h1 className="text-2xl font-bold text-white mb-2">Une erreur est survenue</h1>
-        <p className="text-white/40 text-sm mb-2">{error.message || "Erreur inattendue"}</p>
+        <p className="text-white/40 text-sm mb-2">Veuillez réessayer. Si le problème persiste, contactez le support.</p>
         {error.digest && (
           <p className="text-white/20 text-xs font-mono mb-6">ID : {error.digest}</p>
         )}

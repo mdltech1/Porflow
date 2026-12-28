@@ -1,3 +1,4 @@
+import { SITE_HOST } from "@/lib/site"
 import { ImageResponse } from "next/og"
 import { getFullPortfolioData } from "@/services/portfolio.service"
 
@@ -7,19 +8,20 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const username = searchParams.get("username")
 
-  if (!username) {
+  if (!username || username.length > 30) {
     return new Response("Missing username", { status: 400 })
   }
 
   try {
     const data = await getFullPortfolioData(username)
-    const user = data?.user
-    const portfolio = data?.portfolio
+    // Un portfolio non publié ne doit rien révéler ici non plus.
+    if (!data?.portfolio.isPublished) return new Response("Not found", { status: 404 })
+    const { user, portfolio } = data
 
-    const name = user?.name ?? username
-    const profession = user?.profession ?? "Portfolio"
-    const bio = user?.bio ?? ""
-    const color = portfolio?.themeColor ?? "#4F46E5"
+    const name = user.name ?? username
+    const profession = user.profession ?? "Portfolio"
+    const bio = user.bio ?? ""
+    const color = portfolio.themeColor
 
     return new ImageResponse(
       (
@@ -57,7 +59,7 @@ export async function GET(request: Request) {
               textTransform: "uppercase",
               letterSpacing: "2px",
             }}>
-              portflow.site/{username}
+              {`${SITE_HOST}/${username}`}
             </span>
             <h1 style={{ fontSize: "64px", fontWeight: 800, color: "#111", margin: 0, lineHeight: 1.1 }}>
               {name}
@@ -67,7 +69,7 @@ export async function GET(request: Request) {
             </p>
             {bio && (
               <p style={{ fontSize: "18px", color: "#666", margin: 0, maxWidth: "700px", lineHeight: 1.5 }}>
-                {bio.slice(0, 120)}{bio.length > 120 ? "…" : ""}
+                {bio.length > 120 ? `${bio.slice(0, 120)}…` : bio}
               </p>
             )}
           </div>
@@ -84,9 +86,14 @@ export async function GET(request: Request) {
           </div>
         </div>
       ),
-      { width: 1200, height: 630 }
+      {
+        width: 1200,
+        height: 630,
+        headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" },
+      }
     )
-  } catch {
+  } catch (err) {
+    console.error("[og]", err)
     return new Response("Error generating image", { status: 500 })
   }
 }

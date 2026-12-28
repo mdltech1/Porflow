@@ -1,5 +1,6 @@
 "use client"
 
+import { SITE_HOST } from "@/lib/site"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
@@ -116,7 +117,7 @@ export function TemplatesSection() {
                 </div>
                 <div className="flex-1 flex justify-center">
                   <div className="bg-white/5 border border-white/8 rounded-lg px-6 py-1.5 text-xs text-white/30 font-mono">
-                    portflow.site/demo
+                    {SITE_HOST}/demo
                   </div>
                 </div>
                 <button
@@ -217,7 +218,7 @@ export function TemplatesSection() {
 
               <div className="flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: TEMPLATES.find(t => t.id === fullscreen)?.color }} />
-                <span className="text-white/60 text-sm font-mono">portflow.site/demo</span>
+                <span className="text-white/60 text-sm font-mono">{SITE_HOST}/demo</span>
                 <span className="text-white/20 text-xs ml-1">— Aperçu</span>
               </div>
 

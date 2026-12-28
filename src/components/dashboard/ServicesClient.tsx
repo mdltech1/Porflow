@@ -23,7 +23,7 @@ function SortableSvcCard({ svc, onEdit, onDelete }: { svc: Service; onEdit: (s: 
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-start gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners}><GripVertical className="w-4 h-4" /></button>
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners} aria-label="Réordonner"><GripVertical className="w-4 h-4" /></button>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-semibold text-white/80">{svc.title}</p>
@@ -32,8 +32,8 @@ function SortableSvcCard({ svc, onEdit, onDelete }: { svc: Service; onEdit: (s: 
           {svc.description && <p className="text-xs text-white/30 mt-1 leading-relaxed line-clamp-2">{svc.description}</p>}
         </div>
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-          <button onClick={() => onEdit(svc)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all"><Pencil className="w-4 h-4" /></button>
-          <button onClick={() => onDelete(svc.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all"><Trash2 className="w-4 h-4" /></button>
+          <button onClick={() => onEdit(svc)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier"><Pencil className="w-4 h-4" /></button>
+          <button onClick={() => onDelete(svc.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer"><Trash2 className="w-4 h-4" /></button>
         </div>
       </div>
     </div>
@@ -182,16 +182,16 @@ export function ServicesClient({ initialServices }: { initialServices: Service[]
           <DialogHeader><DialogTitle className="text-white">{editingItem ? "Modifier le service" : "Nouveau service"}</DialogTitle></DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Titre du service *</Label>
-              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Développement web, Conseil UX..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+              <Label htmlFor="servicesclient-titre-du-service" className="text-white/40 text-xs">Titre du service *</Label>
+              <Input id="servicesclient-titre-du-service" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Développement web, Conseil UX..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Description</Label>
-              <Textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Ce que vous proposez..." rows={3} className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
+              <Label htmlFor="servicesclient-description" className="text-white/40 text-xs">Description</Label>
+              <Textarea id="servicesclient-description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Ce que vous proposez..." rows={3} className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Tarif</Label>
-              <Input value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="À partir de 50 000 FCFA, Sur devis..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+              <Label htmlFor="servicesclient-tarif" className="text-white/40 text-xs">Tarif</Label>
+              <Input id="servicesclient-tarif" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="À partir de 50 000 FCFA, Sur devis..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
           </div>
           <DialogFooter>

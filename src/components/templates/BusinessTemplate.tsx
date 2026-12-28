@@ -1,7 +1,8 @@
 "use client"
 
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
-import Image from "next/image"
+import Link from "next/link"
+import Image from "@/components/ui/SafeImage"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import { ExternalLink, Mail, ArrowUpRight, TrendingUp } from "lucide-react"
 import { motion } from "framer-motion"
@@ -9,7 +10,7 @@ import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" })
+const jakarta = Plus_Jakarta_Sans({ preload: false, subsets: ["latin"], display: "swap" })
 
 const inView = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -632,7 +633,7 @@ export function BusinessTemplate({ user, portfolio, projects, skills, experience
             {yearsExp && (
               <div className="md:px-10 lg:px-16">
                 <p className="text-2xl font-black text-slate-900">{yearsExp}+</p>
-                <p className="text-xs text-slate-400 font-medium mt-0.5 uppercase tracking-wider">Ans d'expérience</p>
+                <p className="text-xs text-slate-400 font-medium mt-0.5 uppercase tracking-wider">Ans d&apos;expérience</p>
               </div>
             )}
             {sc.contact && user.email && (
@@ -652,7 +653,7 @@ export function BusinessTemplate({ user, portfolio, projects, skills, experience
 
       <footer className="py-10 text-center text-sm text-slate-300 border-t border-slate-100">
         {user.name} © {new Date().getFullYear()} ·{" "}
-        <a href="/" className="hover:text-slate-500 transition-colors">Portflow</a>
+        <Link href="/" className="hover:text-slate-500 transition-colors">Portflow</Link>
       </footer>
     </div>
   )

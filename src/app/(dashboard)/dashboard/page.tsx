@@ -1,9 +1,8 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { getDashboardData } from "@/services/portfolio.service"
-import { db } from "@/db"
-import { analytics, users } from "@/db/schema"
-import { eq, count } from "drizzle-orm"
+import { getTotalVisits } from "@/services/analytics.service"
+import Image from "@/components/ui/SafeImage"
 import Link from "next/link"
 import {
   Eye, FolderKanban, ExternalLink, ArrowRight, Plus,
@@ -15,21 +14,12 @@ export default async function DashboardPage() {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
-  const [data, dbUser] = await Promise.all([
-    getDashboardData(session.user.id),
-    db.query.users.findFirst({ where: eq(users.id, session.user.id) }),
-  ])
-
+  const data = await getDashboardData(session.user.id)
   if (!data) redirect("/onboarding")
 
-  const { portfolio, projects, skills, experiences, education, services } = data
+  const { user: dbUser, portfolio, projects, skills, experiences, education, services } = data
 
-  const [viewsResult] = await db
-    .select({ count: count() })
-    .from(analytics)
-    .where(eq(analytics.portfolioId, portfolio.id))
-
-  const totalViews = viewsResult?.count ?? 0
+  const totalViews = await getTotalVisits(portfolio.id)
   const portfolioUrl = `/${portfolio.username}`
   const firstName = dbUser?.name?.split(" ")[0] ?? "là"
 
@@ -93,10 +83,10 @@ export default async function DashboardPage() {
   ]
 
   const QUICK_ACTIONS = [
-    { href: "/dashboard/projects", label: "Nouveau projet", icon: Plus, desc: "Enrichissez votre portfolio", pro: false },
-    { href: "/dashboard/design", label: "Personnaliser le design", icon: Palette, desc: "Templates, couleurs, mise en page", pro: false },
-    { href: "/dashboard/analytics", label: "Voir les analytics", icon: BarChart3, desc: "Suivez vos visites", pro: false },
-    { href: "/api/cv", label: "Exporter en PDF", icon: FileDown, desc: "Télécharger votre CV au format PDF", pro: false },
+    { href: "/dashboard/projects", label: "Nouveau projet", icon: Plus, desc: "Enrichissez votre portfolio" },
+    { href: "/dashboard/design", label: "Personnaliser le design", icon: Palette, desc: "Templates, couleurs, mise en page" },
+    { href: "/dashboard/analytics", label: "Voir les analytics", icon: BarChart3, desc: "Suivez vos visites" },
+    { href: "/api/cv", label: "Exporter en PDF", icon: FileDown, desc: "Télécharger votre CV au format PDF" },
   ]
 
   return (
@@ -246,8 +236,7 @@ export default async function DashboardPage() {
           <div className="bg-white/3 border border-white/6 rounded-2xl p-5">
             <div className="flex items-center gap-3 mb-4">
               {dbUser?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={dbUser.image} alt="" className="w-10 h-10 rounded-full object-cover" />
+                <Image src={dbUser.image} alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
               ) : (
                 <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center">
                   <User className="w-5 h-5 text-indigo-400" />
@@ -277,7 +266,6 @@ export default async function DashboardPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-white/80">{a.label}</p>
-                    {a.pro && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400">Pro</span>}
                   </div>
                   <p className="text-xs text-white/30">{a.desc}</p>
                 </div>
@@ -285,9 +273,8 @@ export default async function DashboardPage() {
               </>
             )
             return a.href.startsWith("/api/")
-              // eslint-disable-next-line @next/next/no-html-link-for-pages
               ? <a key={a.href} href={a.href} className={cls}>{inner}</a>
-              : <Link key={a.href} href={a.href} className={cls + (a.pro ? " opacity-70" : "")}>{inner}</Link>
+              : <Link key={a.href} href={a.href} className={cls}>{inner}</Link>
           })}
         </div>
       </div>

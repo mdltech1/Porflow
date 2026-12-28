@@ -1,7 +1,8 @@
 "use client"
 
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
-import Image from "next/image"
+import Link from "next/link"
+import Image from "@/components/ui/SafeImage"
 import { JetBrains_Mono } from "next/font/google"
 import { Inter } from "next/font/google"
 import { ExternalLink, Mail, ArrowRight, ArrowUpRight, Terminal } from "lucide-react"
@@ -10,8 +11,8 @@ import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap" })
-const inter = Inter({ subsets: ["latin"], display: "swap" })
+const mono = JetBrains_Mono({ preload: false, subsets: ["latin"], display: "swap" })
+const inter = Inter({ preload: false, subsets: ["latin"], display: "swap" })
 
 const inView = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -75,7 +76,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
             {/* // projects — code comment style header */}
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
               <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
-                <span style={{ color: primary }}>//</span> {sectionTitle("projects").toLowerCase()}
+                <span style={{ color: primary }}>{"//"}</span> {sectionTitle("projects").toLowerCase()}
               </span>
               <div className="flex-1 h-px bg-[#21262d]" />
               <span className={cn(mono.className, "text-xs text-[#7d8590]")}>{projects.length} items</span>
@@ -176,7 +177,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
                             <div key={ti} className="pl-4">
                               <span className="text-[#79c0ff]">{ti === 0 ? "stack" : "lang"}</span>
                               <span className="text-[#e6edf3]">: </span>
-                              <span className="text-[#a5d6ff]">"{t}"</span>
+                              <span className="text-[#a5d6ff]">&quot;{t}&quot;</span>
                               <span className="text-[#e6edf3]">,</span>
                             </div>
                           ))}
@@ -461,7 +462,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
           <section key="contact" id="contact" className="mb-24">
             <motion.div {...inView()} className="flex items-center gap-3 mb-10">
               <span className={cn(mono.className, "text-sm text-[#7d8590]")}>
-                <span style={{ color: primary }}>//</span> {sectionTitle("contact").toLowerCase()}
+                <span style={{ color: primary }}>{"//"}</span> {sectionTitle("contact").toLowerCase()}
               </span>
               <div className="flex-1 h-px bg-[#21262d]" />
             </motion.div>
@@ -691,7 +692,7 @@ export function DeveloperTemplate({ user, portfolio, projects, skills, experienc
       <footer className="border-t border-[#21262d] py-8 text-center">
         <span className={cn(mono.className, "text-xs text-[#7d8590]")}>
           {user.name} ·{" "}
-          <a href="/" className="hover:text-[#e6edf3] transition-colors">Portflow</a>
+          <Link href="/" className="hover:text-[#e6edf3] transition-colors">Portflow</Link>
         </span>
       </footer>
     </div>

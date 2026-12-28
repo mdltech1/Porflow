@@ -1,20 +1,19 @@
 "use client"
 
+import { SITE_HOST } from "@/lib/site"
 import { useState, useTransition } from "react"
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove, useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { updatePortfolioDesign } from "@/actions/profile"
-import type { Portfolio, User, Project, Skill, Experience, Education, Service } from "@/db/schema"
+import type { Portfolio, PublicUser, Project, Skill, Experience, Education, Service } from "@/db/schema"
 import { PortfolioTemplate } from "@/components/templates"
 import { Switch } from "@/components/ui/switch"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { toast } from "sonner"
-import { Loader2, Eye, Save, X, AlignLeft, AlignCenter, AlignRight, Type, Maximize2, Circle, Square, GripVertical, Plus, LayoutList, LayoutGrid, Zap, Wind, Minus, BarChart2, Tag, Grid3x3 } from "lucide-react"
+import { Loader2, Eye, Save, X, AlignLeft, AlignCenter, AlignRight, Type, Maximize2, Circle, Square, GripVertical, Plus, LayoutList, LayoutGrid, Zap, Wind, Minus, Tag } from "lucide-react"
 import { cn } from "@/lib/utils"
-
-import Link from "next/link"
 
 type DesignOptions = {
   fontSize: "sm" | "md" | "lg"
@@ -96,7 +95,7 @@ function SortableSectionRow({
       "flex items-center gap-3 p-3.5 rounded-xl border transition-all",
       visible ? "bg-white/4 border-white/8" : "bg-white/2 border-white/4 opacity-60"
     )}>
-      <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/50 transition-colors shrink-0" {...attributes} {...listeners}>
+      <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/50 transition-colors shrink-0" {...attributes} {...listeners} aria-label="Réordonner">
         <GripVertical className="w-4 h-4" />
       </button>
       <div className="flex-1 min-w-0">
@@ -119,7 +118,7 @@ function SortableSectionRow({
 
 interface DesignClientProps {
   portfolio: Portfolio
-  user: User
+  user: PublicUser
   projects: Project[]
   skills: Skill[]
   experiences: Experience[]
@@ -193,9 +192,10 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
 
   function handleSave() {
     startTransition(async () => {
+      // Les identifiants viennent des listes ci-dessus et sont revalidés côté serveur.
       const result = await updatePortfolioDesign({
         template, themeColor, font, sectionsVisible: sections, designOptions: design,
-      })
+      } as Parameters<typeof updatePortfolioDesign>[0])
       if (result?.error) toast.error(result.error)
       else toast.success("Design enregistré !")
     })
@@ -535,7 +535,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
             <div className="w-3 h-3 rounded-full bg-red-500/60" />
             <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
             <div className="w-3 h-3 rounded-full bg-green-500/60" />
-            <span className="ml-2 text-xs text-white/30 font-mono">portflow.site/{portfolio.username}</span>
+            <span className="ml-2 text-xs text-white/30 font-mono">{SITE_HOST}/{portfolio.username}</span>
           </div>
           <div className="overflow-auto max-h-[600px]" style={{ transform: "scale(0.75)", transformOrigin: "top left", width: "133%", height: "133%" }}>
             <PortfolioTemplate data={previewData} />

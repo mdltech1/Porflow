@@ -1,6 +1,8 @@
+import "server-only"
 import { db } from "@/db"
 import { analytics } from "@/db/schema"
 import { and, eq, gte, sql, count, desc } from "drizzle-orm"
+import { fingerprint } from "@/lib/request"
 
 const BOT_PATTERNS = /bot|crawler|spider|crawling|googlebot|bingbot|slurp|duckduckbot|yandex|baidu|teoma|ia_archiver|facebookexternalhit|twitterbot|linkedinbot|whatsapp|curl|wget|python|axios|node-fetch|headless|phantom|selenium/i
 
@@ -14,8 +16,11 @@ export async function trackVisit(portfolioId: string, ip?: string, country?: str
     // Ignorer les bots
     if (isBot(userAgent)) return
 
+    // L'adresse IP n'est jamais stockée : seule son empreinte sert à dédupliquer.
+    const visitorIp = ip ? fingerprint(ip) : undefined
+
     // Déduplication : même IP → pas de 2ème visite dans les 30 dernières minutes
-    if (ip) {
+    if (visitorIp) {
       const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000)
       const recent = await db
         .select({ count: count() })
@@ -23,22 +28,26 @@ export async function trackVisit(portfolioId: string, ip?: string, country?: str
         .where(
           and(
             eq(analytics.portfolioId, portfolioId),
-            eq(analytics.visitorIp, ip),
+            eq(analytics.visitorIp, visitorIp),
             gte(analytics.visitedAt, thirtyMinutesAgo)
           )
         )
       if ((recent[0]?.count ?? 0) > 0) return
     }
 
-    await db.insert(analytics).values({ portfolioId, visitorIp: ip, country, userAgent })
-  } catch {
-    // Fire-and-forget: ignore errors
+    await db.insert(analytics).values({
+      portfolioId, visitorIp, country, userAgent: userAgent?.slice(0, 300), visitedAt: new Date(),
+    })
+  } catch (err) {
+    // Une statistique perdue ne doit jamais empêcher l'affichage du portfolio.
+    console.error("[analytics]", err)
   }
 }
 
 export async function getVisitsLast30Days(portfolioId: string) {
-  const thirtyDaysAgo = new Date()
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+  const since = new Date()
+  since.setUTCHours(0, 0, 0, 0)
+  since.setUTCDate(since.getUTCDate() - 29)
 
   const rows = await db
     .select({
@@ -46,18 +55,18 @@ export async function getVisitsLast30Days(portfolioId: string) {
       visits: count(),
     })
     .from(analytics)
-    .where(eq(analytics.portfolioId, portfolioId))
+    .where(and(eq(analytics.portfolioId, portfolioId), gte(analytics.visitedAt, since)))
     .groupBy(sql`DATE(${analytics.visitedAt})`)
     .orderBy(sql`DATE(${analytics.visitedAt})`)
 
   // Fill in missing days with 0
+  const visitsByDate = new Map(rows.map((r) => [r.date, r.visits]))
   const result: { date: string; visits: number }[] = []
   for (let i = 29; i >= 0; i--) {
     const d = new Date()
-    d.setDate(d.getDate() - i)
+    d.setUTCDate(d.getUTCDate() - i)
     const dateStr = d.toISOString().split("T")[0]
-    const found = rows.find((r) => r.date === dateStr)
-    result.push({ date: dateStr, visits: found ? Number(found.visits) : 0 })
+    result.push({ date: dateStr, visits: visitsByDate.get(dateStr) ?? 0 })
   }
   return result
 }

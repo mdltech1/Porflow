@@ -43,9 +43,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "1", name: "Camille Leroy", email: "camille@example.com",
       image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80",
       profession: "Ingénieure Data & ML", bio: "Je transforme les données en insights actionnables. Spécialisée en machine learning et pipelines de données à grande échelle.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "minimal", themeColor: "#7C3AED" },
     projects: [
@@ -74,9 +71,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "2", name: "Sophie Martin", email: "sophie@example.com",
       image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80",
       profession: "Designer UX/UI", bio: "Je transforme des idées complexes en interfaces élégantes. 5 ans d'expérience dans le digital.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "creative", themeColor: "#DB2777" },
     projects: [
@@ -104,9 +98,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "3", name: "Emma Rousseau", email: "emma@example.com",
       image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80",
       profession: "Consultante en stratégie", bio: "Senior consultant avec 8 ans d'expérience en transformation digitale. Anciennement chez McKinsey.",
-      emailVerified: null, passwordHash: null, plan: "business", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "business", themeColor: "#1D4ED8" },
     projects: [
@@ -133,9 +124,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "4", name: "Lucas Bernard", email: "lucas@example.com",
       image: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=200&q=80",
       profession: "Développeur Full-Stack", bio: "Passionné par React, Node.js et les architectures cloud. Je construis des applications web performantes et scalables.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "developer", themeColor: "#10B981" },
     projects: [
@@ -164,9 +152,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "5", name: "Théo Dupont", email: "theo@example.com",
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
       profession: "Photographe & Vidéaste", bio: "Photographie de mode et publicité basé à Paris. Mes travaux ont été publiés dans Vogue, Elle et Marie Claire.",
-      emailVerified: null, passwordHash: null, plan: "free", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "artist", themeColor: "#F59E0B" },
     projects: [
@@ -195,9 +180,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "6", name: "Marc Fontaine", email: "marc@example.com",
       image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80",
       profession: "Consultant Indépendant", bio: "J'accompagne les PME dans leur croissance. 12 ans d'expérience en stratégie d'entreprise et développement commercial.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "consultant", themeColor: "#4F46E5" },
     projects: [
@@ -223,9 +205,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "7", name: "Alex Chen", email: "alex@example.com",
       image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&q=80",
       profession: "Founder & CEO", bio: "Serial entrepreneur. J'ai fondé 3 startups, dont une revendue à un grand groupe tech. Passionné de produit et de growth.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "founder", themeColor: "#10B981" },
     projects: [
@@ -251,9 +230,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "8", name: "Nina Völker", email: "nina@example.com",
       image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
       profession: "Photographe Fine Art", bio: "Mes photographies explorent la frontière entre réel et onirique. Exposée dans 12 pays, publiée dans National Geographic.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "photographer", themeColor: "#E5E7EB" },
     projects: [
@@ -280,9 +256,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "9", name: "Dr. Claire Moreau", email: "claire@example.com",
       image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80",
       profession: "Maître de Conférences — Informatique", bio: "Chercheuse en intelligence artificielle et traitement du langage naturel. 40+ publications internationales, citation H-index 18.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "academic", themeColor: "#1E3A5F" },
     projects: [
@@ -311,9 +284,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "10", name: "Karim Diallo", email: "karim@example.com",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
       profession: "Créateur de Contenu & Réalisateur", bio: "1,2M abonnés YouTube. Je crée des documentaires et du contenu éducatif sur la tech et l'entrepreneuriat.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "video", themeColor: "#EF4444" },
     projects: [
@@ -339,9 +309,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "11", name: "Léa Moretti", email: "lea@example.com",
       image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80",
       profession: "Product Designer", bio: "Je conçois des produits numériques qui combinent esthétique et performance. Spécialiste bento grids et design systems.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "designer", themeColor: "#7C3AED" },
     projects: [
@@ -367,9 +334,6 @@ export const DEMO_DATA: Record<string, PortfolioData> = {
       id: "12", name: "Studio Nova", email: "nova@example.com",
       image: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=200&q=80",
       profession: "Agence Créative Digitale", bio: "Nous créons des expériences numériques mémorables pour des marques ambitieuses. Design, tech et stratégie sous un même toit.",
-      emailVerified: null, passwordHash: null, plan: "pro", role: "user",
-      onboardingCompleted: true, createdAt: new Date("2025-01-01"),
-      planInterval: null, subscriptionEndsAt: null, aiUsage: null,
     },
     portfolio: { ...BASE_PORTFOLIO, template: "agency", themeColor: "#000000" },
     projects: [

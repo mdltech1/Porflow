@@ -4,10 +4,10 @@ import { motion } from "framer-motion"
 import { Outfit } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ExternalLink, ArrowRight, ArrowUpRight } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800", "900"] })
+const outfit = Outfit({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800", "900"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },

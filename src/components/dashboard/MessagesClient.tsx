@@ -4,9 +4,9 @@ import { useState } from "react"
 import type { ContactMessage } from "@/db/schema"
 import { markMessageReadAction, deleteMessageAction } from "@/actions/contact"
 import { Mail, MailOpen, Trash2, Clock, ChevronDown, ChevronUp, Inbox } from "lucide-react"
+import { toast } from "sonner"
 import { cn } from "@/lib/utils"
-import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { formatDate } from "@/lib/dates"
 
 export function MessagesClient({ initialMessages }: { initialMessages: ContactMessage[] }) {
   const [messages, setMessages] = useState(initialMessages)
@@ -22,7 +22,8 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
     }
     setExpanded(msg.id)
     if (!msg.isRead) {
-      await markMessageReadAction(msg.id)
+      const result = await markMessageReadAction(msg.id)
+      if (result.error) return
       setMessages((prev) =>
         prev.map((m) => (m.id === msg.id ? { ...m, isRead: true } : m))
       )
@@ -31,10 +32,11 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
 
   async function handleDelete(id: string) {
     setDeleting(id)
-    await deleteMessageAction(id)
+    const result = await deleteMessageAction(id)
+    setDeleting(null)
+    if (result.error) { toast.error(result.error); return }
     setMessages((prev) => prev.filter((m) => m.id !== id))
     if (expanded === id) setExpanded(null)
-    setDeleting(null)
   }
 
   if (messages.length === 0) {
@@ -92,7 +94,7 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="flex items-center gap-1 text-xs text-white/20">
                     <Clock className="w-3 h-3" />
-                    {format(new Date(msg.createdAt), "d MMM yyyy", { locale: fr })}
+                    {formatDate(msg.createdAt, "d MMM yyyy")}
                   </span>
                 </div>
               </div>
@@ -110,7 +112,7 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
                 <p className="text-sm text-white/60 leading-relaxed mt-3 whitespace-pre-wrap">{msg.message}</p>
                 <div className="flex items-center gap-3 mt-4">
                   <a
-                    href={`mailto:${msg.senderEmail}?subject=Re: votre message`}
+                    href={`mailto:${msg.senderEmail}?subject=${encodeURIComponent("Re: votre message")}`}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
@@ -125,7 +127,7 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
                     Supprimer
                   </button>
                   <span className="sm:hidden ml-auto text-xs text-white/20">
-                    {format(new Date(msg.createdAt), "d MMM yyyy à HH:mm", { locale: fr })}
+                    {formatDate(msg.createdAt, "d MMM yyyy à HH:mm")}
                   </span>
                 </div>
               </div>

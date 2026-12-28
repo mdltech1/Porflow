@@ -1,35 +1,26 @@
+"use client"
+
+import dynamic from "next/dynamic"
 import type { PortfolioData } from "@/db/schema"
-import { MinimalTemplate } from "./MinimalTemplate"
-import { CreativeTemplate } from "./CreativeTemplate"
-import { BusinessTemplate } from "./BusinessTemplate"
-import { DeveloperTemplate } from "./DeveloperTemplate"
-import { ArtistTemplate } from "./ArtistTemplate"
-import { ConsultantTemplate } from "./ConsultantTemplate"
-import { FounderTemplate } from "./FounderTemplate"
-import { PhotographerTemplate } from "./PhotographerTemplate"
-import { AcademicTemplate } from "./AcademicTemplate"
-import { VideoTemplate } from "./VideoTemplate"
-import { DesignerTemplate } from "./DesignerTemplate"
-import { AgencyTemplate } from "./AgencyTemplate"
+import type { TemplateName } from "@/lib/templates"
 
+// Un chunk par template : un visiteur ne télécharge que celui du portfolio affiché.
 const TEMPLATE_MAP = {
-  minimal: MinimalTemplate,
-  creative: CreativeTemplate,
-  business: BusinessTemplate,
-  developer: DeveloperTemplate,
-  artist: ArtistTemplate,
-  consultant: ConsultantTemplate,
-  founder: FounderTemplate,
-  photographer: PhotographerTemplate,
-  academic: AcademicTemplate,
-  video: VideoTemplate,
-  designer: DesignerTemplate,
-  agency: AgencyTemplate,
-} as const
-
-export type TemplateName = keyof typeof TEMPLATE_MAP
+  minimal: dynamic(() => import("./MinimalTemplate").then((m) => m.MinimalTemplate)),
+  creative: dynamic(() => import("./CreativeTemplate").then((m) => m.CreativeTemplate)),
+  business: dynamic(() => import("./BusinessTemplate").then((m) => m.BusinessTemplate)),
+  developer: dynamic(() => import("./DeveloperTemplate").then((m) => m.DeveloperTemplate)),
+  artist: dynamic(() => import("./ArtistTemplate").then((m) => m.ArtistTemplate)),
+  consultant: dynamic(() => import("./ConsultantTemplate").then((m) => m.ConsultantTemplate)),
+  founder: dynamic(() => import("./FounderTemplate").then((m) => m.FounderTemplate)),
+  photographer: dynamic(() => import("./PhotographerTemplate").then((m) => m.PhotographerTemplate)),
+  academic: dynamic(() => import("./AcademicTemplate").then((m) => m.AcademicTemplate)),
+  video: dynamic(() => import("./VideoTemplate").then((m) => m.VideoTemplate)),
+  designer: dynamic(() => import("./DesignerTemplate").then((m) => m.DesignerTemplate)),
+  agency: dynamic(() => import("./AgencyTemplate").then((m) => m.AgencyTemplate)),
+} satisfies Record<TemplateName, unknown>
 
 export function PortfolioTemplate({ data }: { data: PortfolioData }) {
-  const Template = TEMPLATE_MAP[data.portfolio.template as TemplateName] ?? MinimalTemplate
+  const Template = TEMPLATE_MAP[data.portfolio.template as TemplateName] ?? TEMPLATE_MAP.minimal
   return <Template {...data} />
 }

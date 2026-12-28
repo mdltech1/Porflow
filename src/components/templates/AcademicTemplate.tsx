@@ -5,10 +5,10 @@ import { Lora, Inter } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ExternalLink, BookOpen, GraduationCap, Microscope } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 
-const lora = Lora({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] })
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"] })
+const lora = Lora({ preload: false, subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] })
+const inter = Inter({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },

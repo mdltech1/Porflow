@@ -1,16 +1,17 @@
+import { SITE_HOST, WHATSAPP_URL } from "@/lib/site"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Zap, ArrowLeft, LifeBuoy, Mail, BookOpen, Rss, MessageSquare, Clock, CheckCircle2, ChevronRight } from "lucide-react"
+import { Zap, ArrowLeft, LifeBuoy, MessageCircle, BookOpen, Rss, MessageSquare, Clock, CheckCircle2, ChevronRight } from "lucide-react"
 
 export const metadata: Metadata = { title: "Support | Portflow" }
 
 const FAQ = [
   { q: "Je n'arrive pas à me connecter à mon compte", a: "Vérifiez que vous utilisez la bonne adresse e-mail. Si vous avez oublié votre mot de passe, utilisez l'option 'Mot de passe oublié' sur la page de connexion." },
-  { q: "Mon portfolio n'est pas visible publiquement", a: "Allez dans Dashboard → Paramètres et activez le bouton 'Publier mon portfolio'. Votre portfolio doit être publié pour être accessible à l'URL portflow.site/username." },
+  { q: "Mon portfolio n'est pas visible publiquement", a: "Allez dans Dashboard → Paramètres et activez le bouton 'Publier mon portfolio'. Votre portfolio doit être publié pour être accessible à l'URL " + SITE_HOST + "/username." },
   { q: "Comment supprimer mon compte ?", a: "Dashboard → Paramètres → Zone de danger → Supprimer le compte. Attention : cette action est irréversible et supprime toutes vos données." },
   { q: "Mon image ne s'uploade pas", a: "Vérifiez que votre image fait moins de 4 MB et est au format JPG, PNG ou WEBP. Si le problème persiste, contactez-nous." },
   { q: "Je veux changer mon username", a: "Le username est actuellement fixé à la création. Contactez notre support pour une demande de changement." },
-  { q: "Comment ajouter un domaine personnalisé ?", a: "Le domaine personnalisé est disponible en plan Pro. Contactez-nous après souscription pour procéder à la configuration." },
+  { q: "Comment ajouter un domaine personnalisé ?", a: "Contactez-nous sur WhatsApp : nous vous guidons dans la configuration." },
 ]
 
 const RESOURCES = [
@@ -74,12 +75,12 @@ export default function SupportPage() {
 
         {/* Contact methods */}
         <div className="grid md:grid-cols-2 gap-5 mb-14">
-          {/* Email */}
+          {/* WhatsApp */}
           <div className="p-6 bg-white/3 border border-white/8 rounded-2xl hover:bg-white/4 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-5">
-              <Mail className="w-5 h-5 text-indigo-400" />
+              <MessageCircle className="w-5 h-5 text-indigo-400" />
             </div>
-            <h3 className="text-base font-bold text-white mb-1.5">Email</h3>
+            <h3 className="text-base font-bold text-white mb-1.5">WhatsApp</h3>
             <p className="text-sm text-white/40 mb-5 leading-relaxed">Pour toutes vos demandes, incidents ou questions techniques. Réponse sous 24h ouvrées.</p>
             <div className="flex items-center gap-3 p-3 bg-white/4 rounded-xl mb-4">
               <div className="flex items-center gap-1.5 text-xs text-white/30">
@@ -87,10 +88,10 @@ export default function SupportPage() {
                 Délai de réponse : &lt; 24h ouvrées
               </div>
             </div>
-            <a href="mailto:support@portflow.site"
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all w-full justify-center">
-              <Mail className="w-4 h-4" />
-              support@portflow.site
+              <MessageCircle className="w-4 h-4" />
+              Nous écrire
             </a>
           </div>
 

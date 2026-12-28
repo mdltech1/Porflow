@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
 import { GripVertical, Plus, Pencil, Trash2, ExternalLink, Loader2, X, Image as ImageIcon, Search } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { ImageUpload } from "@/components/ui/ImageUpload"
 
 interface ProjectFormData {
@@ -34,7 +34,7 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-center gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners}>
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners} aria-label="Réordonner">
           <GripVertical className="w-4 h-4" />
         </button>
 
@@ -71,11 +71,11 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
             </a>
           )}
           <button onClick={() => onEdit(project)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => onDelete(project.id)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
@@ -252,14 +252,14 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Titre *</Label>
-              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+              <Label htmlFor="projectsclient-titre" className="text-white/40 text-xs">Titre *</Label>
+              <Input id="projectsclient-titre" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Mon super projet"
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Description</Label>
-              <Textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+              <Label htmlFor="projectsclient-description" className="text-white/40 text-xs">Description</Label>
+              <Textarea id="projectsclient-description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Décrivez votre projet..." rows={3}
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
             </div>
@@ -271,15 +271,15 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
               aspectRatio="video"
             />
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Lien du projet</Label>
-              <Input value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
+              <Label htmlFor="projectsclient-lien-du-projet" className="text-white/40 text-xs">Lien du projet</Label>
+              <Input id="projectsclient-lien-du-projet" value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
                 placeholder="https://github.com/..."
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Technologies</Label>
+              <Label htmlFor="projectsclient-technologies" className="text-white/40 text-xs">Technologies</Label>
               <div className="flex gap-2">
-                <Input value={techInput} onChange={(e) => setTechInput(e.target.value)}
+                <Input id="projectsclient-technologies" value={techInput} onChange={(e) => setTechInput(e.target.value)}
                   placeholder="React, TypeScript..."
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addTech())}
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
@@ -293,7 +293,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
                   {form.technologies.map((t) => (
                     <span key={t} className="inline-flex items-center gap-1 text-xs px-2.5 py-1 bg-indigo-500/15 text-indigo-400 rounded-lg">
                       {t}
-                      <button onClick={() => setForm((f) => ({ ...f, technologies: f.technologies.filter((x) => x !== t) }))}>
+                      <button onClick={() => setForm((f) => ({ ...f, technologies: f.technologies.filter((x) => x !== t) }))} aria-label="Retirer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>

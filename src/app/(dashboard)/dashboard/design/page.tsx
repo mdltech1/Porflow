@@ -1,20 +1,13 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { getDashboardData } from "@/services/portfolio.service"
-import { db } from "@/db"
-import { users } from "@/db/schema"
-import { eq } from "drizzle-orm"
 import { DesignClient } from "@/components/dashboard/DesignClient"
 
 export default async function DesignPage() {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
-  const [data, dbUser] = await Promise.all([
-    getDashboardData(session.user.id),
-    db.query.users.findFirst({ where: eq(users.id, session.user.id) }),
-  ])
-
+  const data = await getDashboardData(session.user.id)
   if (!data) redirect("/onboarding")
 
   return (
@@ -25,7 +18,7 @@ export default async function DesignPage() {
       </div>
       <DesignClient
         portfolio={data.portfolio}
-        user={dbUser!}
+        user={data.user}
         projects={data.projects}
         skills={data.skills}
         experiences={data.experiences}

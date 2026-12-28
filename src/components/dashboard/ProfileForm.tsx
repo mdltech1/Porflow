@@ -1,22 +1,20 @@
 "use client"
 
 import { useTransition } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { profileSchema, type ProfileInput } from "@/lib/validations/profile"
 import { updateProfileAction } from "@/actions/profile"
-// import { generateBioAction } from "@/actions/ai"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { ImageUpload } from "@/components/ui/ImageUpload"
 import { Loader2, Save } from "lucide-react"
 import { toast } from "sonner"
-import type { User } from "@/db/schema"
+import type { PublicUser } from "@/db/schema"
 
-export function ProfileForm({ user }: { user: User }) {
+export function ProfileForm({ user }: { user: PublicUser }) {
   const [isPending, startTransition] = useTransition()
-  // const [isGenerating, startGenerating] = useTransition()
 
   const form = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
@@ -36,24 +34,11 @@ export function ProfileForm({ user }: { user: User }) {
     })
   }
 
-  const image = form.watch("image")
-
-  // function handleGenerateBio() {
-  //   const name = form.getValues("name")
-  //   const profession = form.getValues("profession")
-  //   startGenerating(async () => {
-  //     const result = await generateBioAction({ name, profession })
-  //     if (result.error) {
-  //       toast.error(result.error)
-  //     } else if (result.bio) {
-  //       form.setValue("bio", result.bio)
-  //       toast.success("Bio générée !")
-  //     }
-  //   })
-  // }
+  const image = useWatch({ control: form.control, name: "image" })
+  const bio = useWatch({ control: form.control, name: "bio" })
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 max-w-2xl">
+    <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 max-w-2xl">
       {/* Page header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white">Profil</h1>
@@ -77,8 +62,8 @@ export function ProfileForm({ user }: { user: User }) {
         <p className="text-sm font-semibold text-white/50">Informations</p>
 
         <div className="space-y-1.5">
-          <Label className="text-white/40 text-xs">Nom complet *</Label>
-          <Input
+          <Label htmlFor="profileform-nom-complet" className="text-white/40 text-xs">Nom complet *</Label>
+          <Input id="profileform-nom-complet"
             placeholder="Jean Dupont"
             {...form.register("name")}
             className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500"
@@ -89,8 +74,8 @@ export function ProfileForm({ user }: { user: User }) {
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-white/40 text-xs">Profession</Label>
-          <Input
+          <Label htmlFor="profileform-profession" className="text-white/40 text-xs">Profession</Label>
+          <Input id="profileform-profession"
             placeholder="Développeur Full-Stack"
             {...form.register("profession")}
             className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500"
@@ -99,10 +84,10 @@ export function ProfileForm({ user }: { user: User }) {
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label className="text-white/40 text-xs">Bio</Label>
-            <span className="text-xs text-white/20">{form.watch("bio")?.length ?? 0}/500</span>
+            <Label htmlFor="profileform-bio" className="text-white/40 text-xs">Bio</Label>
+            <span className="text-xs text-white/20">{bio?.length ?? 0}/500</span>
           </div>
-          <Textarea
+          <Textarea id="profileform-bio"
             placeholder="Présentez-vous en quelques mots..."
             rows={4}
             maxLength={500}

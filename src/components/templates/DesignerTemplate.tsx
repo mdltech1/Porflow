@@ -5,9 +5,9 @@ import { Plus_Jakarta_Sans } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ExternalLink, ArrowUpRight } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] })
+const jakarta = Plus_Jakarta_Sans({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -326,10 +326,10 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
                 Disponible pour de nouveaux projets
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-black leading-[1.05] tracking-tight mb-3">
-                Créons quelque chose d'exceptionnel
+                Créons quelque chose d&apos;exceptionnel
               </h2>
               <p className="text-lg text-black/40 mb-10 leading-relaxed">
-                Partagez votre vision, je m'occupe du reste.
+                Partagez votre vision, je m&apos;occupe du reste.
               </p>
               <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="light" />
             </motion.div>

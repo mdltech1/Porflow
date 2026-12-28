@@ -1,4 +1,4 @@
-import type { DefaultSession, DefaultUser } from "next-auth"
+import type { DefaultSession } from "next-auth"
 import type { JWT as DefaultJWT } from "next-auth/jwt"
 
 declare module "next-auth" {
@@ -10,16 +10,13 @@ declare module "next-auth" {
     } & DefaultSession["user"]
   }
 
-  interface User extends DefaultUser {
-    role?: string
-    onboardingCompleted?: boolean
-  }
 }
 
 declare module "next-auth/jwt" {
   interface JWT extends DefaultJWT {
     id?: string
     role?: string
+    sessionVersion?: number
     onboardingCompleted?: boolean
   }
 }

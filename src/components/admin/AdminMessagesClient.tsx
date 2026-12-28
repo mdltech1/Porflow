@@ -3,8 +3,7 @@
 import { useState, useTransition } from "react"
 import { motion } from "framer-motion"
 import { Mail, MailOpen, Search, User, ExternalLink, CheckCheck } from "lucide-react"
-import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { formatDate } from "@/lib/dates"
 import { cn } from "@/lib/utils"
 import { adminMarkMessageRead, adminMarkAllMessagesRead } from "@/actions/admin"
 import { toast } from "sonner"
@@ -128,9 +127,15 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
               "bg-white/3 border rounded-2xl overflow-hidden transition-colors",
               !readIds.has(m.id) ? "border-indigo-500/20" : "border-white/6"
             )}>
-            <button
-              onClick={() => { setExpanded(expanded === m.id ? null : m.id); if (!readIds.has(m.id)) markRead(m.id) }}
-              className="w-full flex items-start gap-4 px-5 py-4 hover:bg-white/2 transition-colors text-left">
+            <div className="relative flex items-start gap-4 px-5 py-4 hover:bg-white/2 transition-colors">
+              {/* Bouton étendu à toute la ligne : les autres actions restent au-dessus, sans être imbriquées */}
+              <button
+                type="button"
+                aria-expanded={expanded === m.id}
+                aria-label={`Afficher le message de ${m.senderName}`}
+                onClick={() => { setExpanded(expanded === m.id ? null : m.id); if (!readIds.has(m.id)) markRead(m.id) }}
+                className="absolute inset-0 w-full cursor-pointer"
+              />
               <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5",
                 readIds.has(m.id) ? "bg-white/5" : "bg-indigo-500/15")}>
                 {readIds.has(m.id)
@@ -147,8 +152,9 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                         Nouveau
                       </span>
                       <button
-                        onClick={(e) => { e.stopPropagation(); markRead(m.id) }}
-                        className="text-[10px] font-semibold text-white/30 hover:text-indigo-300 px-2 py-0.5 rounded-lg hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all"
+                        type="button"
+                        onClick={() => markRead(m.id)}
+                        className="relative z-10 text-[10px] font-semibold text-white/30 hover:text-indigo-300 px-2 py-0.5 rounded-lg hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all"
                       >
                         Marquer lu
                       </button>
@@ -158,9 +164,8 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                 <p className="text-xs text-white/40 truncate">{m.message}</p>
                 <div className="flex items-center gap-3 mt-2">
                   {m.portfolioUsername && (
-                    <a href={`/${m.portfolioUsername}`} target="_blank"
-                      onClick={e => e.stopPropagation()}
-                      className="flex items-center gap-1 text-[11px] text-indigo-400 hover:text-indigo-300 transition-colors">
+                    <a href={`/${m.portfolioUsername}`} target="_blank" rel="noopener noreferrer"
+                      className="relative z-10 flex items-center gap-1 text-[11px] text-indigo-400 hover:text-indigo-300 transition-colors">
                       <ExternalLink className="w-3 h-3" />
                       {m.portfolioUsername}
                     </a>
@@ -172,11 +177,11 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                     </span>
                   )}
                   <span className="text-[11px] text-white/20 ml-auto">
-                    {format(new Date(m.createdAt), "dd MMM yyyy · HH:mm", { locale: fr })}
+                    {formatDate(m.createdAt, "dd MMM yyyy · HH:mm")}
                   </span>
                 </div>
               </div>
-            </button>
+            </div>
             {expanded === m.id && (
               <div className="px-5 pb-5 border-t border-white/6 pt-4">
                 <p className="text-sm text-white/60 leading-relaxed whitespace-pre-wrap">{m.message}</p>

@@ -1,17 +1,15 @@
+import { SITE_URL } from "@/lib/site"
 import { notFound } from "next/navigation"
 import { headers } from "next/headers"
+import { after } from "next/server"
 import type { Metadata } from "next"
 import { getFullPortfolioData } from "@/services/portfolio.service"
 import { trackVisit } from "@/services/analytics.service"
 import { PortfolioTemplate } from "@/components/templates"
 import { auth } from "@/auth"
+import { getClientIp } from "@/lib/request"
 import Link from "next/link"
 import { Eye, Settings, LayoutDashboard, Pencil } from "lucide-react"
-
-const RESERVED = new Set([
-  "dashboard", "login", "signup", "admin", "api",
-  "onboarding", "_next", "favicon.ico", "sitemap.xml", "robots.txt",
-])
 
 interface Props {
   params: Promise<{ username: string }>
@@ -19,13 +17,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params
-  if (RESERVED.has(username)) return {}
-
   const data = await getFullPortfolioData(username)
-  if (!data || !data.portfolio.isPublished) return {}
+  if (!data?.portfolio.isPublished) return { robots: { index: false } }
 
   const { user } = data
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
 
   return {
     title: `${user.name} — ${user.profession ?? "Portfolio"}`,
@@ -33,21 +28,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${user.name} — ${user.profession ?? "Portfolio"}`,
       description: user.bio ?? `Portfolio de ${user.name}`,
-      url: `${appUrl}/${username}`,
-      images: [{ url: `${appUrl}/api/og?username=${username}`, width: 1200, height: 630 }],
+      url: `${SITE_URL}/${username}`,
+      type: "profile",
+      images: [{ url: `${SITE_URL}/api/og?username=${username}`, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${user.name} — ${user.profession ?? "Portfolio"}`,
     },
+    alternates: { canonical: `${SITE_URL}/${username}` },
     robots: { index: true, follow: true },
   }
 }
 
 export default async function PublicPortfolioPage({ params }: Props) {
   const { username } = await params
-
-  if (RESERVED.has(username)) notFound()
 
   const [data, session] = await Promise.all([
     getFullPortfolioData(username),
@@ -61,19 +56,15 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   // Track visit uniquement si publié et pas le propriétaire
   if (data.portfolio.isPublished && !isOwner) {
-    const headersList = await headers()
-    const ip = headersList.get("x-forwarded-for")?.split(",")[0] ??
-               headersList.get("x-real-ip") ?? undefined
+    const [headersList, ip] = await Promise.all([headers(), getClientIp()])
     const country = headersList.get("x-vercel-ip-country") ?? undefined
     const userAgent = headersList.get("user-agent") ?? undefined
-    void trackVisit(data.portfolio.id, ip, country, userAgent)
+    // `after` garde la fonction serverless active jusqu'à la fin de l'écriture.
+    after(() => trackVisit(data.portfolio.id, ip, country, userAgent))
   }
-
-  const showBranding = data.user.plan !== "pro"
 
   return (
     <div className="relative">
-      {showBranding && (
         <Link
           href="/"
           target="_blank"
@@ -95,7 +86,6 @@ export default async function PublicPortfolioPage({ params }: Props) {
             <span className="text-white font-bold tracking-tight">Portflow</span>
           </span>
         </Link>
-      )}
       {isOwner && (
         <div className={`sticky top-0 z-50 border-b backdrop-blur ${data.portfolio.isPublished ? "bg-black/60 border-white/10" : "bg-amber-500/10 border-amber-500/20"}`}>
           <div className="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
@@ -137,6 +127,3 @@ export default async function PublicPortfolioPage({ params }: Props) {
     </div>
   )
 }
-
-// ISR — revalidate every 60 seconds
-export const revalidate = 60

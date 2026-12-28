@@ -4,7 +4,7 @@ import { useState, useCallback } from "react"
 import { useDropzone } from "react-dropzone"
 import { useUploadThing } from "@/lib/uploadthing-client"
 import { Upload, X, Link, Loader2, ImageIcon, CheckCircle } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 
@@ -98,7 +98,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
             type="button"
             onClick={handleRemove}
             className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/80"
-          >
+           aria-label="Retirer">
             <X className="w-3 h-3 text-white" />
           </button>
           <div className="absolute bottom-1.5 left-1.5">

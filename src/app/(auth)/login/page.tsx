@@ -98,10 +98,10 @@ export default function LoginPage() {
             <div className="flex-1 h-px bg-white/8" />
           </div>
 
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Email</Label>
-              <Input
+              <Label htmlFor="login-email" className="text-white/40 text-xs">Email</Label>
+              <Input id="login-email"
                 type="email"
                 placeholder="vous@exemple.com"
                 {...form.register("email")}
@@ -114,19 +114,19 @@ export default function LoginPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-white/40 text-xs">Mot de passe</Label>
+                <Label htmlFor="login-mot-de-passe" className="text-white/40 text-xs">Mot de passe</Label>
                 <Link href="/forgot-password" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
                   Oublié ?
                 </Link>
               </div>
               <div className="relative">
-                <Input
+                <Input id="login-mot-de-passe"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   {...form.register("password")}
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10 pr-10"
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)}
+                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Afficher ou masquer le mot de passe"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50 transition-colors">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

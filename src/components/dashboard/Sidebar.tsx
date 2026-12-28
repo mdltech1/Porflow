@@ -1,5 +1,6 @@
 "use client"
 
+import { SITE_HOST } from "@/lib/site"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
@@ -113,7 +114,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
         </Link>
         {/* Bouton fermer — mobile uniquement */}
         <button onClick={() => setOpenedAt(null)}
-          className="md:hidden text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/8 transition-colors">
+          className="md:hidden text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/8 transition-colors" aria-label="Fermer">
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -143,7 +144,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
           <Link href={`/${username}`} target="_blank"
             className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-white/30 hover:text-white/60 hover:bg-white/4 transition-all">
             <ExternalLink className="w-3.5 h-3.5" />
-            portflow.site/{username}
+            <span className="truncate">{SITE_HOST}/{username}</span>
           </Link>
         )}
 
@@ -185,7 +186,7 @@ export function Sidebar({ user, username, role, unreadCount = 0 }: SidebarProps)
       {/* Bouton hamburger — mobile uniquement */}
       <button
         onClick={() => setOpenedAt(pathname)}
-        className="md:hidden fixed top-3 left-4 z-40 p-2 rounded-xl bg-[#0F0F13] border border-white/10 text-white/60 hover:text-white transition-colors shadow-lg">
+        className="md:hidden fixed top-3 left-4 z-40 p-2 rounded-xl bg-[#0F0F13] border border-white/10 text-white/60 hover:text-white transition-colors shadow-lg" aria-label="Ouvrir le menu">
         <Menu className="w-5 h-5" />
       </button>
 

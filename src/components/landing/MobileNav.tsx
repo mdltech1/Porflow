@@ -20,7 +20,7 @@ export function MobileNav() {
       <button
         onClick={() => setOpen(true)}
         className="w-9 h-9 flex items-center justify-center rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 transition-all"
-      >
+       aria-label="Ouvrir le menu">
         <Menu className="w-4 h-4" />
       </button>
 
@@ -49,7 +49,7 @@ export function MobileNav() {
                 <button
                   onClick={() => setOpen(false)}
                   className="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/40 hover:text-white transition-all"
-                >
+                 aria-label="Fermer">
                   <X className="w-4 h-4" />
                 </button>
               </div>

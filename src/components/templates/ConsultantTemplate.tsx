@@ -4,10 +4,10 @@ import { motion } from "framer-motion"
 import { DM_Sans } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ExternalLink, ArrowRight, Check, Calendar } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] })
+const dmSans = DM_Sans({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -98,7 +98,7 @@ export function ConsultantTemplate({ user, portfolio, projects, skills, experien
                 {experiences.length > 0 && (
                   <div>
                     <p className="text-3xl font-extrabold text-stone-900">{experiences.length * 2}+</p>
-                    <p className="text-xs font-medium text-stone-400 mt-1 uppercase tracking-wide">Années d'exp.</p>
+                    <p className="text-xs font-medium text-stone-400 mt-1 uppercase tracking-wide">Années d&apos;exp.</p>
                   </div>
                 )}
                 {skills.length > 0 && (

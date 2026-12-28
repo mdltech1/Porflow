@@ -23,7 +23,7 @@ function SortableEduCard({ edu, onEdit, onDelete }: { edu: Education; onEdit: (e
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-start gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners}>
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners} aria-label="Réordonner">
           <GripVertical className="w-4 h-4" />
         </button>
         <div className="flex-1 min-w-0">
@@ -37,8 +37,8 @@ function SortableEduCard({ edu, onEdit, onDelete }: { edu: Education; onEdit: (e
           {edu.description && <p className="text-xs text-white/30 mt-1.5 leading-relaxed line-clamp-2">{edu.description}</p>}
         </div>
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-          <button onClick={() => onEdit(edu)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all"><Pencil className="w-4 h-4" /></button>
-          <button onClick={() => onDelete(edu.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all"><Trash2 className="w-4 h-4" /></button>
+          <button onClick={() => onEdit(edu)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier"><Pencil className="w-4 h-4" /></button>
+          <button onClick={() => onDelete(edu.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer"><Trash2 className="w-4 h-4" /></button>
         </div>
       </div>
     </div>
@@ -194,31 +194,31 @@ export function EducationClient({ initialEducation }: { initialEducation: Educat
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">École / Université *</Label>
-                <Input value={form.school} onChange={(e) => setForm((f) => ({ ...f, school: e.target.value }))} placeholder="MIT, EPITECH..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                <Label htmlFor="educationclient-ecole-universite" className="text-white/40 text-xs">École / Université *</Label>
+                <Input id="educationclient-ecole-universite" value={form.school} onChange={(e) => setForm((f) => ({ ...f, school: e.target.value }))} placeholder="MIT, EPITECH..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Diplôme *</Label>
-                <Input value={form.degree} onChange={(e) => setForm((f) => ({ ...f, degree: e.target.value }))} placeholder="Master, Licence..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                <Label htmlFor="educationclient-diplome" className="text-white/40 text-xs">Diplôme *</Label>
+                <Input id="educationclient-diplome" value={form.degree} onChange={(e) => setForm((f) => ({ ...f, degree: e.target.value }))} placeholder="Master, Licence..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Domaine</Label>
-              <Input value={form.field} onChange={(e) => setForm((f) => ({ ...f, field: e.target.value }))} placeholder="Informatique, Design..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+              <Label htmlFor="educationclient-domaine" className="text-white/40 text-xs">Domaine</Label>
+              <Input id="educationclient-domaine" value={form.field} onChange={(e) => setForm((f) => ({ ...f, field: e.target.value }))} placeholder="Informatique, Design..." className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Date de début *</Label>
-                <Input value={form.startDate} onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))} placeholder="Sep 2020" className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                <Label htmlFor="educationclient-date-de-debut" className="text-white/40 text-xs">Date de début *</Label>
+                <Input id="educationclient-date-de-debut" value={form.startDate} onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))} placeholder="Sep 2020" className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Date de fin</Label>
-                <Input value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} placeholder="Présent si vide" className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                <Label htmlFor="educationclient-date-de-fin" className="text-white/40 text-xs">Date de fin</Label>
+                <Input id="educationclient-date-de-fin" value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} placeholder="Présent si vide" className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Description</Label>
-              <Textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Mentions, spécialisations..." rows={3} className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
+              <Label htmlFor="educationclient-description" className="text-white/40 text-xs">Description</Label>
+              <Textarea id="educationclient-description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Mentions, spécialisations..." rows={3} className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
             </div>
           </div>
           <DialogFooter>

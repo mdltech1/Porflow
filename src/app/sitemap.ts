@@ -1,11 +1,13 @@
+import { SITE_URL } from "@/lib/site"
 import type { MetadataRoute } from "next"
 import { db } from "@/db"
 import { portfolios } from "@/db/schema"
 import { eq } from "drizzle-orm"
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
+// Sans cela, le sitemap resterait figé à la date du build.
+export const revalidate = 3600
 
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let portfolioUrls: MetadataRoute.Sitemap = []
   try {
     const publishedPortfolios = await db.query.portfolios.findMany({
@@ -14,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
 
     portfolioUrls = publishedPortfolios.map((p) => ({
-      url: `${appUrl}/${p.username}`,
+      url: `${SITE_URL}/${p.username}`,
       lastModified: p.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
@@ -25,9 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    { url: appUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    { url: `${appUrl}/login`, changeFrequency: "monthly", priority: 0.3 },
-    { url: `${appUrl}/signup`, changeFrequency: "monthly", priority: 0.5 },
+    { url: SITE_URL, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/login`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${SITE_URL}/signup`, changeFrequency: "monthly", priority: 0.5 },
     ...portfolioUrls,
   ]
 }

@@ -3,8 +3,7 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { Search, Globe, ExternalLink, Filter } from "lucide-react"
-import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { formatDate } from "@/lib/dates"
 import { cn } from "@/lib/utils"
 
 interface AdminPortfolio {
@@ -164,7 +163,7 @@ export function AdminPortfoliosClient({ portfolios }: { portfolios: AdminPortfol
               </span>
               {/* Date */}
               <span className="text-xs text-white/25 md:text-right">
-                {format(new Date(p.createdAt), "dd MMM yyyy", { locale: fr })}
+                {formatDate(p.createdAt, "dd MMM yyyy")}
               </span>
             </motion.div>
           ))}
