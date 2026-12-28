@@ -1,14 +1,12 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { AdminSidebar } from "@/components/admin/AdminSidebar"
-import { Toaster } from "@/components/ui/sonner"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
-  const role = (session.user as { role?: string }).role
-  if (role !== "admin") redirect("/dashboard")
+  if (session.user.role !== "admin") redirect("/dashboard")
 
   return (
     <div className="min-h-screen bg-[#080C14]">
@@ -24,7 +22,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           {children}
         </main>
       </div>
-      <Toaster richColors position="top-right" />
     </div>
   )
 }

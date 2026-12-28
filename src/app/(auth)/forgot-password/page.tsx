@@ -90,10 +90,10 @@ export default function ForgotPasswordPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form method="post" onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-white/40 text-xs">Adresse email</Label>
-                  <Input
+                  <Label htmlFor="forgot-password-adresse-email" className="text-white/40 text-xs">Adresse email</Label>
+                  <Input id="forgot-password-adresse-email"
                     type="email"
                     placeholder="vous@exemple.com"
                     value={email}

@@ -28,7 +28,7 @@ function SortableExpCard({ exp, onEdit, onDelete }: { exp: Experience; onEdit: (
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-start gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners}>
+        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors mt-1" {...attributes} {...listeners} aria-label="Réordonner">
           <GripVertical className="w-4 h-4" />
         </button>
 
@@ -47,11 +47,11 @@ function SortableExpCard({ exp, onEdit, onDelete }: { exp: Experience; onEdit: (
 
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
           <button onClick={() => onEdit(exp)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => onDelete(exp.id)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
@@ -223,14 +223,14 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Entreprise *</Label>
-                <Input value={form.company} onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
+                <Label htmlFor="experiencesclient-entreprise" className="text-white/40 text-xs">Entreprise *</Label>
+                <Input id="experiencesclient-entreprise" value={form.company} onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
                   placeholder="Google, Freelance..."
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Poste *</Label>
-                <Input value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+                <Label htmlFor="experiencesclient-poste" className="text-white/40 text-xs">Poste *</Label>
+                <Input id="experiencesclient-poste" value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
                   placeholder="Développeur Senior..."
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
@@ -238,22 +238,22 @@ export function ExperiencesClient({ initialExperiences }: { initialExperiences: 
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Date de début *</Label>
-                <Input value={form.startDate} onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))}
+                <Label htmlFor="experiencesclient-date-de-debut" className="text-white/40 text-xs">Date de début *</Label>
+                <Input id="experiencesclient-date-de-debut" value={form.startDate} onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))}
                   placeholder="Jan 2023"
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white/40 text-xs">Date de fin</Label>
-                <Input value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))}
+                <Label htmlFor="experiencesclient-date-de-fin" className="text-white/40 text-xs">Date de fin</Label>
+                <Input id="experiencesclient-date-de-fin" value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))}
                   placeholder="Présent si vide"
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Description</Label>
-              <Textarea value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+              <Label htmlFor="experiencesclient-description" className="text-white/40 text-xs">Description</Label>
+              <Textarea id="experiencesclient-description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Vos missions principales..." rows={3}
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
             </div>

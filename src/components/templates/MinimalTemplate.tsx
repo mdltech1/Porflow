@@ -1,7 +1,8 @@
 "use client"
 
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
-import Image from "next/image"
+import Link from "next/link"
+import Image from "@/components/ui/SafeImage"
 import { Inter } from "next/font/google"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
@@ -9,7 +10,7 @@ import { motion } from "framer-motion"
 import { getDesignTokens } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 
-const inter = Inter({ subsets: ["latin"], display: "swap" })
+const inter = Inter({ preload: false, subsets: ["latin"], display: "swap" })
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -500,7 +501,7 @@ export function MinimalTemplate({ user, portfolio, projects, skills, experiences
         <span className="text-xs text-gray-300">
           {user.name}
           <span className="mx-2">—</span>
-          Créé avec <a href="/" className="hover:text-gray-500 transition-colors">Portflow</a>
+          Créé avec <Link href="/" className="hover:text-gray-500 transition-colors">Portflow</Link>
         </span>
       </footer>
     </div>

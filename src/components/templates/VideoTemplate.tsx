@@ -5,10 +5,10 @@ import { Bebas_Neue, Inter } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { Play, ExternalLink, Film } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 
-const bebas = Bebas_Neue({ subsets: ["latin"], weight: ["400"] })
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"] })
+const bebas = Bebas_Neue({ preload: false, subsets: ["latin"], weight: ["400"] })
+const inter = Inter({ preload: false, subsets: ["latin"], weight: ["300", "400", "500", "600"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },

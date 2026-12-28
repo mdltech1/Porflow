@@ -1,3 +1,4 @@
+import { SITE_HOST } from "@/lib/site"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Zap, ArrowLeft, BookOpen, Rocket, Palette, BarChart3, Settings, ChevronRight, Terminal, Upload, Globe } from "lucide-react"
@@ -16,7 +17,7 @@ const SECTIONS = [
       { step: "2", label: "Complétez votre profil", detail: "Ajoutez votre nom, profession, bio et photo depuis le dashboard → Profil." },
       { step: "3", label: "Ajoutez vos projets", detail: "Dashboard → Projets → Ajouter un projet. Titre, description, image, lien et technologies." },
       { step: "4", label: "Choisissez un design", detail: "Dashboard → Design. 5 templates, couleurs personnalisables, options de mise en page." },
-      { step: "5", label: "Publiez !", detail: "Dashboard → Paramètres → activez \"Publier mon portfolio\". Votre URL : portflow.site/username" },
+      { step: "5", label: "Publiez !", detail: "Dashboard → Paramètres → activez \"Publier mon portfolio\". Votre URL : " + SITE_HOST + "/username" },
     ],
   },
 ]
@@ -41,7 +42,7 @@ const FEATURES = [
     color: "text-pink-400",
     bg: "bg-pink-500/10",
     title: "Design & Templates",
-    desc: "5 templates premium : Minimal, Créatif, Business, Développeur, Artiste. Couleur principale, police, taille de texte, alignement, espacement, bordures.",
+    desc: "12 templates : Minimal, Créatif, Business, Développeur, Artiste, Consultant, etc. Couleur principale, police, taille de texte, alignement, espacement, bordures.",
   },
   {
     icon: Upload,
@@ -62,7 +63,7 @@ const FEATURES = [
     color: "text-teal-400",
     bg: "bg-teal-500/10",
     title: "Publication",
-    desc: "Un clic pour publier ou dépublier. URL permanente sous portflow.site/username. Domaine custom disponible en plan Pro.",
+    desc: "Un clic pour publier ou dépublier. URL permanente sous " + SITE_HOST + "/username.",
   },
   {
     icon: Settings,
@@ -75,10 +76,10 @@ const FEATURES = [
 
 const FAQ = [
   { q: "Puis-je changer de template après avoir publié ?", a: "Oui, à tout moment depuis Dashboard → Design. Votre contenu est conservé, seul le design change." },
-  { q: "Comment obtenir mon URL personnalisée ?", a: "Votre URL est portflow.site/[username]. Vous choisissez votre username lors de l'inscription (onboarding)." },
+  { q: "Comment obtenir mon URL personnalisée ?", a: "Votre URL est " + SITE_HOST + "/[username]. Vous choisissez votre username lors de l'inscription (onboarding)." },
   { q: "Mes images sont-elles sécurisées ?", a: "Oui. Vos images sont hébergées via UploadThing, un service sécurisé avec CDN mondial." },
   { q: "Puis-je supprimer mon compte ?", a: "Oui, depuis Dashboard → Paramètres → Zone de danger. Toutes vos données sont supprimées sous 30 jours." },
-  { q: "Comment ajouter un domaine personnalisé ?", a: "Cette fonctionnalité est disponible en plan Pro. Contactez-nous sur support@portflow.site pour plus d'informations." },
+  { q: "Comment ajouter un domaine personnalisé ?", a: "Contactez-nous sur WhatsApp depuis la page Support : nous vous guidons dans la configuration." },
 ]
 
 export default function DocsPage() {

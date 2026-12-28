@@ -1,6 +1,6 @@
 # Portflow
 
-Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créent leur portfolio en quelques minutes, choisissent un template et partagent leur URL publique (`portflow.app/username`).
+Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créent leur portfolio en quelques minutes, choisissent un template et partagent leur URL publique (`porflow.vercel.app/username`).
 
 ---
 
@@ -17,11 +17,11 @@ Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créen
 | Drag & Drop | @dnd-kit/sortable |
 | Charts | Recharts |
 | Upload | UploadThing |
-| Email | Resend |
-| Paiement | PayTech SN (Orange Money, Wave, etc.) |
+| Email | Resend ou Gmail SMTP |
 | Toast | Sonner |
 | Dates | date-fns |
 | Validation | Zod v4 |
+| Tests | Vitest (unitaires + intégration PostgreSQL) |
 
 ---
 
@@ -29,7 +29,7 @@ Portflow est un SaaS de création de portfolio en ligne. Les utilisateurs créen
 
 ### 1. Prérequis
 
-- Node.js 20+
+- Node.js 22+
 - PostgreSQL (local ou Neon/Supabase)
 
 ### 2. Installation
@@ -42,35 +42,12 @@ npm install
 
 ### 3. Variables d'environnement
 
-Créer un fichier `.env.local` à la racine :
-
-```env
-# Base de données
-DATABASE_URL=postgresql://postgres:password@localhost:5432/portflow
-
-# Auth.js
-AUTH_SECRET=your_secret_here
-
-# OAuth (optionnel)
-AUTH_GOOGLE_ID=
-AUTH_GOOGLE_SECRET=
-AUTH_GITHUB_ID=
-AUTH_GITHUB_SECRET=
-
-# Upload (UploadThing)
-UPLOADTHING_TOKEN=
-
-# Email (Resend)
-RESEND_API_KEY=
-RESEND_FROM_EMAIL=noreply@votredomaine.com
-
-PAYTECH_API_KEY=
-PAYTECH_API_SECRET=
-PAYTECH_MODE=test   # ou "live" en production
-
-# App
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+```bash
+cp .env.example .env.local
+npx auth secret            # génère AUTH_SECRET
 ```
+
+Seules `DATABASE_URL` et `AUTH_SECRET` sont obligatoires. Le rôle de chaque variable est décrit dans [`.env.example`](.env.example).
 
 ### 4. Base de données
 
@@ -78,7 +55,11 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 npm run db:push      # Crée les tables (développement)
 # ou
 npm run db:migrate   # Applique les migrations (production)
+npm run db:seed      # Données de démo, base locale uniquement
 ```
+
+> Une base créée avec `db:push` n'a pas d'historique de migrations : continuez avec `db:push`,
+> car `db:migrate` tenterait de recréer les tables existantes.
 
 ### 5. Lancer en développement
 
@@ -108,22 +89,19 @@ src/
 │   │       ├── design/          # Choix du template et personnalisation
 │   │       ├── analytics/       # Statistiques de visites
 │   │       ├── messages/        # Messages reçus via le formulaire contact
-│   │       ├── billing/         # Gestion abonnement
 │   │       └── settings/        # Paramètres (nom d'utilisateur, visibilité)
 │   ├── (legal)/             # CGU, politique confidentialité, mentions légales
 │   ├── admin/               # Backoffice admin
 │   ├── api/
 │   │   ├── auth/[...nextauth]/  # Auth.js handlers
 │   │   ├── og/                  # Génération image OG dynamique
-│   │   ├── uploadthing/         # Gestion uploads fichiers
-│   │   └── webhooks/
-│   │       └── paytech/         # Webhook paiement (mise à jour plan)
+│   │   └── uploadthing/         # Gestion uploads fichiers
 │   └── [username]/          # Portfolio public dynamique
 │
 ├── actions/                 # Server Actions (logique métier)
 ├── components/
 │   ├── dashboard/           # Composants client du dashboard
-│   ├── landing/             # Hero, Features, Templates, Pricing
+│   ├── landing/             # Hero, Templates, FAQ
 │   ├── portfolio/           # ContactForm
 │   ├── templates/           # 12 templates de portfolio
 │   └── ui/                  # Composants Shadcn (Button, Dialog, etc.)
@@ -131,53 +109,39 @@ src/
 │   ├── schema.ts            # Schéma Drizzle (toutes les tables)
 │   └── index.ts             # Instance db
 ├── lib/
-│   ├── plan-limits.ts       # Limites par plan (client-safe)
-│   ├── stripe.ts            # SDK Stripe (server uniquement)
-│   ├── utils.ts             # cn() helper
+│   ├── action-utils.ts      # Session, propriété et erreurs des Server Actions
+│   ├── rate-limit.ts        # Limitation de débit (PostgreSQL)
+│   ├── request.ts           # IP cliente et empreintes HMAC
+│   ├── validations/         # Schémas Zod
 │   └── design-tokens.ts     # Convertit designOptions → classes Tailwind
 ├── services/
+│   ├── owned-items.service.ts # CRUD filtré par propriétaire
 │   ├── portfolio.service.ts # Requêtes portfolio
 │   └── analytics.service.ts # Tracking et statistiques visites
 ├── types/
-│   └── next-auth.d.ts       # Augmentation types session (role, plan)
-├── auth.config.ts           # Config Auth.js Edge-compatible
-├── auth.ts                  # Config Auth.js complète (Node.js)
-└── middleware.ts            # Protection routes dashboard
+│   └── next-auth.d.ts       # Augmentation types session
+├── auth.ts                  # Config Auth.js
+└── proxy.ts                 # Redirections des routes protégées
 ```
 
 ---
 
 ## Templates disponibles
 
-| Template | Plan | Description |
-|---|---|---|
-| Minimal | Free | Design épuré, typographie claire |
-| Creative | Free | Sombre, animations Framer Motion |
-| Business | Pro | Corporate, professionnel |
-| Developer | Pro | Thème dark, orienté code |
-| Artist | Pro | Galerie visuelle |
-| Consultant | Pro | Profil exécutif |
-| Founder | Pro | Startup / entrepreneur |
-| Photographer | Pro | Portfolio photo |
-| Designer | Pro | Bento grid, orienté design |
-| Agency | Pro | Éditorial, agence |
-| Academic | Pro | CV académique, publications |
-| Video | Pro | Vidéaste, YouTube/Vimeo |
-
----
-
-## Plans tarifaires
-
-| Fonctionnalité | Free | Pro |
-|---|---|---|
-| Templates | 2 (Minimal, Creative) | 12 templates |
-| Projets | 6 max | Illimité |
-| Compétences | 8 max | Illimité |
-| Analytics | — | Oui |
-| Messages contact | Oui | Oui |
-| Badge "Créé avec Portflow" | Visible | Retiré |
-| Domaine custom | — | Oui |
-| **Prix** | Gratuit | 9€/mois ou 84€/an (7€/mois) |
+| Template | Description |
+|---|---|
+| Minimal | Design épuré, typographie claire |
+| Creative | Sombre, animations Framer Motion |
+| Business | Corporate, professionnel |
+| Developer | Thème dark, orienté code |
+| Artist | Galerie visuelle |
+| Consultant | Profil exécutif |
+| Founder | Startup / entrepreneur |
+| Photographer | Portfolio photo |
+| Designer | Bento grid, orienté design |
+| Agency | Éditorial, agence |
+| Academic | CV académique, publications |
+| Video | Vidéaste, YouTube/Vimeo |
 
 ---
 
@@ -187,7 +151,7 @@ src/
 
 | Table | Description |
 |---|---|
-| `users` | Comptes utilisateurs, plan, champs Stripe |
+| `users` | Comptes utilisateurs, version de session |
 | `portfolios` | Config portfolio (template, couleur, police, sections) |
 | `projects` | Projets du portfolio |
 | `skills` | Compétences |
@@ -196,50 +160,32 @@ src/
 | `services` | Services proposés |
 | `contactMessages` | Messages reçus |
 | `analytics` | Visites portfolio |
-| `passwordResets` | Tokens réinitialisation mot de passe |
+| `passwordResets` | Empreintes des jetons de réinitialisation |
+| `rateLimits` | Compteurs de limitation de débit |
 | `accounts` | Comptes OAuth (Auth.js) |
 | `sessions` | Sessions (Auth.js) |
 | `verificationTokens` | Tokens vérification email (Auth.js) |
 
 ---
 
-## Auth & Sécurité
+## Sécurité
 
-- **Stratégie** : JWT (Auth.js v5)
-- **Providers** : Email/mot de passe (bcryptjs) + Google + GitHub
-- **Edge runtime** : `auth.config.ts` ne contient aucun import Node.js — utilisé dans `middleware.ts`
-- **Middleware** : Protège toutes les routes `/dashboard/**` et redirige vers `/login`
-- **Server Actions** : Chaque action vérifie la session avant toute opération
+- **Autorisation** : chaque écriture est filtrée par le portfolio déduit de la session. Un identifiant étranger ne correspond à aucune ligne.
+- **Sessions** : JWT confronté à la base à chaque lecture (`sessionVersion`). Une réinitialisation de mot de passe, un changement de rôle ou une suppression de compte prennent effet immédiatement.
+- **Données publiques** : seules les colonnes de `PUBLIC_USER_COLUMNS` peuvent atteindre un composant client.
+- **Validation** : toutes les entrées passent par Zod côté serveur. Les liens sont limités à `http(s)`.
+- **Limitation de débit** : connexion, inscription, réinitialisation, contact et vérification de nom d'utilisateur.
+- **Mots de passe** : bcrypt (coût 12). Les jetons de réinitialisation sont hachés, à usage unique et valables 1 h.
+- **Vie privée** : les adresses IP des visiteurs ne sont jamais stockées, seulement une empreinte HMAC.
+- **En-têtes** : CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`.
 
-### Point d'attention TypeScript
+La limitation par IP s'appuie sur les en-têtes du proxy (`x-vercel-forwarded-for`, `x-real-ip`, `x-forwarded-for`). Hors Vercel, placez l'application derrière un proxy qui les réécrit.
 
-```ts
-// ❌ TypeScript ne narrowe pas automatiquement après guard
-if (!session?.user?.id) return { error: "Non connecté" }
-const userId = session.user.id // string | undefined
+### Limites connues
 
-// ✅ Utiliser le helper
-const userId = getUserId(session) // retourne string, throw si undefined
-```
-
----
-
-## Paiement (PayTech SN)
-
-Le flux de paiement utilise PayTech SN (Orange Money, Free Money, Wave, cartes Visa/Mastercard).
-
-1. L'utilisateur clique **Passer à Pro** dans `/dashboard/billing`
-2. `createCheckoutSessionAction(interval)` crée une session de paiement via PayTech
-3. L'utilisateur est redirigé vers la page de paiement PayTech
-4. Après paiement réussi, le webhook IPN met à jour `users.plan = "pro"`
-
-### Webhooks en développement
-
-```bash
-# Utiliser ngrok pour exposer localhost
-ngrok http 3000
-# Configurer l'URL webhook PayTech : https://xxxx.ngrok.io/api/webhooks/paytech
-```
+- L'adresse email n'est pas vérifiée à l'inscription.
+- La CSP autorise `'unsafe-inline'` pour les scripts, afin de conserver des pages statiques.
+- Les images UploadThing ne sont pas effacées à la suppression du compte.
 
 ---
 
@@ -254,9 +200,9 @@ Géré par **UploadThing** :
 
 ---
 
-## Email (Resend)
+## Email
 
-Quand un visiteur envoie un message via le formulaire de contact, le propriétaire du portfolio reçoit un email avec Reply-To configuré sur l'adresse du visiteur.
+`src/lib/email.ts` utilise Resend si `RESEND_API_KEY` et `RESEND_FROM_EMAIL` sont définis, sinon Gmail SMTP. En développement, sans fournisseur, le message s'affiche dans la console. Il sert aux notifications de contact (Reply-To du visiteur) et à la réinitialisation du mot de passe.
 
 ---
 
@@ -274,8 +220,7 @@ Chaque visite sur un portfolio public est enregistrée (sauf pour le propriétai
 1. Pousser le code sur GitHub
 2. Importer le projet sur Vercel
 3. Ajouter toutes les variables d'environnement dans **Settings → Environment Variables**
-4. Changer `PAYTECH_MODE=live` et utiliser les clés live PayTech SN
-5. Configurer le webhook PayTech avec l'URL de production
+4. Mettre à jour la base de production (`npm run db:push` ou `db:migrate`) avant de déployer
 
 ---
 
@@ -286,6 +231,8 @@ npm run dev          # Serveur de développement
 npm run build        # Build de production
 npm run start        # Démarrer en production
 npm run lint         # Vérifier le code (ESLint)
+npm run typecheck    # Vérifier les types
+npm test             # Tests unitaires et d'intégration
 npm run db:push      # Synchroniser le schéma avec la DB (dev)
 npm run db:migrate   # Appliquer les migrations (prod)
 npm run db:studio    # Ouvrir Drizzle Studio (UI pour la DB)
@@ -293,12 +240,22 @@ npm run db:studio    # Ouvrir Drizzle Studio (UI pour la DB)
 
 ---
 
-## Notes importantes
+## Tests
 
-**Shadcn v4 + Base UI** — Les composants `Button` et `Dialog` ont été réécrits avec `@radix-ui/react-slot` et `@radix-ui/react-dialog` car Base UI ne supporte pas `asChild`.
+```bash
+createdb portflow_test
+TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/portflow_test npm test
+npx vitest run --project unit   # sans base de données
+```
 
-**Zod v4** — Breaking change : `.error.errors[0].message` → `.error.issues[0].message`
+Les tests d'intégration vident les tables : le nom de la base doit se terminer par `_test`. La CI GitHub Actions exécute lint, types, tests, build et audit des dépendances.
 
-**plan-limits.ts est client-safe** — Ce fichier ne doit jamais importer depuis `stripe.ts` (le SDK Stripe crashe côté client car il instancie avec la clé API au chargement du module).
+---
 
-**ISR sur les portfolios publics** — Les pages publiques sont régénérées toutes les 60 secondes (`export const revalidate = 60`).
+## Notes techniques
+
+**Shadcn v4 + Base UI** — `Button` et `Dialog` utilisent Radix, car Base UI ne supporte pas `asChild`.
+
+**Templates** — chaque template est chargé dans son propre chunk. `src/components/templates/index.tsx` doit rester un composant client pour que ce découpage fonctionne.
+
+**Portfolios publics** — rendus à la demande, car la page dépend de la session (barre du propriétaire) et enregistre la visite.

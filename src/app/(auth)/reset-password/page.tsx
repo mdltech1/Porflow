@@ -88,11 +88,11 @@ function ResetPasswordForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form method="post" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <Label className="text-white/40 text-xs">Nouveau mot de passe</Label>
+          <Label htmlFor="reset-password-nouveau-mot-de-passe" className="text-white/40 text-xs">Nouveau mot de passe</Label>
           <div className="relative">
-            <Input
+            <Input id="reset-password-nouveau-mot-de-passe"
               type={showPw ? "text" : "password"}
               placeholder="8 caractères minimum"
               value={password}
@@ -101,7 +101,7 @@ function ResetPasswordForm() {
               autoFocus
               className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10 pr-10"
             />
-            <button type="button" onClick={() => setShowPw(!showPw)}
+            <button type="button" onClick={() => setShowPw(!showPw)} aria-label="Afficher ou masquer le mot de passe"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50 transition-colors">
               {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -116,8 +116,8 @@ function ResetPasswordForm() {
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-white/40 text-xs">Confirmer le mot de passe</Label>
-          <Input
+          <Label htmlFor="reset-password-confirmer-le-mot-de-passe" className="text-white/40 text-xs">Confirmer le mot de passe</Label>
+          <Input id="reset-password-confirmer-le-mot-de-passe"
             type={showPw ? "text" : "password"}
             placeholder="Même mot de passe"
             value={confirm}

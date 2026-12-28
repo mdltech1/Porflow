@@ -1,83 +1,61 @@
 "use server"
 
+import bcrypt from "bcryptjs"
+import { eq, sql } from "drizzle-orm"
+import { AuthError, CredentialsSignin } from "next-auth"
 import { signIn } from "@/auth"
-import { signupSchema } from "@/lib/validations/auth"
 import { db } from "@/db"
 import { users } from "@/db/schema"
-import { eq } from "drizzle-orm"
-import bcrypt from "bcryptjs"
-import { AuthError } from "next-auth"
+import { isUniqueViolation, toActionError } from "@/lib/action-utils"
+import { consumeRateLimit } from "@/lib/rate-limit"
+import { getClientIp } from "@/lib/request"
+import { signupSchema, type SignupInput } from "@/lib/validations/auth"
 
-export async function loginAction(email: string, password: string) {
+const EMAIL_TAKEN = { error: "Un compte existe déjà avec cet email" }
+
+async function signInWithPassword(email: string, password: string, redirectTo: string) {
   try {
-    await signIn("credentials", {
-      email,
-      password,
-      redirectTo: "/dashboard",
-    })
+    await signIn("credentials", { email, password, redirectTo })
   } catch (error) {
-    if (error instanceof AuthError) {
-      switch (error.type) {
-        case "CredentialsSignin":
-          return { error: "Email ou mot de passe incorrect" }
-        case "CallbackRouteError":
-          return {
-            error:
-              "Connexion impossible au service d'authentification. Verifiez la configuration de la base de donnees.",
-          }
-        default:
-          return { error: "Une erreur s'est produite" }
+    // signIn signale une réussite par une redirection, qu'il faut laisser remonter.
+    if (!(error instanceof AuthError)) throw error
+    if (error instanceof CredentialsSignin) {
+      return {
+        error: error.code === "rate_limited"
+          ? "Trop de tentatives. Réessayez dans 15 minutes."
+          : "Email ou mot de passe incorrect",
       }
     }
-    throw error
+    console.error("[auth]", error)
+    return { error: "Connexion impossible pour le moment. Veuillez réessayer." }
   }
 }
 
-export async function signupAction(formData: {
-  name: string
-  email: string
-  password: string
-}) {
-  const parsed = signupSchema.safeParse(formData)
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0].message }
-  }
+export async function loginAction(email: string, password: string) {
+  return signInWithPassword(email, password, "/dashboard")
+}
 
+export async function signupAction(formData: SignupInput) {
+  const parsed = signupSchema.safeParse(formData)
+  if (!parsed.success) return { error: parsed.error.issues[0].message }
   const { name, email, password } = parsed.data
 
-  const existingUser = await db.query.users.findFirst({
-    where: eq(users.email, email),
-  })
-
-  if (existingUser) {
-    return { error: "Un compte existe deja avec cet email" }
-  }
-
-  const passwordHash = await bcrypt.hash(password, 12)
-
-  await db.insert(users).values({
-    name,
-    email,
-    passwordHash,
-  })
-
-  // Auto sign in
   try {
-    await signIn("credentials", {
-      email,
-      password,
-      redirectTo: "/onboarding",
-    })
-  } catch (error) {
-    if (error instanceof AuthError) {
-      if (error.type === "CallbackRouteError") {
-        return {
-          error:
-            "Compte cree, mais connexion impossible (base de donnees non accessible).",
-        }
-      }
-      return { error: "Compte cree mais connexion echouee" }
+    const ip = (await getClientIp()) ?? "unknown"
+    if (!(await consumeRateLimit("signupIp", ip))) {
+      return { error: "Trop d'inscriptions depuis cette connexion. Réessayez plus tard." }
     }
-    throw error
+
+    const existing = await db.query.users.findFirst({
+      where: eq(sql`lower(${users.email})`, email),
+      columns: { id: true },
+    })
+    if (existing) return EMAIL_TAKEN
+
+    await db.insert(users).values({ name, email, passwordHash: await bcrypt.hash(password, 12) })
+  } catch (err) {
+    return isUniqueViolation(err) ? EMAIL_TAKEN : toActionError(err)
   }
+
+  return signInWithPassword(email, password, "/onboarding")
 }

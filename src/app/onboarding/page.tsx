@@ -1,11 +1,11 @@
 "use client"
 
+import { SITE_HOST } from "@/lib/site"
 import { useState, useTransition, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
 import { completeOnboardingAction, checkUsernameAvailability } from "@/actions/profile"
-// import { generateBioAction } from "@/actions/ai"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,9 +14,10 @@ import { Check, ChevronRight, ChevronLeft, Loader2, Plus, X, Zap } from "lucide-
 import { cn } from "@/lib/utils"
 
 import { PortfolioTemplate } from "@/components/templates"
+import type { TemplateName } from "@/lib/templates"
 import { DEMO_DATA } from "@/lib/template-demo-data"
 
-const TEMPLATES = [
+const TEMPLATES: { id: TemplateName; name: string; desc: string }[] = [
   { id: "minimal",      name: "Minimal",       desc: "Épuré, typographique" },
   { id: "creative",     name: "Créatif",       desc: "Couleurs, animations" },
   { id: "business",     name: "Business",      desc: "Professionnel, sérieux" },
@@ -52,7 +53,6 @@ export default function OnboardingPage() {
   const { data: session, update } = useSession()
   const [step, setStep] = useState(0)
   const [isPending, startTransition] = useTransition()
-  // const [isGeneratingBio, startGeneratingBio] = useTransition()
 
   const [name, setName] = useState(session?.user?.name ?? "")
   const [profession, setProfession] = useState("")
@@ -61,7 +61,7 @@ export default function OnboardingPage() {
   const [skillInput, setSkillInput] = useState("")
   const [username, setUsername] = useState("")
   const [usernameStatus, setUsernameStatus] = useState<"idle"|"checking"|"available"|"taken"|"invalid">("idle")
-  const [template, setTemplate] = useState("minimal")
+  const [template, setTemplate] = useState<TemplateName>("minimal")
   const [themeColor, setThemeColor] = useState("#4F46E5")
 
   useEffect(() => {
@@ -154,21 +154,21 @@ export default function OnboardingPage() {
                   <p className="text-sm text-white/35 mt-1">La base de votre portfolio</p>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-white/40 text-xs">Nom d&apos;affichage *</Label>
-                  <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
+                  <Label htmlFor="onboarding-nom-d-affichage" className="text-white/40 text-xs">Nom d&apos;affichage *</Label>
+                  <Input id="onboarding-nom-d-affichage" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jean Dupont"
                     className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-white/40 text-xs">Profession</Label>
-                  <Input value={profession} onChange={(e) => setProfession(e.target.value)} placeholder="Développeur Full-Stack"
+                  <Label htmlFor="onboarding-profession" className="text-white/40 text-xs">Profession</Label>
+                  <Input id="onboarding-profession" value={profession} onChange={(e) => setProfession(e.target.value)} placeholder="Développeur Full-Stack"
                     className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <Label className="text-white/40 text-xs">Bio</Label>
+                    <Label htmlFor="onboarding-bio" className="text-white/40 text-xs">Bio</Label>
                     <span className="text-xs text-white/20">{bio.length}/500</span>
                   </div>
-                  <Textarea value={bio} onChange={(e) => setBio(e.target.value)}
+                  <Textarea id="onboarding-bio" value={bio} onChange={(e) => setBio(e.target.value)}
                     placeholder="Parlez de vous en quelques mots..." rows={3} maxLength={500}
                     className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
                 </div>
@@ -198,7 +198,7 @@ export default function OnboardingPage() {
                   ) : skills.map((s, i) => (
                     <span key={i} className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 bg-indigo-500/15 text-indigo-300 rounded-lg border border-indigo-500/20">
                       {s.name}
-                      <button onClick={() => setSkills((p) => p.filter((_, j) => j !== i))} className="text-indigo-400/60 hover:text-indigo-300">
+                      <button onClick={() => setSkills((p) => p.filter((_, j) => j !== i))} className="text-indigo-400/60 hover:text-indigo-300" aria-label="Retirer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
@@ -215,12 +215,12 @@ export default function OnboardingPage() {
                   <p className="text-sm text-white/35 mt-1">L&apos;adresse de votre portfolio</p>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-white/40 text-xs">Nom d&apos;utilisateur *</Label>
+                  <Label htmlFor="onboarding-nom-d-utilisateur" className="text-white/40 text-xs">Nom d&apos;utilisateur *</Label>
                   <div className="flex items-center">
                     <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
-                      portflow.site/
+                      {SITE_HOST}/
                     </span>
-                    <Input value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())}
+                    <Input id="onboarding-nom-d-utilisateur" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())}
                       placeholder="jean-dupont"
                       className="rounded-l-none bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
                   </div>

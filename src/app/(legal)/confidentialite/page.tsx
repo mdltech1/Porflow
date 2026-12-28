@@ -1,3 +1,4 @@
+import { SITE_HOST, WHATSAPP_URL } from "@/lib/site"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = { title: "Politique de confidentialité | Portflow" }
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
           <li><strong>Données d&apos;inscription</strong> : nom, adresse e-mail, mot de passe (haché)</li>
           <li><strong>Données de profil</strong> : photo de profil, biographie, profession, compétences, expériences professionnelles</li>
           <li><strong>Données de portfolio</strong> : projets, descriptions, images uploadées</li>
-          <li><strong>Données d&apos;utilisation</strong> : adresse IP des visiteurs de vos portfolios publics, pays d&apos;origine (analytics)</li>
+          <li><strong>Données d&apos;utilisation</strong> : empreinte pseudonymisée de l&apos;adresse IP des visiteurs de vos portfolios publics (l&apos;adresse elle-même n&apos;est pas conservée), pays d&apos;origine (analytics)</li>
           <li><strong>Données techniques</strong> : logs de connexion, type de navigateur (nécessaires à la sécurité)</li>
         </ul>
       </Section>
@@ -30,7 +31,7 @@ export default function PrivacyPage() {
         <p>Vos données sont utilisées pour :</p>
         <ul>
           <li>Créer et gérer votre compte Portflow</li>
-          <li>Afficher votre portfolio public sur portflow.site/username</li>
+          <li>Afficher votre portfolio public sur {SITE_HOST}/username</li>
           <li>Vous fournir des statistiques de visites de votre portfolio</li>
           <li>Améliorer nos services et l&apos;expérience utilisateur</li>
           <li>Vous envoyer des communications liées au service (mises à jour, notifications importantes)</li>
@@ -56,7 +57,7 @@ export default function PrivacyPage() {
           <li><strong>Droit à la portabilité</strong> : exporter vos données sur demande</li>
           <li><strong>Droit d&apos;opposition</strong> : vous opposer à certains traitements</li>
         </ul>
-        <p>Pour exercer ces droits, contactez-nous à <a href="mailto:privacy@portflow.site" className="text-indigo-400 hover:text-indigo-300">privacy@portflow.site</a>.</p>
+        <p>Pour exercer ces droits, contactez-nous sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a>.</p>
       </Section>
 
       <Section title="6. Conservation des données">
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="8. Contact">
-        <p>Pour toute question relative à cette politique, contactez notre délégué à la protection des données : <a href="mailto:privacy@portflow.site" className="text-indigo-400 hover:text-indigo-300">privacy@portflow.site</a></p>
+        <p>Pour toute question relative à cette politique, contactez notre délégué à la protection des données sur <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )

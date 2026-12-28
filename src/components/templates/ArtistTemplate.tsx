@@ -1,7 +1,7 @@
 "use client"
 
 import type { PortfolioData, SectionsConfig } from "@/db/schema"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import Link from "next/link"
 import { ExternalLink, ArrowUpRight } from "lucide-react"
 import { motion } from "framer-motion"
@@ -11,7 +11,7 @@ import { ContactForm } from "@/components/portfolio/ContactForm"
 import { Cormorant_Garamond } from "next/font/google"
 
 const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+  preload: false, subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
 })

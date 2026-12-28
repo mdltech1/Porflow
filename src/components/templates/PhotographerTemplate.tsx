@@ -4,12 +4,12 @@ import { motion } from "framer-motion"
 import { Playfair_Display, Inter } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
 import { ExternalLink } from "lucide-react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { useState } from "react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] })
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"] })
+const playfair = Playfair_Display({ preload: false, subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] })
+const inter = Inter({ preload: false, subsets: ["latin"], weight: ["300", "400", "500"] })
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },

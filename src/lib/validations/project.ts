@@ -1,11 +1,12 @@
 import { z } from "zod"
+import { httpUrl, imageUrl, optionalText, requiredText } from "./common"
 
 export const projectSchema = z.object({
-  title: z.string().min(1, "Titre requis").max(100),
-  description: z.string().max(1000).optional(),
-  imageUrl: z.string().url("URL invalide").optional().or(z.literal("")),
-  link: z.string().url("URL invalide").optional().or(z.literal("")),
-  technologies: z.array(z.string()).default([]),
+  title: requiredText("Titre", 100),
+  description: optionalText(1000),
+  imageUrl: imageUrl.or(z.literal("")).nullish().transform((v) => v || null),
+  link: httpUrl.or(z.literal("")).nullish().transform((v) => v || null),
+  technologies: z.array(z.string().trim().min(1).max(40)).max(30).default([]),
 })
 
-export type ProjectInput = z.infer<typeof projectSchema>
+export type ProjectInput = z.input<typeof projectSchema>

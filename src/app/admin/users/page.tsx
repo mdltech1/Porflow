@@ -10,7 +10,6 @@ export default async function AdminUsersPage() {
       name: users.name,
       email: users.email,
       image: users.image,
-      plan: users.plan,
       role: users.role,
       onboardingCompleted: users.onboardingCompleted,
       createdAt: users.createdAt,
@@ -20,7 +19,7 @@ export default async function AdminUsersPage() {
     .leftJoin(portfolios, sql`${portfolios.userId} = ${users.id}`)
     .groupBy(
       users.id, users.name, users.email, users.image,
-      users.plan, users.role, users.onboardingCompleted, users.createdAt,
+      users.role, users.onboardingCompleted, users.createdAt,
     )
     .orderBy(sql`${users.createdAt} DESC`)
 

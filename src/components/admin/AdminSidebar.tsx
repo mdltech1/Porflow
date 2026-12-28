@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LayoutDashboard, Users, Globe, Zap, LogOut, Shield, ExternalLink, Mail, Menu, X } from "lucide-react"
 import { signOut } from "next-auth/react"
-import Image from "next/image"
+import Image from "@/components/ui/SafeImage"
 import { cn } from "@/lib/utils"
 
 const NAV = [
@@ -39,7 +39,7 @@ function SidebarContent({ admin, onClose }: Props & { onClose?: () => void }) {
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="md:hidden text-white/30 hover:text-white/70 transition-colors">
+          <button onClick={onClose} className="md:hidden text-white/30 hover:text-white/70 transition-colors" aria-label="Fermer">
             <X className="w-5 h-5" />
           </button>
         )}
@@ -129,7 +129,7 @@ export function AdminSidebar({ admin }: Props) {
           </div>
         </div>
         <button onClick={() => setOpen(true)}
-          className="w-9 h-9 rounded-xl border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/20 transition-all">
+          className="w-9 h-9 rounded-xl border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/20 transition-all" aria-label="Ouvrir le menu">
           <Menu className="w-4.5 h-4.5" />
         </button>
       </div>

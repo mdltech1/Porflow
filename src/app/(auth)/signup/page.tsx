@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
 import { signIn } from "next-auth/react"
@@ -35,7 +35,7 @@ export default function SignupPage() {
     })
   }
 
-  const password = form.watch("password") ?? ""
+  const password = useWatch({ control: form.control, name: "password" }) ?? ""
   const checks = [
     { label: "8+ caractères", ok: password.length >= 8 },
     { label: "1 majuscule", ok: /[A-Z]/.test(password) },
@@ -98,27 +98,27 @@ export default function SignupPage() {
             <div className="flex-1 h-px bg-white/8" />
           </div>
 
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Nom complet</Label>
-              <Input placeholder="Jean Dupont" {...form.register("name")}
+              <Label htmlFor="signup-nom-complet" className="text-white/40 text-xs">Nom complet</Label>
+              <Input id="signup-nom-complet" placeholder="Jean Dupont" {...form.register("name")}
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10" />
               {form.formState.errors.name && <p className="text-xs text-red-400">{form.formState.errors.name.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Email</Label>
-              <Input type="email" placeholder="vous@exemple.com" {...form.register("email")}
+              <Label htmlFor="signup-email" className="text-white/40 text-xs">Email</Label>
+              <Input id="signup-email" type="email" placeholder="vous@exemple.com" {...form.register("email")}
                 className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10" />
               {form.formState.errors.email && <p className="text-xs text-red-400">{form.formState.errors.email.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-white/40 text-xs">Mot de passe</Label>
+              <Label htmlFor="signup-mot-de-passe" className="text-white/40 text-xs">Mot de passe</Label>
               <div className="relative">
-                <Input type={showPassword ? "text" : "password"} placeholder="••••••••" {...form.register("password")}
+                <Input id="signup-mot-de-passe" type={showPassword ? "text" : "password"} placeholder="••••••••" {...form.register("password")}
                   className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10 pr-10" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)}
+                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Afficher ou masquer le mot de passe"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50 transition-colors">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

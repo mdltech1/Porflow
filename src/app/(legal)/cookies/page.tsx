@@ -1,24 +1,25 @@
+import { WHATSAPP_URL } from "@/lib/site"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = { title: "Politique de cookies | Portflow" }
 
 const COOKIES = [
   {
-    name: "next-auth.session-token",
+    name: "authjs.session-token",
     purpose: "Authentification",
     type: "Essentiel",
     duration: "30 jours",
     provider: "Portflow",
   },
   {
-    name: "next-auth.csrf-token",
+    name: "authjs.csrf-token",
     purpose: "Protection CSRF",
     type: "Essentiel",
     duration: "Session",
     provider: "Portflow",
   },
   {
-    name: "__Secure-next-auth.session-token",
+    name: "__Secure-authjs.session-token",
     purpose: "Authentification sécurisée (HTTPS)",
     type: "Essentiel",
     duration: "30 jours",
@@ -83,7 +84,7 @@ export default function CookiesPage() {
       </Section>
 
       <Section title="Contact">
-        <p>Pour toute question : <a href="mailto:privacy@portflow.site" className="text-indigo-400 hover:text-indigo-300">privacy@portflow.site</a></p>
+        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )

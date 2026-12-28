@@ -2,12 +2,11 @@
 
 import { useState, useTransition } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Search, Users, CheckCircle, XCircle, Filter, ChevronDown, Trash2, Crown, UserX, Download } from "lucide-react"
-import * as XLSX from "xlsx"
-import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { Search, Users, CheckCircle, XCircle, ChevronDown, Trash2, Download } from "lucide-react"
+import { formatDate } from "@/lib/dates"
 import { cn } from "@/lib/utils"
-import { adminUpdateUserPlan, adminDeleteUser } from "@/actions/admin"
+import { adminDeleteUser } from "@/actions/admin"
+import { downloadCsv } from "@/lib/csv"
 import { toast } from "sonner"
 
 interface AdminUser {
@@ -15,20 +14,10 @@ interface AdminUser {
   name: string | null
   email: string | null
   image: string | null
-  plan: string
   role: string
   onboardingCompleted: boolean
   createdAt: Date
   portfolioCount: number
-}
-
-const PLAN_CLS: Record<string, string> = {
-  free:     "bg-white/5 text-white/40 border-white/8",
-  pro:      "bg-indigo-500/15 text-indigo-300 border-indigo-500/20",
-  business: "bg-violet-500/15 text-violet-300 border-violet-500/20",
-}
-const PLAN_LABEL: Record<string, string> = {
-  free: "Gratuit", pro: "Pro", business: "Business",
 }
 
 function UserActions({ user }: { user: AdminUser }) {
@@ -36,19 +25,12 @@ function UserActions({ user }: { user: AdminUser }) {
   const [pending, startTransition] = useTransition()
   const [confirmDelete, setConfirmDelete] = useState(false)
 
-  function setPlan(plan: "free" | "pro") {
-    startTransition(async () => {
-      const res = await adminUpdateUserPlan(user.id, plan)
-      if (res.success) toast.success(`Plan mis à jour → ${PLAN_LABEL[plan]}`)
-      setOpen(false)
-    })
-  }
-
   function handleDelete() {
     if (!confirmDelete) { setConfirmDelete(true); return }
     startTransition(async () => {
       const res = await adminDeleteUser(user.id)
-      if (res.success) toast.success("Utilisateur supprimé")
+      if (res.error) toast.error(res.error)
+      else toast.success("Utilisateur supprimé")
       setOpen(false)
       setConfirmDelete(false)
     })
@@ -73,20 +55,6 @@ function UserActions({ user }: { user: AdminUser }) {
             transition={{ duration: 0.12 }}
             className="absolute right-0 top-full mt-1.5 w-44 bg-[#0D1117] border border-white/10 rounded-xl shadow-2xl z-20 overflow-hidden">
             <div className="p-1">
-              <p className="text-[10px] text-white/20 font-bold uppercase tracking-widest px-2 py-1.5">Changer le plan</p>
-              {user.plan !== "pro" && (
-                <button onClick={() => setPlan("pro")}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-indigo-300 hover:bg-indigo-500/10 transition-colors">
-                  <Crown className="w-3.5 h-3.5" /> Passer à Pro
-                </button>
-              )}
-              {user.plan !== "free" && (
-                <button onClick={() => setPlan("free")}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-white/40 hover:bg-white/5 transition-colors">
-                  <UserX className="w-3.5 h-3.5" /> Rétrograder Free
-                </button>
-              )}
-              <div className="border-t border-white/6 mt-1 pt-1">
                 <button onClick={handleDelete}
                   className={cn(
                     "w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors",
@@ -97,7 +65,6 @@ function UserActions({ user }: { user: AdminUser }) {
                   <Trash2 className="w-3.5 h-3.5" />
                   {confirmDelete ? "Confirmer la suppression" : "Supprimer"}
                 </button>
-              </div>
             </div>
           </motion.div>
         )}
@@ -110,34 +77,27 @@ function UserActions({ user }: { user: AdminUser }) {
   )
 }
 
-function exportExcel(users: AdminUser[]) {
+function exportUsers(users: AdminUser[]) {
   const rows = users.map(u => ({
     "Nom":        u.name ?? "",
     "Email":      u.email ?? "",
-    "Plan":       PLAN_LABEL[u.plan] ?? u.plan,
     "Rôle":       u.role,
     "Portfolios": u.portfolioCount,
     "Onboarding": u.onboardingCompleted ? "Oui" : "Non",
     "Inscrit le": new Date(u.createdAt).toLocaleDateString("fr-FR"),
   }))
-  const ws = XLSX.utils.json_to_sheet(rows)
-  ws["!cols"] = [20, 30, 12, 10, 12, 12, 14].map(wch => ({ wch }))
-  const wb = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(wb, ws, "Utilisateurs")
-  XLSX.writeFile(wb, `portflow-users-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  downloadCsv(`portflow-users-${new Date().toISOString().slice(0, 10)}.csv`, rows)
 }
 
 export function AdminUsersClient({ users }: { users: AdminUser[] }) {
   const [search, setSearch]         = useState("")
-  const [planFilter, setPlanFilter] = useState("all")
 
   const filtered = users.filter(u => {
     const q = search.toLowerCase()
     const matchSearch = !search
       || u.name?.toLowerCase().includes(q)
       || u.email?.toLowerCase().includes(q)
-    const matchPlan = planFilter === "all" || u.plan === planFilter
-    return matchSearch && matchPlan
+    return matchSearch
   })
 
   return (
@@ -150,21 +110,20 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
             className="text-white/30 text-sm mt-1">{users.length} membres inscrits</motion.p>
         </div>
         <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
-          onClick={() => exportExcel(filtered)}
+          onClick={() => exportUsers(filtered)}
           className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/25 transition-all">
           <Download className="w-3.5 h-3.5" />
-          Exporter Excel
+          Exporter CSV
         </motion.button>
       </div>
 
       {/* KPIs */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
-        className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
           { label: "Total",    value: users.length,                                      color: "text-white" },
-          { label: "Gratuit",  value: users.filter(u => u.plan === "free").length,       color: "text-white/60" },
-          { label: "Pro",      value: users.filter(u => u.plan === "pro").length,        color: "text-indigo-400" },
-          { label: "Business", value: users.filter(u => u.plan === "business").length,   color: "text-violet-400" },
+          { label: "Onboarding terminé", value: users.filter(u => u.onboardingCompleted).length, color: "text-emerald-400" },
+          { label: "Administrateurs",   value: users.filter(u => u.role === "admin").length,    color: "text-indigo-400" },
         ].map(k => (
           <div key={k.label} className="bg-white/3 border border-white/6 rounded-2xl p-4 text-center">
             <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
@@ -182,27 +141,13 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
             placeholder="Rechercher par nom ou email..."
             className="w-full bg-white/3 border border-white/8 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" />
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <Filter className="w-4 h-4 text-white/20 shrink-0" />
-          {["all", "free", "pro", "business"].map(p => (
-            <button key={p} onClick={() => setPlanFilter(p)}
-              className={cn("px-3 py-2 rounded-xl text-xs font-semibold border transition-all",
-                planFilter === p
-                  ? "bg-indigo-600/20 text-indigo-300 border-indigo-500/30"
-                  : "text-white/40 border-white/8 hover:border-white/20 hover:text-white/70"
-              )}>
-              {p === "all" ? "Tous" : PLAN_LABEL[p]}
-            </button>
-          ))}
-        </div>
       </motion.div>
 
       {/* Table */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}
         className="bg-white/3 border border-white/6 rounded-2xl overflow-hidden">
-        <div className="hidden md:grid md:grid-cols-[minmax(0,2fr)_1fr_80px_80px_100px_90px] gap-4 px-6 py-3 border-b border-white/6 text-[10px] text-white/25 font-bold uppercase tracking-widest">
+        <div className="hidden md:grid md:grid-cols-[minmax(0,2fr)_80px_80px_100px_90px] gap-4 px-6 py-3 border-b border-white/6 text-[10px] text-white/25 font-bold uppercase tracking-widest">
           <span>Utilisateur</span>
-          <span>Plan</span>
           <span>Portfolios</span>
           <span>Onboarding</span>
           <span>Inscrit le</span>
@@ -218,7 +163,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
           ) : filtered.map((u, i) => (
             <motion.div key={u.id}
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.02 }}
-              className="flex flex-col md:grid md:grid-cols-[minmax(0,2fr)_1fr_80px_80px_100px_90px] gap-3 md:gap-4 px-6 py-4 md:items-center hover:bg-white/2 transition-colors">
+              className="flex flex-col md:grid md:grid-cols-[minmax(0,2fr)_80px_80px_100px_90px] gap-3 md:gap-4 px-6 py-4 md:items-center hover:bg-white/2 transition-colors">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-full bg-linear-to-br from-indigo-900 to-violet-900 flex items-center justify-center shrink-0">
                   <span className="text-indigo-200 text-xs font-bold">
@@ -230,9 +175,6 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
                   <p className="text-xs text-white/25 truncate">{u.email}</p>
                 </div>
               </div>
-              <span className={cn("text-[11px] font-bold px-2.5 py-1.5 rounded-lg border w-fit", PLAN_CLS[u.plan] ?? PLAN_CLS.free)}>
-                {PLAN_LABEL[u.plan] ?? u.plan}
-              </span>
               <span className="text-sm font-semibold text-white/50">{u.portfolioCount}</span>
               <span>
                 {u.onboardingCompleted
@@ -240,7 +182,7 @@ export function AdminUsersClient({ users }: { users: AdminUser[] }) {
                   : <XCircle className="w-4 h-4 text-white/15" />}
               </span>
               <span className="text-xs text-white/25">
-                {format(new Date(u.createdAt), "dd MMM yyyy", { locale: fr })}
+                {formatDate(u.createdAt, "dd MMM yyyy")}
               </span>
               <div className="flex justify-end">
                 <UserActions user={u} />

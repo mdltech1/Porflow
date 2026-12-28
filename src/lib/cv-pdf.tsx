@@ -63,6 +63,7 @@ type Props = { data: PortfolioData }
 function formatDate(d: string | null | undefined) {
   if (!d) return "Présent"
   const [y, m] = d.split("-")
+  if (!m) return d
   const months = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"]
   return `${months[(parseInt(m) || 1) - 1]} ${y}`
 }

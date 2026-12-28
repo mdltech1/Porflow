@@ -1,108 +1,95 @@
 "use server"
 
+import { SITE_URL } from "@/lib/site"
+import { createHash, randomBytes } from "node:crypto"
+import bcrypt from "bcryptjs"
+import { and, eq, gt, sql } from "drizzle-orm"
+import { after } from "next/server"
 import { db } from "@/db"
 import { users, passwordResets } from "@/db/schema"
-import { eq } from "drizzle-orm"
+import { AppError, toActionError, type ActionResult } from "@/lib/action-utils"
 import { sendEmail } from "@/lib/email"
-import bcrypt from "bcryptjs"
-import { z } from "zod"
+import { passwordResetEmail } from "@/lib/email-templates"
+import { consumeRateLimit } from "@/lib/rate-limit"
+import { getClientIp } from "@/lib/request"
+import { emailSchema, passwordSchema } from "@/lib/validations/auth"
 
-const emailSchema = z.email()
-const passwordSchema = z.string().min(8, "Le mot de passe doit faire au moins 8 caractères")
+const TOKEN_TTL_MS = 60 * 60 * 1000
 
-export async function requestPasswordResetAction(email: string) {
-  const parsed = emailSchema.safeParse(email)
-  if (!parsed.success) {
-    return { error: "Adresse email invalide" }
+/** Seule l'empreinte est stockée : une fuite de la base ne donne aucun lien utilisable. */
+const hashToken = (token: string) => createHash("sha256").update(token).digest("hex")
+
+async function issueResetEmail(email: string) {
+  try {
+    const user = await db.query.users.findFirst({
+      where: eq(sql`lower(${users.email})`, email),
+      columns: { id: true, email: true, passwordHash: true },
+    })
+    if (!user?.email || !user.passwordHash) return
+
+    const token = randomBytes(32).toString("hex")
+    await db.transaction(async (tx) => {
+      await tx.delete(passwordResets).where(eq(passwordResets.userId, user.id))
+      await tx.insert(passwordResets).values({
+        userId: user.id,
+        token: hashToken(token),
+        expiresAt: new Date(Date.now() + TOKEN_TTL_MS),
+      })
+    })
+
+    await sendEmail({
+      to: user.email,
+      subject: "Réinitialisation de votre mot de passe Portflow",
+      html: passwordResetEmail({ appUrl: SITE_URL, resetUrl: `${SITE_URL}/reset-password?token=${token}` }),
+    })
+  } catch (err) {
+    console.error("[password-reset]", err)
   }
-
-  const user = await db.query.users.findFirst({
-    where: eq(users.email, parsed.data),
-  })
-
-  // Always return success — don't reveal if the email exists
-  if (!user || !user.passwordHash) {
-    return { success: true }
-  }
-
-  // Delete any existing token for this user
-  await db.delete(passwordResets).where(eq(passwordResets.userId, user.id))
-
-  // Generate secure random token
-  const tokenBytes = crypto.getRandomValues(new Uint8Array(32))
-  const token = Array.from(tokenBytes).map((b) => b.toString(16).padStart(2, "0")).join("")
-
-  const expiresAt = new Date(Date.now() + 60 * 60 * 1000) // 1 hour
-
-  await db.insert(passwordResets).values({
-    userId: user.id,
-    token,
-    expiresAt,
-  })
-
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
-  const resetUrl = `${appUrl}/reset-password?token=${token}`
-
-  await sendEmail({
-    to: parsed.data,
-    subject: "Réinitialisation de votre mot de passe Portflow",
-    html: `
-      <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; background: #0F0F13; color: #fff; border-radius: 16px; padding: 40px;">
-        <div style="text-align: center; margin-bottom: 32px;">
-          <img src="${appUrl}/logo-email.svg" width="120" height="32" alt="Portflow" style="display:inline-block;" />
-        </div>
-        <h1 style="font-size: 22px; font-weight: bold; color: white; margin-bottom: 12px;">
-          Réinitialisation du mot de passe
-        </h1>
-        <p style="color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.6; margin-bottom: 28px;">
-          Vous avez demandé à réinitialiser votre mot de passe. Cliquez sur le bouton ci-dessous pour continuer.
-          Ce lien expire dans <strong style="color: white;">1 heure</strong>.
-        </p>
-        <a href="${resetUrl}"
-          style="display: block; text-align: center; background: #4F46E5; color: white; text-decoration: none;
-                 font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 12px; margin-bottom: 24px;">
-          Réinitialiser mon mot de passe
-        </a>
-        <p style="color: rgba(255,255,255,0.3); font-size: 13px; text-align: center;">
-          Si vous n'avez pas fait cette demande, ignorez cet email. Votre mot de passe ne sera pas modifié.
-        </p>
-        <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 24px 0;" />
-        <p style="color: rgba(255,255,255,0.2); font-size: 12px; text-align: center;">
-          © ${new Date().getFullYear()} Portflow · <a href="${appUrl}" style="color: rgba(255,255,255,0.3);">${appUrl}</a>
-        </p>
-      </div>
-    `,
-  })
-
-  return { success: true }
 }
 
-export async function resetPasswordAction(token: string, newPassword: string) {
-  const parsed = passwordSchema.safeParse(newPassword)
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0].message }
+export async function requestPasswordResetAction(email: string): Promise<ActionResult> {
+  try {
+    const parsed = emailSchema.safeParse(email)
+    if (!parsed.success) return { error: "Adresse email invalide" }
+
+    const ip = (await getClientIp()) ?? "unknown"
+    if (!(await consumeRateLimit("resetIp", ip))) {
+      throw new AppError("Trop de demandes. Réessayez plus tard.")
+    }
+    // Tout le reste se passe après la réponse : ni le contenu ni la durée
+    // ne révèlent si l'adresse correspond à un compte.
+    if (await consumeRateLimit("resetEmail", parsed.data)) {
+      after(() => issueResetEmail(parsed.data))
+    }
+    return { success: true }
+  } catch (err) {
+    return toActionError(err)
   }
+}
 
-  const resetRecord = await db.query.passwordResets.findFirst({
-    where: eq(passwordResets.token, token),
-  })
+export async function resetPasswordAction(token: string, newPassword: string): Promise<ActionResult> {
+  try {
+    const parsed = passwordSchema.safeParse(newPassword)
+    if (!parsed.success) return { error: parsed.error.issues[0].message }
+    if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) throw new AppError("Lien invalide ou expiré")
 
-  if (!resetRecord) {
-    return { error: "Lien invalide ou déjà utilisé" }
+    const passwordHash = await bcrypt.hash(parsed.data, 12)
+
+    await db.transaction(async (tx) => {
+      // DELETE … RETURNING garantit l'usage unique, même avec deux requêtes simultanées.
+      const [reset] = await tx
+        .delete(passwordResets)
+        .where(and(eq(passwordResets.token, hashToken(token)), gt(passwordResets.expiresAt, new Date())))
+        .returning({ userId: passwordResets.userId })
+      if (!reset) throw new AppError("Lien invalide ou expiré. Faites une nouvelle demande.")
+
+      await tx
+        .update(users)
+        .set({ passwordHash, sessionVersion: sql`${users.sessionVersion} + 1` })
+        .where(eq(users.id, reset.userId))
+    })
+    return { success: true }
+  } catch (err) {
+    return toActionError(err)
   }
-
-  if (new Date() > resetRecord.expiresAt) {
-    await db.delete(passwordResets).where(eq(passwordResets.token, token))
-    return { error: "Ce lien a expiré. Faites une nouvelle demande." }
-  }
-
-  const passwordHash = await bcrypt.hash(parsed.data, 12)
-
-  await db.update(users)
-    .set({ passwordHash })
-    .where(eq(users.id, resetRecord.userId))
-
-  await db.delete(passwordResets).where(eq(passwordResets.token, token))
-
-  return { success: true }
 }

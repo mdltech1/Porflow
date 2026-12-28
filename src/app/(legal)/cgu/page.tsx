@@ -1,3 +1,4 @@
+import { SITE_HOST, WHATSAPP_URL } from "@/lib/site"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = { title: "Conditions Générales d'Utilisation | Portflow" }
@@ -12,7 +13,7 @@ export default function CGUPage() {
       </div>
 
       <Section title="1. Objet">
-        <p>Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent l&apos;accès et l&apos;utilisation de la plateforme Portflow, accessible à l&apos;adresse portflow.site, permettant la création de portfolios professionnels en ligne.</p>
+        <p>Les présentes Conditions Générales d&apos;Utilisation (CGU) régissent l&apos;accès et l&apos;utilisation de la plateforme Portflow, accessible à l&apos;adresse {SITE_HOST}, permettant la création de portfolios professionnels en ligne.</p>
       </Section>
 
       <Section title="2. Acceptation des CGU">
@@ -27,17 +28,11 @@ export default function CGUPage() {
           <li>Maintenir la confidentialité de vos identifiants de connexion</li>
           <li>Notifier Portflow de toute utilisation non autorisée de votre compte</li>
         </ul>
-        <p>Un seul compte par personne physique est autorisé sur le plan gratuit.</p>
+        <p>Un seul compte par personne physique est autorisé.</p>
       </Section>
 
-      <Section title="4. Plans et tarification">
-        <p>Portflow propose plusieurs plans :</p>
-        <ul>
-          <li><strong>Plan Gratuit</strong> : 1 portfolio, sous-domaine portflow.site/username, fonctionnalités de base</li>
-          <li><strong>Plan Pro (5 900 FCFA/mois ou 55 000 FCFA/an)</strong> : tous les templates, analytics avancées, export PDF, sans branding</li>
-          <li><strong>Plan Business (sur devis)</strong> : domaine personnalisé, SSL, support dédié et tout le plan Pro</li>
-        </ul>
-        <p>Les prix sont indiqués TTC. Portflow se réserve le droit de modifier ses tarifs avec un préavis de 30 jours.</p>
+      <Section title="4. Gratuité">
+        <p>Portflow est entièrement gratuit : toutes les fonctionnalités et tous les templates sont accessibles sans paiement ni abonnement.</p>
       </Section>
 
       <Section title="5. Contenu des utilisateurs">
@@ -68,7 +63,7 @@ export default function CGUPage() {
       </Section>
 
       <Section title="10. Contact">
-        <p>Pour toute question : <a href="mailto:legal@portflow.site" className="text-indigo-400 hover:text-indigo-300">legal@portflow.site</a></p>
+        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )

@@ -33,7 +33,7 @@ const PASSWORD_HASH = bcrypt.hashSync("Demo@1234", 10)
 
 const USERS: Array<{
   name: string; email: string; profession: string; bio: string
-  plan: string; role: string; template: string; username: string
+  role: string; template: string; username: string
   themeColor: string; hasServices: boolean
 }> = [
   {
@@ -41,7 +41,6 @@ const USERS: Array<{
     email: "sophie@portflow.demo",
     profession: "Designer UX/UI",
     bio: "Designer passionnée par l'expérience utilisateur. Je transforme des idées complexes en interfaces simples et élégantes. 5 ans d'expérience dans le digital.",
-    plan: "pro",
     role: "user",
     template: "creative",
     username: "sophie-martin",
@@ -53,7 +52,6 @@ const USERS: Array<{
     email: "lucas@portflow.demo",
     profession: "Développeur Full-Stack",
     bio: "Développeur passionné par React, Node.js et les architectures cloud. Je construis des applications web performantes et scalables.",
-    plan: "pro",
     role: "user",
     template: "developer",
     username: "lucas-bernard",
@@ -65,7 +63,6 @@ const USERS: Array<{
     email: "emma@portflow.demo",
     profession: "Consultante en stratégie",
     bio: "Consultante senior avec 8 ans d'expérience en transformation digitale et stratégie d'entreprise. Anciennement chez McKinsey.",
-    plan: "business",
     role: "user",
     template: "business",
     username: "emma-rousseau",
@@ -77,7 +74,6 @@ const USERS: Array<{
     email: "theo@portflow.demo",
     profession: "Photographe & Vidéaste",
     bio: "Photographe de mode et publicité basé à Paris. Mon travail a été publié dans Vogue, Elle et Marie Claire.",
-    plan: "free",
     role: "user",
     template: "artist",
     username: "theo-dupont",
@@ -89,7 +85,6 @@ const USERS: Array<{
     email: "camille@portflow.demo",
     profession: "Ingénieure Data",
     bio: "Data Engineer spécialisée en machine learning et analyse de données. Je transforme les données en insights actionnables.",
-    plan: "free",
     role: "user",
     template: "minimal",
     username: "camille-leroy",
@@ -362,6 +357,12 @@ const SERVICES_BY_PROFESSION: Record<string, Array<{
 // ─── Seed ────────────────────────────────────────────────────────────────────
 
 async function seed() {
+  // Le mot de passe de démo est public : jamais de seed sur une base distante par erreur.
+  const { hostname } = new URL(process.env.DATABASE_URL ?? "postgresql://localhost")
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(hostname) && process.env.ALLOW_REMOTE_SEED !== "true") {
+    throw new Error(`Seed refusé sur l'hôte distant ${hostname} (ALLOW_REMOTE_SEED=true pour forcer)`)
+  }
+
   console.log("🌱 Démarrage du seed...\n")
 
   for (const u of USERS) {
@@ -379,7 +380,6 @@ async function seed() {
       passwordHash: PASSWORD_HASH,
       bio: u.bio,
       profession: u.profession,
-      plan: u.plan,
       role: u.role,
       onboardingCompleted: true,
       createdAt: randomDate(60),
@@ -473,12 +473,12 @@ async function seed() {
     }
 
     // Analytics (visites simulées)
-    const visitCount = u.plan === "business" ? 120 : u.plan === "pro" ? 60 : 25
+    const visitCount = randomBetween(25, 120)
     const countries = ["France", "Belgique", "Suisse", "Canada", "Maroc", "Sénégal"]
     for (let i = 0; i < visitCount; i++) {
       await db.insert(schema.analytics).values({
         portfolioId: portfolio.id,
-        visitorIp: `${randomBetween(1, 255)}.${randomBetween(0, 255)}.${randomBetween(0, 255)}.${randomBetween(0, 255)}`,
+        visitorIp: crypto.randomUUID(),
         country: countries[randomBetween(0, countries.length - 1)],
         visitedAt: randomDate(30),
       })
@@ -493,11 +493,11 @@ async function seed() {
   console.log("┌──────────────────────────────────────────────────────────────┐")
   console.log("│  IDENTIFIANTS DE CONNEXION (mot de passe : Demo@1234)        │")
   console.log("├──────────────────────────────────────────────────────────────┤")
-  console.log("│  sophie@portflow.demo  →  Creative  (Pro)                    │")
-  console.log("│  lucas@portflow.demo   →  Developer (Pro)                    │")
-  console.log("│  emma@portflow.demo    →  Business  (Business)               │")
-  console.log("│  theo@portflow.demo    →  Artist    (Free)                   │")
-  console.log("│  camille@portflow.demo →  Minimal   (Free)                   │")
+  console.log("│  sophie@portflow.demo  →  Creative                           │")
+  console.log("│  lucas@portflow.demo   →  Developer                          │")
+  console.log("│  emma@portflow.demo    →  Business                           │")
+  console.log("│  theo@portflow.demo    →  Artist                             │")
+  console.log("│  camille@portflow.demo →  Minimal                            │")
   console.log("│                                                               │")
   console.log("│  Portfolios publics :                                         │")
   console.log("│  /sophie-martin  /lucas-bernard  /emma-rousseau              │")

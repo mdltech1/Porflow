@@ -7,14 +7,16 @@ import { users, contactMessages } from "@/db/schema"
 import { eq, count, and } from "drizzle-orm"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
-import { Toaster } from "@/components/ui/sonner"
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
   const [dbUser, portfolio] = await Promise.all([
-    db.query.users.findFirst({ where: eq(users.id, session.user.id) }),
+    db.query.users.findFirst({ 
+      where: eq(users.id, session.user.id),
+      columns: { name: true, email: true, image: true, role: true, onboardingCompleted: true },
+    }),
     getPortfolioByUserId(session.user.id),
   ])
 
@@ -57,8 +59,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {children}
         </main>
       </div>
-
-      <Toaster richColors position="top-right" />
     </div>
   )
 }

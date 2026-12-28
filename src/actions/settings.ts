@@ -1,48 +1,45 @@
 "use server"
 
-import { auth } from "@/auth"
-import { db } from "@/db"
-import { portfolios } from "@/db/schema"
 import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
+import { signOut } from "@/auth"
+import { db } from "@/db"
+import { portfolios, users } from "@/db/schema"
+import {
+  AppError, isUniqueViolation, requirePortfolio, requireUserId, toActionError, type ActionResult,
+} from "@/lib/action-utils"
 import { usernameSchema } from "@/lib/validations/profile"
 
-function dbError(err: unknown): string {
-  if (err instanceof Error) {
-    if (err.message.includes("connect") || err.message.includes("ECONNREFUSED"))
-      return "Impossible de contacter la base de données."
-    if (err.message.includes("unique") || err.message.includes("duplicate"))
-      return "Ce nom d'utilisateur est déjà pris."
-    return err.message
-  }
-  return "Une erreur inattendue est survenue."
-}
-
-export async function updateUsernameAction(username: string) {
+export async function updateUsernameAction(username: string): Promise<ActionResult> {
   try {
-    const session = await auth()
-    if (!session?.user?.id) return { error: "Non authentifié" }
-
-    const parsed = usernameSchema.safeParse({ username })
+    const parsed = usernameSchema.safeParse(username)
     if (!parsed.success) return { error: parsed.error.issues[0].message }
 
-    const existing = await db.query.portfolios.findFirst({
-      where: eq(portfolios.username, username),
-    })
-    if (existing) return { error: "Ce nom d'utilisateur est déjà pris" }
-
-    const portfolio = await db.query.portfolios.findFirst({
-      where: eq(portfolios.userId, session.user.id),
-    })
-    if (!portfolio) return { error: "Portfolio introuvable" }
-
-    await db.update(portfolios)
-      .set({ username, updatedAt: new Date() })
+    const portfolio = await requirePortfolio()
+    // L'index unique tranche ; un SELECT préalable laisserait passer deux requêtes simultanées.
+    await db
+      .update(portfolios)
+      .set({ username: parsed.data, updatedAt: new Date() })
       .where(eq(portfolios.id, portfolio.id))
 
-    revalidatePath("/dashboard/settings")
+    revalidatePath("/dashboard", "layout")
     return { success: true }
   } catch (err) {
-    return { error: dbError(err) }
+    if (isUniqueViolation(err)) return { error: "Ce nom d'utilisateur est déjà pris" }
+    return toActionError(err)
   }
+}
+
+/** Suppression définitive ; les données liées partent par `ON DELETE CASCADE`. */
+export async function deleteAccountAction(confirmation: string): Promise<ActionResult> {
+  try {
+    const userId = await requireUserId()
+    const { username } = await requirePortfolio()
+    if (confirmation !== username) throw new AppError("La confirmation ne correspond pas")
+    await db.delete(users).where(eq(users.id, userId))
+  } catch (err) {
+    return toActionError(err)
+  }
+  await signOut({ redirect: false })
+  return { success: true }
 }

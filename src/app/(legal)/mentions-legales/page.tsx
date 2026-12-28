@@ -1,4 +1,6 @@
+import { SITE_HOST, WHATSAPP_URL } from "@/lib/site"
 import type { Metadata } from "next"
+import Link from "next/link"
 
 export const metadata: Metadata = { title: "Mentions légales | Portflow" }
 
@@ -14,7 +16,8 @@ export default function MentionsLegalesPage() {
       <Section title="Éditeur du site">
         <Row label="Société" value="Portflow SAS" />
         <Row label="Siège social" value="Dakar, Sénégal" />
-        <Row label="Email" value="contact@portflow.site" />
+        <Row label="WhatsApp" value="+221 76 230 14 83" />
+        <Row label="Site" value={SITE_HOST} />
         <Row label="Directeur de la publication" value="Équipe Portflow" />
       </Section>
 
@@ -30,12 +33,12 @@ export default function MentionsLegalesPage() {
       </Section>
 
       <Section title="Données personnelles">
-        <p>Portflow traite des données à caractère personnel conformément au RGPD (Règlement UE 2016/679). Pour plus d&apos;informations, consultez notre <a href="/confidentialite" className="text-indigo-400 hover:text-indigo-300">politique de confidentialité</a>.</p>
-        <p>Pour exercer vos droits : <a href="mailto:privacy@portflow.site" className="text-indigo-400 hover:text-indigo-300">privacy@portflow.site</a></p>
+        <p>Portflow traite des données à caractère personnel conformément au RGPD (Règlement UE 2016/679). Pour plus d&apos;informations, consultez notre <Link href="/confidentialite" className="text-indigo-400 hover:text-indigo-300">politique de confidentialité</Link>.</p>
+        <p>Pour exercer vos droits : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
 
       <Section title="Cookies">
-        <p>Ce site utilise des cookies essentiels au fonctionnement du service (session, authentification). Pour plus d&apos;informations, consultez notre <a href="/cookies" className="text-indigo-400 hover:text-indigo-300">politique de cookies</a>.</p>
+        <p>Ce site utilise des cookies essentiels au fonctionnement du service (session, authentification). Pour plus d&apos;informations, consultez notre <Link href="/cookies" className="text-indigo-400 hover:text-indigo-300">politique de cookies</Link>.</p>
       </Section>
 
       <Section title="Liens hypertextes">
