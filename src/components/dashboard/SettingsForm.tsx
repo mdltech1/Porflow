@@ -55,18 +55,18 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
     <div className="space-y-6 max-w-2xl">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white">Paramètres</h1>
-        <p className="text-white/40 text-sm mt-1">Gérez votre compte et votre portfolio</p>
+        <p className="text-white/55 text-sm mt-1">Gérez votre compte et votre portfolio</p>
       </div>
       {/* Publication */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-start gap-3">
             <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
-              <Globe className={`w-4 h-4 ${published ? "text-emerald-400" : "text-white/30"}`} />
+              <Globe className={`w-4 h-4 ${published ? "text-emerald-400" : "text-white/55"}`} />
             </div>
             <div>
               <p className="text-sm font-semibold text-white/80">Publication</p>
-              <p className="text-xs text-white/30 mt-0.5">
+              <p className="text-xs text-white/55 mt-0.5">
                 {published
                   ? `Accessible sur ${SITE_HOST}/${currentUsername}`
                   : "Seul vous pouvez voir votre portfolio"}
@@ -78,7 +78,7 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
             checked={published}
             onCheckedChange={handlePublishToggle}
             disabled={isPublishPending}
-            className="data-[state=checked]:bg-indigo-600"
+            className="data-checked:bg-indigo-600"
           />
         </div>
       </div>
@@ -91,13 +91,13 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
           </div>
           <div>
             <p className="text-sm font-semibold text-white/80">Nom d&apos;utilisateur</p>
-            <p className="text-xs text-white/30 mt-0.5">Votre URL publique : {SITE_HOST}/username</p>
+            <p className="text-xs text-white/55 mt-0.5">Votre URL publique : {SITE_HOST}/username</p>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex flex-1 items-center">
-            <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-2.5 sm:px-3 py-2.5 text-xs text-white/30 whitespace-nowrap">
+            <span className="bg-white/5 border border-white/8 border-r-0 rounded-l-xl px-2.5 sm:px-3 py-2.5 text-xs text-white/55 whitespace-nowrap">
               {SITE_HOST}/
             </span>
             <Input
@@ -117,7 +117,7 @@ export function SettingsForm({ currentUsername, isPublished }: SettingsFormProps
         </div>
 
         <div className="text-xs">
-          {usernameStatus === "checking" && <span className="text-white/30 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Vérification...</span>}
+          {usernameStatus === "checking" && <span className="text-white/55 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Vérification...</span>}
           {usernameStatus === "available" && <span className="text-emerald-400 flex items-center gap-1"><Check className="w-3 h-3" /> Disponible</span>}
           {usernameStatus === "taken" && <span className="text-red-400">Ce nom est déjà pris</span>}
           {usernameStatus === "invalid" && <span className="text-red-400">Nom réservé ou invalide (3-30 caractères : lettres minuscules, chiffres, tirets)</span>}
@@ -153,7 +153,7 @@ function DeleteAccount({ username }: { username: string }) {
           </div>
           <div>
             <p className="text-sm font-semibold text-white/80">Supprimer le compte</p>
-            <p className="text-xs text-white/30 mt-0.5">Action irréversible — toutes vos données seront perdues</p>
+            <p className="text-xs text-white/55 mt-0.5">Action irréversible — toutes vos données seront perdues</p>
           </div>
         </div>
         {!isOpen && (
@@ -166,7 +166,7 @@ function DeleteAccount({ username }: { username: string }) {
 
       {isOpen && (
         <div className="space-y-3">
-          <label htmlFor="delete-confirmation" className="block text-xs text-white/50">
+          <label htmlFor="delete-confirmation" className="block text-xs text-white/55">
             Saisissez <strong className="text-white/80">{username}</strong> pour confirmer
           </label>
           <Input id="delete-confirmation" autoComplete="off" value={confirmation}
@@ -174,7 +174,7 @@ function DeleteAccount({ username }: { username: string }) {
             className="bg-white/5 border-white/8 text-white focus-visible:ring-red-500" />
           <div className="flex gap-2">
             <button onClick={() => { setIsOpen(false); setConfirmation("") }}
-              className="px-4 py-2 rounded-xl border border-white/10 text-white/50 hover:text-white text-xs font-medium transition-colors">
+              className="px-4 py-2 rounded-xl border border-white/10 text-white/55 hover:text-white text-xs font-medium transition-colors">
               Annuler
             </button>
             <button onClick={handleDelete} disabled={isPending || confirmation !== username}

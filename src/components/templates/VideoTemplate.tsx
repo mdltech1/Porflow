@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Bebas_Neue, Inter } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
+import { readableTextOn } from "@/lib/color"
 import { Play, ExternalLink, Film } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 import Image from "@/components/ui/SafeImage"
@@ -48,9 +49,9 @@ function VideoCard({ title, description, imageUrl, link, technologies, idx }: {
         )}
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors" />
         {link && (
-          <a href={link} target="_blank" rel="noopener noreferrer"
+          <a href={link} aria-label={`Voir le projet ${title}`} target="_blank" rel="noopener noreferrer"
             className="absolute inset-0 flex items-center justify-center">
-            <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-xl translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-xl translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all duration-300">
               <Play className="w-5 h-5 text-black fill-black ml-0.5" />
             </div>
           </a>
@@ -64,19 +65,19 @@ function VideoCard({ title, description, imageUrl, link, technologies, idx }: {
       {/* Info */}
       <div className="p-5">
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className={`${bebas.className} text-xl text-white tracking-wide leading-tight`}>{title}</h3>
+          <h2 className={`${bebas.className} text-xl text-white tracking-wide leading-tight`}>{title}</h2>
           {link && (
-            <a href={link} target="_blank" rel="noopener noreferrer"
-              className="shrink-0 w-7 h-7 rounded-md bg-white/6 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/12 transition-all">
+            <a href={link} aria-label={`Voir le projet ${title}`} target="_blank" rel="noopener noreferrer"
+              className="shrink-0 w-7 h-7 rounded-md bg-white/6 flex items-center justify-center text-white/55 hover:text-white hover:bg-white/12 transition-all">
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
-        {description && <p className={`${inter.className} text-white/40 text-sm leading-relaxed mb-3`}>{description}</p>}
+        {description && <p className={`${inter.className} text-white/55 text-sm leading-relaxed mb-3`}>{description}</p>}
         {technologies.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {technologies.map((t) => (
-              <span key={t} className={`${inter.className} px-2 py-0.5 bg-white/6 border border-white/8 text-white/40 text-xs rounded`}>{t}</span>
+              <span key={t} className={`${inter.className} px-2 py-0.5 bg-white/6 border border-white/8 text-white/55 text-xs rounded`}>{t}</span>
             ))}
           </div>
         )}
@@ -87,6 +88,7 @@ function VideoCard({ title, description, imageUrl, link, technologies, idx }: {
 
 export function VideoTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor || "#DC2626"
+  const onPrimary = readableTextOn(primary)
   const sections = portfolio.sectionsVisible
 
   return (
@@ -100,22 +102,22 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
 
       {/* ── Header ── */}
       <header className="relative z-10 border-b border-white/6">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-2 h-5 rounded-sm shrink-0" style={{ backgroundColor: primary }} />
             <span className={`${bebas.className} text-xl text-white tracking-widest`}>{user.name}</span>
           </div>
           <nav className="flex items-center gap-8">
             {sections.projects && projects.length > 0 && (
-              <a href="#works" className="text-xs font-medium uppercase tracking-widest text-white/40 hover:text-white transition-colors">Works</a>
+              <a href="#works" className="hidden sm:block text-xs font-medium uppercase tracking-widest text-white/55 hover:text-white transition-colors">Works</a>
             )}
             {sections.services && services.length > 0 && (
-              <a href="#services" className="text-xs font-medium uppercase tracking-widest text-white/40 hover:text-white transition-colors">Services</a>
+              <a href="#services" className="hidden sm:block text-xs font-medium uppercase tracking-widest text-white/55 hover:text-white transition-colors">Services</a>
             )}
             {sections.contact && (
               <a href="#contact"
                 className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-black rounded transition-opacity hover:opacity-80"
-                style={{ backgroundColor: primary }}>
+                style={{ backgroundColor: primary, color: onPrimary }}>
                 Contact
               </a>
             )}
@@ -129,28 +131,28 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
           <div>
             <motion.div {...fade(0.05)} className="flex items-center gap-2 mb-8">
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: primary }} />
-              <span className="text-xs font-medium uppercase tracking-widest text-white/30">Disponible</span>
+              <span className="text-xs font-medium uppercase tracking-widest text-white/55">Disponible</span>
             </motion.div>
             <motion.h1 {...fade(0.1)} className={`${bebas.className} text-[80px] md:text-[110px] text-white leading-[0.9] tracking-wide mb-6`}>
               {user.name}
             </motion.h1>
             {user.profession && (
-              <motion.p {...fade(0.15)} className="text-xl font-light text-white/40 mb-6">{user.profession}</motion.p>
+              <motion.p {...fade(0.15)} className="text-xl font-light text-white/55 mb-6">{user.profession}</motion.p>
             )}
             {user.bio && (
-              <motion.p {...fade(0.2)} className="text-base text-white/50 leading-relaxed max-w-lg mb-10">{user.bio}</motion.p>
+              <motion.p {...fade(0.2)} className="text-base text-white/55 leading-relaxed max-w-lg mb-10">{user.bio}</motion.p>
             )}
             <motion.div {...fade(0.25)} className="flex flex-wrap gap-10">
               {projects.length > 0 && (
                 <div>
                   <p className={`${bebas.className} text-4xl tracking-wide`} style={{ color: primary }}>{projects.length}</p>
-                  <p className="text-xs uppercase tracking-widest text-white/30 mt-1">Productions</p>
+                  <p className="text-xs uppercase tracking-widest text-white/55 mt-1">Productions</p>
                 </div>
               )}
               {skills.length > 0 && (
                 <div>
                   <p className={`${bebas.className} text-4xl tracking-wide text-white`}>{skills.length}</p>
-                  <p className="text-xs uppercase tracking-widest text-white/30 mt-1">Outils</p>
+                  <p className="text-xs uppercase tracking-widest text-white/55 mt-1">Outils</p>
                 </div>
               )}
             </motion.div>
@@ -182,7 +184,7 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
                 {sections.titles?.projects || "Works"}
               </h2>
               <div className="flex-1 h-px bg-white/6" />
-              <span className="text-xs text-white/20 font-medium">{projects.length - 1} autres</span>
+              <span className="text-xs text-white/55 font-medium">{projects.length - 1} autres</span>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {projects.slice(1).map((p, idx) => (
@@ -218,7 +220,7 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
                   className="group flex items-center gap-3 px-5 py-3 rounded-lg border border-white/8 bg-white/3 hover:border-white/16 hover:bg-white/6 transition-all duration-200">
                   <div className="w-1 h-4 rounded-full shrink-0" style={{ backgroundColor: primary }} />
                   <span className="font-medium text-white/70 group-hover:text-white transition-colors text-sm">{s.name}</span>
-                  <span className="text-xs font-bold tabular-nums text-white/20">{s.level}%</span>
+                  <span className="text-xs font-bold tabular-nums text-white/55">{s.level}%</span>
                 </motion.div>
               ))}
             </div>
@@ -243,7 +245,7 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
                   className="p-7 rounded-lg border border-white/8 bg-white/3 hover:bg-white/5 hover:border-white/14 transition-all duration-300">
                   <div className="w-8 h-px mb-5" style={{ backgroundColor: primary }} />
                   <h3 className={`${bebas.className} text-2xl tracking-wide text-white mb-3`}>{s.title}</h3>
-                  {s.description && <p className="text-white/40 text-sm leading-relaxed mb-5">{s.description}</p>}
+                  {s.description && <p className="text-white/55 text-sm leading-relaxed mb-5">{s.description}</p>}
                   {s.price && <p className={`${bebas.className} text-2xl tracking-wide`} style={{ color: primary }}>{s.price}</p>}
                 </motion.div>
               ))}
@@ -267,13 +269,13 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
               {experiences.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-12 py-8 border-b border-white/6 last:border-0">
-                  <p className="text-sm text-white/20 font-medium tabular-nums pt-1">
+                  <p className="text-sm text-white/55 font-medium tabular-nums pt-1">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className={`${bebas.className} text-2xl tracking-wide text-white mb-1`}>{e.role}</h3>
                     <p className="font-medium text-sm mb-3" style={{ color: primary }}>{e.company}</p>
-                    {e.description && <p className="text-white/40 text-sm leading-relaxed">{e.description}</p>}
+                    {e.description && <p className="text-white/55 text-sm leading-relaxed">{e.description}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -297,13 +299,13 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
               {education.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-12 py-8 border-b border-white/6 last:border-0">
-                  <p className="text-sm text-white/20 font-medium tabular-nums pt-1">
+                  <p className="text-sm text-white/55 font-medium tabular-nums pt-1">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className={`${bebas.className} text-2xl tracking-wide text-white mb-1`}>{e.degree}</h3>
                     <p className="font-medium text-sm mb-1" style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className="text-white/30 text-sm">{e.field}</p>}
+                    {e.field && <p className="text-white/55 text-sm">{e.field}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -321,7 +323,7 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
                 TRAVAILLONS<br />
                 <span style={{ color: primary }}>ENSEMBLE</span>
               </h2>
-              <p className="text-white/30 text-base mb-10 leading-relaxed max-w-md">
+              <p className="text-white/55 text-base mb-10 leading-relaxed max-w-md">
                 Prêt à donner vie à votre vision ? Parlons de votre prochain projet.
               </p>
               <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="dark" />
@@ -333,8 +335,8 @@ export function VideoTemplate({ user, portfolio, projects, skills, experiences, 
       {/* ── Footer ── */}
       <footer className="relative z-10 border-t border-white/6 py-7">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <span className={`${bebas.className} text-white/15 tracking-wide`}>{user.name}</span>
-          <span className="text-white/10 text-xs">© {new Date().getFullYear()} · Portflow</span>
+          <span className={`${bebas.className} text-white/55 tracking-wide`}>{user.name}</span>
+          <span className="text-white/55 text-xs">© {new Date().getFullYear()} · Portflow</span>
         </div>
       </footer>
     </div>

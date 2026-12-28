@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Lora, Inter } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
+import { readableTextOn } from "@/lib/color"
 import { ExternalLink, BookOpen, GraduationCap, Microscope } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 import Image from "@/components/ui/SafeImage"
@@ -19,6 +20,7 @@ const fade = (delay = 0) => ({
 
 export function AcademicTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor || "#1e3a5f"
+  const onPrimary = readableTextOn(primary)
   const sections = portfolio.sectionsVisible
 
   const grouped = skills.reduce<Record<string, typeof skills>>((acc, s) => {
@@ -41,13 +43,13 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
               </div>
             ) : (
               <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white"
-                style={{ backgroundColor: primary }}>
+                style={{ backgroundColor: primary, color: onPrimary }}>
                 {user.name?.charAt(0)}
               </div>
             )}
             <div>
               <p className={`${lora.className} font-semibold text-stone-900`}>{user.name}</p>
-              {user.profession && <p className="text-xs text-stone-400">{user.profession}</p>}
+              {user.profession && <p className="text-xs text-stone-500">{user.profession}</p>}
             </div>
           </div>
           <nav className="hidden md:flex items-center gap-8">
@@ -78,7 +80,7 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
         <div className="max-w-5xl mx-auto px-8 py-20">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_260px] gap-12 items-start">
             <div>
-              <motion.p {...fade(0.05)} className="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">
+              <motion.p {...fade(0.05)} className="text-xs font-medium uppercase tracking-widest text-stone-500 mb-4">
                 Portfolio académique
               </motion.p>
               <motion.h1 {...fade(0.1)} className={`${lora.className} text-5xl md:text-6xl font-bold text-stone-900 leading-tight mb-4`}>
@@ -136,14 +138,14 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
                 {sections.titles?.projects || "Publications"}
               </h2>
               <div className="flex-1 h-px bg-stone-200" />
-              <span className="text-sm font-medium text-stone-400 shrink-0">{projects.length} entrées</span>
+              <span className="hidden sm:inline text-sm font-medium text-stone-500 shrink-0">{projects.length} entrées</span>
             </motion.div>
             <div className="space-y-0">
               {projects.map((p, idx) => (
                 <motion.div key={p.id} {...fade(idx * 0.05)}
                   className="group py-7 border-b border-stone-100 last:border-0">
                   <div className="flex items-start gap-5">
-                    <span className="text-stone-300 font-mono text-sm tabular-nums pt-0.5 w-8 shrink-0">
+                    <span className="text-stone-500 font-mono text-sm tabular-nums pt-0.5 w-8 shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -192,7 +194,7 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               {Object.entries(grouped).map(([cat, items], gIdx) => (
                 <motion.div key={cat} {...fade(gIdx * 0.08)}>
-                  <p className="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4">{cat}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">{cat}</p>
                   <div className="space-y-3">
                     {items.map((s) => (
                       <div key={s.id} className="flex items-center justify-between">
@@ -201,7 +203,7 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
                           <div className="w-24 h-1 bg-stone-100 rounded-full overflow-hidden">
                             <div className="h-full rounded-full" style={{ width: `${s.level}%`, backgroundColor: primary }} />
                           </div>
-                          <span className="text-xs text-stone-400 tabular-nums w-8 text-right">{s.level}%</span>
+                          <span className="text-xs text-stone-500 tabular-nums w-8 text-right">{s.level}%</span>
                         </div>
                       </div>
                     ))}
@@ -255,7 +257,7 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-10 py-8 border-b border-stone-100 last:border-0">
                   <div>
-                    <p className="text-sm text-stone-400 font-medium tabular-nums">
+                    <p className="text-sm text-stone-500 font-medium tabular-nums">
                       {e.startDate} — {e.endDate ?? "Présent"}
                     </p>
                   </div>
@@ -285,13 +287,13 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
               {education.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-10 py-8 border-b border-stone-100 last:border-0">
-                  <p className="text-sm text-stone-400 font-medium tabular-nums pt-0.5">
+                  <p className="text-sm text-stone-500 font-medium tabular-nums pt-0.5">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className={`${lora.className} font-semibold text-stone-900 text-lg mb-0.5`}>{e.degree}</h3>
                     <p className="font-medium text-sm mb-1" style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className="text-stone-400 text-sm">{e.field}</p>}
+                    {e.field && <p className="text-stone-500 text-sm">{e.field}</p>}
                     {e.description && <p className="text-stone-500 text-sm leading-relaxed mt-2">{e.description}</p>}
                   </div>
                 </motion.div>
@@ -317,8 +319,8 @@ export function AcademicTemplate({ user, portfolio, projects, skills, experience
       {/* ── Footer ── */}
       <footer className="border-t border-stone-100 py-6 bg-[#FAFAF8]">
         <div className="max-w-5xl mx-auto px-8 flex items-center justify-between">
-          <p className="text-stone-400 text-xs">© {new Date().getFullYear()} {user.name}</p>
-          <p className="text-stone-300 text-xs">Portflow</p>
+          <p className="text-stone-500 text-xs">© {new Date().getFullYear()} {user.name}</p>
+          <p className="text-stone-500 text-xs">Portflow</p>
         </div>
       </footer>
     </div>

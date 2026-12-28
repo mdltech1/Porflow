@@ -13,7 +13,7 @@ export default async function MessagesPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-white">Messages</h1>
-        <p className="text-white/40 text-sm mt-1">Messages reçus via le formulaire de contact de votre portfolio</p>
+        <p className="text-white/55 text-sm mt-1">Messages reçus via le formulaire de contact de votre portfolio</p>
       </div>
       <MessagesClient initialMessages={messages} />
     </div>

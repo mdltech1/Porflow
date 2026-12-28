@@ -49,7 +49,7 @@ export default function SupportPage() {
             </div>
             <span className="font-bold text-white text-sm">Portflow</span>
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/55 hover:text-white/80 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Retour
           </Link>
@@ -64,7 +64,7 @@ export default function SupportPage() {
             Support
           </div>
           <h1 className="text-4xl font-black text-white mb-4">Comment pouvons-nous<br />vous aider ?</h1>
-          <p className="text-white/40 max-w-md mx-auto">Notre équipe est disponible pour répondre à toutes vos questions.</p>
+          <p className="text-white/55 max-w-md mx-auto">Notre équipe est disponible pour répondre à toutes vos questions.</p>
         </div>
 
         {/* Status */}
@@ -80,10 +80,10 @@ export default function SupportPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-5">
               <MessageCircle className="w-5 h-5 text-indigo-400" />
             </div>
-            <h3 className="text-base font-bold text-white mb-1.5">WhatsApp</h3>
-            <p className="text-sm text-white/40 mb-5 leading-relaxed">Pour toutes vos demandes, incidents ou questions techniques. Réponse sous 24h ouvrées.</p>
+            <h2 className="text-base font-bold text-white mb-1.5">WhatsApp</h2>
+            <p className="text-sm text-white/55 mb-5 leading-relaxed">Pour toutes vos demandes, incidents ou questions techniques. Réponse sous 24h ouvrées.</p>
             <div className="flex items-center gap-3 p-3 bg-white/4 rounded-xl mb-4">
-              <div className="flex items-center gap-1.5 text-xs text-white/30">
+              <div className="flex items-center gap-1.5 text-xs text-white/55">
                 <Clock className="w-3.5 h-3.5" />
                 Délai de réponse : &lt; 24h ouvrées
               </div>
@@ -100,16 +100,16 @@ export default function SupportPage() {
             <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center mb-5">
               <MessageSquare className="w-5 h-5 text-violet-400" />
             </div>
-            <h3 className="text-base font-bold text-white mb-1.5">Communauté</h3>
-            <p className="text-sm text-white/40 mb-5 leading-relaxed">Rejoignez la communauté Portflow pour échanger des astuces, signaler des bugs et suivre les nouveautés.</p>
+            <h2 className="text-base font-bold text-white mb-1.5">Communauté</h2>
+            <p className="text-sm text-white/55 mb-5 leading-relaxed">Rejoignez la communauté Portflow pour échanger des astuces, signaler des bugs et suivre les nouveautés.</p>
             <div className="flex items-center gap-3 p-3 bg-white/4 rounded-xl mb-4">
-              <div className="flex items-center gap-1.5 text-xs text-white/30">
+              <div className="flex items-center gap-1.5 text-xs text-white/55">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                 Bientôt disponible
               </div>
             </div>
             <button disabled
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/8 text-white/30 text-sm font-semibold w-full justify-center cursor-not-allowed">
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/8 text-white/55 text-sm font-semibold w-full justify-center cursor-not-allowed">
               Discord — Bientôt
             </button>
           </div>
@@ -127,7 +127,7 @@ export default function SupportPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-sm font-bold text-white mb-1">{r.title}</h3>
-                  <p className="text-sm text-white/40 leading-relaxed mb-3">{r.desc}</p>
+                  <p className="text-sm text-white/55 leading-relaxed mb-3">{r.desc}</p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 group-hover:gap-2 transition-all">
                     {r.cta} <ChevronRight className="w-3.5 h-3.5" />
                   </span>
@@ -148,7 +148,7 @@ export default function SupportPage() {
                   <ChevronRight className="w-4 h-4 text-white/30 group-open:rotate-90 transition-transform shrink-0 ml-4" />
                 </summary>
                 <div className="px-5 pb-5">
-                  <p className="text-sm text-white/40 leading-relaxed border-t border-white/5 pt-4">{item.a}</p>
+                  <p className="text-sm text-white/55 leading-relaxed border-t border-white/5 pt-4">{item.a}</p>
                 </div>
               </details>
             ))}
@@ -158,14 +158,14 @@ export default function SupportPage() {
 
       <footer className="border-t border-white/6 py-8 mt-16">
         <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Portflow</p>
           <div className="flex gap-6">
             {[
               { label: "Confidentialité", href: "/confidentialite" },
               { label: "CGU", href: "/cgu" },
               { label: "Mentions légales", href: "/mentions-legales" },
             ].map(l => (
-              <Link key={l.label} href={l.href} className="text-xs text-white/25 hover:text-white/60 transition-colors">{l.label}</Link>
+              <Link key={l.label} href={l.href} className="text-xs text-white/55 hover:text-white/80 transition-colors">{l.label}</Link>
             ))}
           </div>
         </div>

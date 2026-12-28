@@ -64,13 +64,13 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
     <div className="space-y-3">
       {/* Label + mode toggle */}
       <div className="flex items-center justify-between">
-        <span className="text-xs text-white/40 font-medium">{label}</span>
+        <span className="text-xs text-white/55 font-medium">{label}</span>
         <div className="flex items-center bg-white/5 rounded-lg p-0.5">
           <button
             type="button"
             onClick={() => setMode("upload")}
             className={cn("flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all",
-              mode === "upload" ? "bg-white/10 text-white" : "text-white/30 hover:text-white/60"
+              mode === "upload" ? "bg-white/10 text-white" : "text-white/55 hover:text-white/80"
             )}>
             <Upload className="w-3 h-3" />
             Upload
@@ -79,7 +79,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
             type="button"
             onClick={() => setMode("url")}
             className={cn("flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all",
-              mode === "url" ? "bg-white/10 text-white" : "text-white/30 hover:text-white/60"
+              mode === "url" ? "bg-white/10 text-white" : "text-white/55 hover:text-white/80"
             )}>
             <Link className="w-3 h-3" />
             URL
@@ -97,7 +97,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
           <button
             type="button"
             onClick={handleRemove}
-            className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500/80"
+            className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity hover:bg-red-500/80"
            aria-label="Retirer">
             <X className="w-3 h-3 text-white" />
           </button>
@@ -120,7 +120,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
               ? "border-white/10 bg-white/3 cursor-not-allowed"
               : "border-white/10 hover:border-indigo-500/50 hover:bg-indigo-500/5 bg-white/3"
           )}>
-          <input {...getInputProps()} />
+          <input {...getInputProps({ "aria-label": "Choisir une image" })} />
           <div className="h-full flex flex-col items-center justify-center gap-2 p-4">
             {isUploading ? (
               <>
@@ -132,7 +132,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
                       style={{ width: `${progress}%` }}
                     />
                   </div>
-                  <p className="text-xs text-white/30 text-center mt-1">{progress}%</p>
+                  <p className="text-xs text-white/55 text-center mt-1">{progress}%</p>
                 </div>
               </>
             ) : (
@@ -141,13 +141,13 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
                   "w-10 h-10 rounded-xl flex items-center justify-center transition-colors",
                   isDragActive ? "bg-indigo-500/20" : "bg-white/5"
                 )}>
-                  <ImageIcon className={cn("w-5 h-5", isDragActive ? "text-indigo-400" : "text-white/20")} />
+                  <ImageIcon className={cn("w-5 h-5", isDragActive ? "text-indigo-400" : "text-white/55")} />
                 </div>
                 <div className="text-center">
-                  <p className="text-xs font-medium text-white/40">
+                  <p className="text-xs font-medium text-white/55">
                     {isDragActive ? "Déposez ici" : "Glissez une image ou cliquez"}
                   </p>
-                  <p className="text-[10px] text-white/20 mt-0.5">
+                  <p className="text-[10px] text-white/55 mt-0.5">
                     JPG, PNG, WebP — max {endpoint === "avatar" ? "4" : "8"} MB
                   </p>
                 </div>
@@ -165,7 +165,7 @@ export function ImageUpload({ value, onChange, endpoint, label = "Image", aspect
             value={urlInput}
             onChange={e => setUrlInput(e.target.value)}
             placeholder="https://exemple.com/image.jpg"
-            className="flex-1 bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors"
+            className="flex-1 bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-indigo-500/50 transition-colors"
           />
           <button
             type="button"

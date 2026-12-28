@@ -14,7 +14,7 @@ export default async function DesignPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-white">Design & Template</h1>
-        <p className="text-white/40 text-sm mt-1">Personnalisez l&apos;apparence de votre portfolio</p>
+        <p className="text-white/55 text-sm mt-1">Personnalisez l&apos;apparence de votre portfolio</p>
       </div>
       <DesignClient
         portfolio={data.portfolio}

@@ -9,7 +9,7 @@ export default function CGUPage() {
       <div className="mb-12">
         <p className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Portflow</p>
         <h1 className="text-3xl font-black text-white mb-3">Conditions Générales d&apos;Utilisation</h1>
-        <p className="text-white/40 text-sm">Dernière mise à jour : 12 mars 2026</p>
+        <p className="text-white/55 text-sm">Dernière mise à jour : 12 mars 2026</p>
       </div>
 
       <Section title="1. Objet">
@@ -63,7 +63,7 @@ export default function CGUPage() {
       </Section>
 
       <Section title="10. Contact">
-        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
+        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )
@@ -73,7 +73,7 @@ function Section({ title, children }: { readonly title: string; readonly childre
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-4 pb-2 border-b border-white/6">{title}</h2>
-      <div className="space-y-3 text-white/50 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
+      <div className="space-y-3 text-white/55 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
         {children}
       </div>
     </section>

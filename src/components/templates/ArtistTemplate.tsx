@@ -58,7 +58,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="mb-16"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Portfolio</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Portfolio</p>
               <h2
                 className={cn(cormorant.className, "text-5xl md:text-6xl font-semibold italic leading-tight")}
               >
@@ -112,14 +112,14 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                           )}
                         </div>
                         {p.description && (
-                          <p className="text-sm text-white/40 leading-relaxed line-clamp-2 mb-3">{p.description}</p>
+                          <p className="text-sm text-white/55 leading-relaxed line-clamp-2 mb-3">{p.description}</p>
                         )}
                         {p.technologies.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
                             {p.technologies.map((t) => (
                               <span
                                 key={t}
-                                className="text-[11px] px-2.5 py-1 rounded-full bg-white/6 text-white/50 border border-white/6"
+                                className="text-[11px] px-2.5 py-1 rounded-full bg-white/6 text-white/55 border border-white/6"
                               >
                                 {t}
                               </span>
@@ -173,9 +173,9 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                           {/* Always-on subtle vignette */}
                           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
                           {/* Hover overlay */}
-                          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+                          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-400" />
                           {/* Content slides up */}
-                          <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-400">
+                          <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 [@media(hover:none)]:translate-y-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all duration-400">
                             <h3 className={cn(cormorant.className, "text-xl font-semibold text-white mb-2 leading-tight")}>
                               {first.title}
                             </h3>
@@ -193,7 +193,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                               ))}
                               {first.link && (
                                 <a
-                                  href={first.link}
+                                  href={first.link} aria-label={`Voir le projet ${first.title}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
@@ -237,8 +237,8 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                             />
                           )}
                           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-                          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-                          <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-400">
+                          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-400" />
+                          <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 [@media(hover:none)]:translate-y-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all duration-400">
                             <h3 className={cn(cormorant.className, "text-xl font-semibold text-white mb-2 leading-tight")}>
                               {second.title}
                             </h3>
@@ -256,7 +256,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                               ))}
                               {second.link && (
                                 <a
-                                  href={second.link}
+                                  href={second.link} aria-label={`Voir le projet ${second.title}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
@@ -289,7 +289,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-14"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Savoir-faire</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Savoir-faire</p>
               <h2 className={cn(cormorant.className, "text-5xl md:text-6xl font-semibold italic leading-tight")}>
                 {sectionTitle("skills")}
               </h2>
@@ -309,7 +309,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                     <div className="flex justify-between items-baseline mb-2">
                       <span className="text-white/70 text-sm font-medium tracking-wide">{s.name}</span>
                       {s.level != null && (
-                        <span className="text-[11px] text-white/25 font-light tabular-nums">{s.level}%</span>
+                        <span className="text-[11px] text-white/55 font-light tabular-nums">{s.level}%</span>
                       )}
                     </div>
                     {s.level != null && (
@@ -360,7 +360,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                       visible: { opacity: 1, scale: 1, y: 0 },
                     }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="px-5 py-2.5 rounded-full border border-white/10 text-white/50 hover:text-white hover:border-white/30 text-sm font-medium transition-colors cursor-default"
+                    className="px-5 py-2.5 rounded-full border border-white/10 text-white/55 hover:text-white hover:border-white/30 text-sm font-medium transition-colors cursor-default"
                   >
                     {s.name}
                   </motion.div>
@@ -381,7 +381,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-14"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Parcours</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Parcours</p>
               <h2 className={cn(cormorant.className, "text-5xl md:text-6xl font-semibold italic leading-tight")}>
                 {sectionTitle("experience")}
               </h2>
@@ -403,14 +403,14 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                     <h3 className="text-white font-semibold text-base leading-snug mb-1">{e.role}</h3>
                     <p className="text-sm font-semibold mb-2" style={{ color: primary }}>{e.company}</p>
                     {e.description && (
-                      <p className="text-sm text-white/35 leading-relaxed">{e.description}</p>
+                      <p className="text-sm text-white/55 leading-relaxed">{e.description}</p>
                     )}
                   </div>
                   {/* Date range right */}
                   <div className="shrink-0 md:text-right">
-                    <span className="text-sm font-light text-white/30 tabular-nums whitespace-nowrap">
+                    <span className="text-sm font-light text-white/55 tabular-nums whitespace-nowrap">
                       {e.startDate}
-                      <span className="mx-1.5 text-white/15">—</span>
+                      <span className="mx-1.5 text-white/55">—</span>
                       {e.endDate ?? "Présent"}
                     </span>
                   </div>
@@ -431,7 +431,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-14"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Académique</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Académique</p>
               <h2 className={cn(cormorant.className, "text-5xl md:text-6xl font-semibold italic leading-tight")}>
                 {sectionTitle("education")}
               </h2>
@@ -454,13 +454,13 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                     </h3>
                     <p className="text-sm font-semibold mb-2" style={{ color: primary }}>{e.school}</p>
                     {e.description && (
-                      <p className="text-sm text-white/35 leading-relaxed">{e.description}</p>
+                      <p className="text-sm text-white/55 leading-relaxed">{e.description}</p>
                     )}
                   </div>
                   <div className="shrink-0 md:text-right">
-                    <span className="text-sm font-light text-white/30 tabular-nums whitespace-nowrap">
+                    <span className="text-sm font-light text-white/55 tabular-nums whitespace-nowrap">
                       {e.startDate}
-                      <span className="mx-1.5 text-white/15">—</span>
+                      <span className="mx-1.5 text-white/55">—</span>
                       {e.endDate ?? "Présent"}
                     </span>
                   </div>
@@ -481,7 +481,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-14"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Offres</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Offres</p>
               <h2 className={cn(cormorant.className, "text-5xl md:text-6xl font-semibold italic leading-tight")}>
                 {sectionTitle("services")}
               </h2>
@@ -521,7 +521,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                     )}
                   </div>
                   {s.description && (
-                    <p className="text-sm text-white/40 leading-relaxed">{s.description}</p>
+                    <p className="text-sm text-white/55 leading-relaxed">{s.description}</p>
                   )}
                 </motion.div>
               ))}
@@ -540,17 +540,17 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="mb-14"
             >
-              <p className="text-xs text-white/25 tracking-[0.35em] uppercase mb-4 font-medium">Contact</p>
+              <p className="text-xs text-white/55 tracking-[0.35em] uppercase mb-4 font-medium">Contact</p>
               <h2 className={cn(cormorant.className, "text-5xl md:text-6xl lg:text-7xl font-semibold italic leading-tight max-w-2xl")}>
                 Travaillons ensemble
               </h2>
               <div className="mt-4 w-12 h-px" style={{ backgroundColor: primary }} />
               {user.email && (
-                <p className="mt-6 text-white/35 text-sm max-w-md leading-relaxed">
+                <p className="mt-6 text-white/55 text-sm max-w-md leading-relaxed">
                   Envoyez-moi un message directement ou écrivez à{" "}
                   <a
                     href={`mailto:${user.email}`}
-                    className="font-medium transition-colors hover:text-white/70"
+                    className="font-medium transition-colors hover:text-white/80"
                     style={{ color: primary }}
                   >
                     {user.email}
@@ -650,17 +650,17 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.6, ease: "easeOut" }}
-            className="text-[11px] font-medium uppercase tracking-[0.4em] text-white/40 mb-7"
+            className="text-[11px] font-medium uppercase tracking-[0.4em] text-white/55 mb-7"
             style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
           >
             {user.profession}
           </motion.p>
 
           {/* Name — word-by-word slide-up animation */}
-          <div className="mb-7">
+          <h1 className="mb-7">
             {(user.name ?? "").split(" ").map((word, i) => (
-              <div key={i} className="overflow-hidden">
-                <motion.div
+              <span key={i} className="block overflow-hidden">
+                <motion.span className="block"
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
                   transition={{
@@ -672,10 +672,10 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
                   <span className="block text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.88] tracking-tight">
                     {word}
                   </span>
-                </motion.div>
-              </div>
+                </motion.span>
+              </span>
             ))}
-          </div>
+          </h1>
 
           {/* Bio */}
           {user.bio && (
@@ -683,7 +683,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.85, duration: 0.65, ease: "easeOut" }}
-              className="text-white/45 text-xl md:text-2xl max-w-md leading-relaxed font-light italic"
+              className="text-white/55 text-xl md:text-2xl max-w-md leading-relaxed font-light italic"
             >
               {user.bio}
             </motion.p>
@@ -704,7 +704,7 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
             style={{ background: `linear-gradient(to bottom, transparent, rgba(255,255,255,0.25))` }}
           />
           <span
-            className="text-[9px] text-white/20 tracking-[0.35em] uppercase"
+            className="text-[9px] text-white/55 tracking-[0.35em] uppercase"
             style={{ writingMode: "vertical-lr" }}
           >
             Scroll
@@ -718,11 +718,11 @@ export function ArtistTemplate({ user, portfolio, projects, skills, experiences,
       {/* ── Footer ── */}
       <footer className="py-10 border-t border-white/6">
         <p
-          className="text-center text-white/15 text-sm tracking-widest uppercase"
+          className="text-center text-white/55 text-sm tracking-widest uppercase"
         >
           {user.name}
-          <span className="mx-2 text-white/10">·</span>
-          <Link href="/" className="hover:text-white/30 transition-colors">
+          <span className="mx-2 text-white/55">·</span>
+          <Link href="/" className="hover:text-white/80 transition-colors">
             Portflow
           </Link>
         </p>

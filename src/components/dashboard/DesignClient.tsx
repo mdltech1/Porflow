@@ -95,7 +95,7 @@ function SortableSectionRow({
       "flex items-center gap-3 p-3.5 rounded-xl border transition-all",
       visible ? "bg-white/4 border-white/8" : "bg-white/2 border-white/4 opacity-60"
     )}>
-      <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/50 transition-colors shrink-0" {...attributes} {...listeners} aria-label="Réordonner">
+      <button className="touch-none cursor-grab active:cursor-grabbing text-white/55 hover:text-white/80 transition-colors shrink-0" {...attributes} {...listeners} aria-label="Réordonner">
         <GripVertical className="w-4 h-4" />
       </button>
       <div className="flex-1 min-w-0">
@@ -103,14 +103,14 @@ function SortableSectionRow({
           value={customTitle}
           onChange={(e) => onTitleChange(id, e.target.value)}
           placeholder={meta.label}
-          className="bg-transparent border-0 border-b border-white/8 rounded-none px-0 h-auto py-0.5 text-sm font-semibold text-white/80 placeholder:text-white/40 focus-visible:ring-0 focus-visible:border-indigo-500/60 transition-colors"
+          className="bg-transparent border-0 border-b border-white/8 rounded-none px-0 h-auto py-0.5 text-sm font-semibold text-white/80 placeholder:text-white/50 focus-visible:ring-0 focus-visible:border-indigo-500/60 transition-colors"
         />
-        <p className="text-xs text-white/25 mt-0.5">{meta.desc}</p>
+        <p className="text-xs text-white/55 mt-0.5">{meta.desc}</p>
       </div>
       <Switch
         checked={visible}
         onCheckedChange={() => onToggle(id)}
-        className="data-[state=checked]:bg-indigo-600 shrink-0"
+        className="data-checked:bg-indigo-600 shrink-0"
       />
     </div>
   )
@@ -208,7 +208,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
   return (
     <div className="space-y-5">
       <Tabs defaultValue="template">
-        <TabsList className="bg-white/5 border border-white/8 p-1 rounded-xl flex-wrap h-auto gap-1">
+        <TabsList className="bg-white/5 border border-white/8 p-1 rounded-xl flex-wrap w-full sm:w-fit group-data-horizontal/tabs:h-auto gap-1">
           {[
             { id: "template", label: "Template" },
             { id: "theme",    label: "Thème & Police" },
@@ -216,7 +216,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
             { id: "sections", label: "Sections" },
           ].map((tab) => (
             <TabsTrigger key={tab.id} value={tab.id}
-              className="rounded-lg data-[state=active]:bg-white/10 data-[state=active]:text-white text-white/40 text-sm">
+              className="rounded-lg py-1.5 data-active:bg-white/10 data-active:text-white text-white/55 text-sm">
               {tab.label}
             </TabsTrigger>
           ))}
@@ -238,7 +238,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                   <span className="text-2xl">{t.emoji}</span>
                   <div>
                     <p className="text-xs font-semibold text-white/80">{t.name}</p>
-                    <p className="text-[10px] text-white/30 mt-0.5">{t.desc}</p>
+                    <p className="text-[10px] text-white/55 mt-0.5">{t.desc}</p>
                   </div>
                   {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-indigo-400" />}
                 </button>
@@ -250,10 +250,10 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
         {/* ── Thème & Police ── */}
         <TabsContent value="theme" className="mt-4 space-y-5">
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-4">
-            <p className="text-sm font-semibold text-white/50">Couleur principale</p>
+            <p className="text-sm font-semibold text-white/55">Couleur principale</p>
             <div className="flex flex-wrap gap-2.5">
               {PRESET_COLORS.map((c) => (
-                <button key={c} onClick={() => setThemeColor(c)}
+                <button key={c} type="button" aria-label={`Couleur ${c}`} aria-pressed={themeColor === c} onClick={() => setThemeColor(c)}
                   className={cn("w-8 h-8 rounded-full border-2 transition-all hover:scale-110", themeColor === c ? "border-white scale-110" : "border-transparent")}
                   style={{ backgroundColor: c }} />
               ))}
@@ -266,28 +266,28 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           </div>
 
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
-            <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/50">Police</p></div>
+            <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/55">Police</p></div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {FONTS.map((f) => (
                 <button key={f.id} onClick={() => setFont(f.id)}
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
                     font === f.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
                   <p className="text-2xl font-bold text-white/60">{f.preview}</p>
-                  <p className="text-xs text-white/40 mt-1">{f.name}</p>
+                  <p className="text-xs text-white/55 mt-1">{f.name}</p>
                 </button>
               ))}
             </div>
           </div>
 
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
-            <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/50">Taille du texte</p></div>
+            <div className="flex items-center gap-2 mb-1"><Type className="w-4 h-4 text-white/30" /><p className="text-sm font-semibold text-white/55">Taille du texte</p></div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([{ id: "sm", label: "Compact", preview: "aA" }, { id: "md", label: "Normal", preview: "aA" }, { id: "lg", label: "Large", preview: "aA" }] as const).map((s) => (
                 <button key={s.id} onClick={() => setD("fontSize", s.id)}
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
                     design.fontSize === s.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
                   <p className={cn("font-bold text-white/60 mb-1", s.id === "sm" ? "text-base" : s.id === "md" ? "text-xl" : "text-2xl")}>{s.preview}</p>
-                  <p className="text-xs text-white/40">{s.label}</p>
+                  <p className="text-xs text-white/55">{s.label}</p>
                 </button>
               ))}
             </div>
@@ -301,7 +301,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <AlignLeft className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Alignement du texte</p>
+              <p className="text-sm font-semibold text-white/55">Alignement du texte</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -312,13 +312,13 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                 <button key={id} onClick={() => setD("textAlign", id)}
                   className={cn("flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all",
                     design.textAlign === id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
-                  <Icon className={cn("w-5 h-5", design.textAlign === id ? "text-indigo-400" : "text-white/30")} />
+                  <Icon className={cn("w-5 h-5", design.textAlign === id ? "text-indigo-400" : "text-white/55")} />
                   <div className={cn("w-full flex flex-col gap-1", demo)}>
                     <div className="h-1 bg-white/25 rounded-full w-10" />
                     <div className="h-1 bg-white/15 rounded-full w-7" />
                     <div className="h-1 bg-white/10 rounded-full w-8" />
                   </div>
-                  <p className="text-xs text-white/50">{label}</p>
+                  <p className="text-xs text-white/55">{label}</p>
                 </button>
               ))}
             </div>
@@ -328,7 +328,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <Maximize2 className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Espacement des sections</p>
+              <p className="text-sm font-semibold text-white/55">Espacement des sections</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -342,7 +342,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                   <div className="flex flex-col items-center gap-0.5 mb-2">
                     {s.bars.map((h, i) => <div key={i} className="w-8 bg-white/20 rounded-full" style={{ height: h * 2 }} />)}
                   </div>
-                  <p className="text-xs text-white/50">{s.label}</p>
+                  <p className="text-xs text-white/55">{s.label}</p>
                 </button>
               ))}
             </div>
@@ -352,7 +352,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <Square className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Style des coins</p>
+              <p className="text-sm font-semibold text-white/55">Style des coins</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -366,7 +366,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                   <div className="flex justify-center mb-2">
                     <div className="w-10 h-6 border-2 border-white/30" style={{ borderRadius: r.radius }} />
                   </div>
-                  <p className="text-xs text-white/50">{r.label}</p>
+                  <p className="text-xs text-white/55">{r.label}</p>
                 </button>
               ))}
             </div>
@@ -376,7 +376,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <LayoutGrid className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Disposition des projets</p>
+              <p className="text-sm font-semibold text-white/55">Disposition des projets</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -391,7 +391,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
                     design.projectsLayout === l.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
                   <div className="mb-2">{l.preview}</div>
-                  <p className="text-xs text-white/50">{l.label}</p>
+                  <p className="text-xs text-white/55">{l.label}</p>
                 </button>
               ))}
             </div>
@@ -401,7 +401,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <Tag className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Affichage des compétences</p>
+              <p className="text-sm font-semibold text-white/55">Affichage des compétences</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -422,7 +422,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                   className={cn("p-4 rounded-xl border-2 text-center transition-all",
                     design.skillsDisplay === s.id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
                   <div className="mb-2 h-8 flex items-center justify-center">{s.preview}</div>
-                  <p className="text-xs text-white/50">{s.label}</p>
+                  <p className="text-xs text-white/55">{s.label}</p>
                 </button>
               ))}
             </div>
@@ -432,7 +432,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <Zap className="w-4 h-4 text-white/30" />
-              <p className="text-sm font-semibold text-white/50">Animations</p>
+              <p className="text-sm font-semibold text-white/55">Animations</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {([
@@ -443,10 +443,10 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                 <button key={id} onClick={() => setD("animSpeed", id)}
                   className={cn("flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all",
                     design.animSpeed === id ? "border-indigo-500 bg-indigo-500/10" : "border-white/8 bg-white/3 hover:border-white/20")}>
-                  <Icon className={cn("w-5 h-5", design.animSpeed === id ? "text-indigo-400" : "text-white/25")} />
+                  <Icon className={cn("w-5 h-5", design.animSpeed === id ? "text-indigo-400" : "text-white/55")} />
                   <div>
                     <p className="text-xs font-semibold text-white/60">{label}</p>
-                    <p className="text-[10px] text-white/25">{desc}</p>
+                    <p className="text-[10px] text-white/55">{desc}</p>
                   </div>
                 </button>
               ))}
@@ -462,10 +462,10 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white/70">Séparateurs de sections</p>
-                  <p className="text-xs text-white/25 mt-0.5">Lignes entre les sections</p>
+                  <p className="text-xs text-white/55 mt-0.5">Lignes entre les sections</p>
                 </div>
               </div>
-              <Switch checked={design.showDividers} onCheckedChange={v => setD("showDividers", v)} className="data-[state=checked]:bg-indigo-600" />
+              <Switch checked={design.showDividers} onCheckedChange={v => setD("showDividers", v)} className="data-checked:bg-indigo-600" />
             </div>
           </div>
         </TabsContent>
@@ -475,9 +475,9 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
           <div className="bg-white/3 border border-white/6 rounded-2xl p-5">
             <div className="flex items-center justify-between mb-1">
               <p className="text-sm font-semibold text-white/70">Sections actives</p>
-              <p className="text-xs text-white/30">Glissez pour réorganiser</p>
+              <p className="text-xs text-white/55">Glissez pour réorganiser</p>
             </div>
-            <p className="text-xs text-white/30 mb-4">Renommez chaque section en cliquant sur son titre</p>
+            <p className="text-xs text-white/55 mb-4">Renommez chaque section en cliquant sur son titre</p>
 
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={sections.order} strategy={verticalListSortingStrategy}>
@@ -492,15 +492,15 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
 
           {inactiveSections.length > 0 && (
             <div className="bg-white/2 border border-white/5 rounded-2xl p-5">
-              <p className="text-sm font-semibold text-white/40 mb-4">Sections disponibles</p>
+              <p className="text-sm font-semibold text-white/55 mb-4">Sections disponibles</p>
               <div className="space-y-2">
                 {inactiveSections.map((id) => {
                   const meta = SECTION_META[id]
                   return (
                     <div key={id} className="flex items-center justify-between p-3.5 rounded-xl border border-white/5 bg-white/2">
                       <div>
-                        <p className="text-sm font-semibold text-white/40">{meta.label}</p>
-                        <p className="text-xs text-white/20">{meta.desc}</p>
+                        <p className="text-sm font-semibold text-white/55">{meta.label}</p>
+                        <p className="text-xs text-white/55">{meta.desc}</p>
                       </div>
                       <button onClick={() => addSection(id)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10 text-xs font-semibold transition-all">
@@ -516,7 +516,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
       </Tabs>
 
       {/* Actions */}
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <button onClick={() => setShowPreview(!showPreview)}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 text-sm font-medium transition-all">
           {showPreview ? <X className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -535,7 +535,7 @@ export function DesignClient({ portfolio, user, projects, skills, experiences, e
             <div className="w-3 h-3 rounded-full bg-red-500/60" />
             <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
             <div className="w-3 h-3 rounded-full bg-green-500/60" />
-            <span className="ml-2 text-xs text-white/30 font-mono">{SITE_HOST}/{portfolio.username}</span>
+            <span className="ml-2 text-xs text-white/55 font-mono">{SITE_HOST}/{portfolio.username}</span>
           </div>
           <div className="overflow-auto max-h-[600px]" style={{ transform: "scale(0.75)", transformOrigin: "top left", width: "133%", height: "133%" }}>
             <PortfolioTemplate data={previewData} />

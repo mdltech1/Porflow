@@ -45,8 +45,8 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
         <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-4">
           <Inbox className="w-6 h-6 text-white/20" />
         </div>
-        <p className="text-white/40 text-sm">Aucun message pour l&apos;instant.</p>
-        <p className="text-white/20 text-xs mt-1">Les messages envoyés via votre portfolio apparaîtront ici.</p>
+        <p className="text-white/55 text-sm">Aucun message pour l&apos;instant.</p>
+        <p className="text-white/55 text-xs mt-1">Les messages envoyés via votre portfolio apparaîtront ici.</p>
       </div>
     )
   }
@@ -89,10 +89,10 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
                   {!msg.isRead && (
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
                   )}
-                  <span className="text-xs text-white/25 truncate">{msg.senderEmail}</span>
+                  <span className="text-xs text-white/55 truncate">{msg.senderEmail}</span>
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="flex items-center gap-1 text-xs text-white/20">
+                  <span className="flex items-center gap-1 text-xs text-white/55">
                     <Clock className="w-3 h-3" />
                     {formatDate(msg.createdAt, "d MMM yyyy")}
                   </span>
@@ -121,12 +121,12 @@ export function MessagesClient({ initialMessages }: { initialMessages: ContactMe
                   <button
                     onClick={() => handleDelete(msg.id)}
                     disabled={deleting === msg.id}
-                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-white/8 text-white/30 hover:text-red-400 hover:border-red-500/30 text-xs transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-white/8 text-white/55 hover:text-red-400 hover:border-red-500/30 text-xs transition-colors disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Supprimer
                   </button>
-                  <span className="sm:hidden ml-auto text-xs text-white/20">
+                  <span className="sm:hidden ml-auto text-xs text-white/55">
                     {formatDate(msg.createdAt, "d MMM yyyy à HH:mm")}
                   </span>
                 </div>

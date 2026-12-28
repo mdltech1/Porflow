@@ -21,7 +21,7 @@ function StatCard({ value, label, icon: Icon, primary }: { value: string; label:
     <div className="flex-1 min-w-[120px] p-6 rounded-2xl border border-white/8 bg-white/3">
       <div className="flex items-center gap-2 mb-3">
         <Icon className="w-4 h-4" style={{ color: primary }} />
-        <span className="text-xs font-medium text-white/30 uppercase tracking-widest">{label}</span>
+        <span className="text-xs font-medium text-white/55 uppercase tracking-widest">{label}</span>
       </div>
       <p className="text-4xl font-bold text-white tabular-nums">{value}</p>
     </div>
@@ -71,24 +71,24 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <motion.div {...fade(0.05)} className="flex items-center gap-2.5 mb-10">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/3">
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium text-white/50">Disponible · Open to opportunities</span>
+            <span className="text-xs font-medium text-white/55">Disponible · Open to opportunities</span>
           </div>
         </motion.div>
 
         {/* Name */}
         <motion.div {...fade(0.1)} className="mb-4">
-          <h1 className="text-[72px] md:text-[96px] font-bold text-white leading-[0.95] tracking-tight">
+          <h1 className="text-5xl min-[375px]:text-6xl sm:text-[72px] md:text-[96px] break-words font-bold text-white leading-[0.95] tracking-tight">
             {user.name}
           </h1>
         </motion.div>
 
         {/* Tagline */}
-        <motion.p {...fade(0.15)} className="text-2xl md:text-3xl font-light text-white/30 mb-6">
+        <motion.p {...fade(0.15)} className="text-2xl md:text-3xl font-light text-white/55 mb-6">
           {user.profession ?? "Builder · Founder · Creator"}
         </motion.p>
 
         {user.bio && (
-          <motion.p {...fade(0.2)} className="text-lg text-white/50 leading-relaxed max-w-2xl mb-14">
+          <motion.p {...fade(0.2)} className="text-lg text-white/55 leading-relaxed max-w-2xl mb-14">
             {user.bio}
           </motion.p>
         )}
@@ -113,12 +113,12 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
           <div className="max-w-7xl mx-auto px-6">
             <motion.div {...fade()} className="flex items-end justify-between mb-14">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
+                <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/55">
                   {sections.titles?.projects || "Ventures"}
                 </p>
                 <h2 className="text-4xl font-bold text-white">Ce que j&apos;ai construit</h2>
               </div>
-              <span className="text-sm font-medium text-white/20 tabular-nums">{String(projects.length).padStart(2, "0")} projets</span>
+              <span className="text-sm font-medium text-white/55 tabular-nums">{String(projects.length).padStart(2, "0")} projets</span>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -134,7 +134,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
                   <div className="p-7">
                     <div className="flex items-start justify-between gap-4 mb-3">
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-bold tabular-nums text-white/15">
+                        <span className="text-xs font-bold tabular-nums text-white/55">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <h3 className="font-bold text-white text-lg">{p.title}</h3>
@@ -145,20 +145,20 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
                           Actif
                         </span>
                         {p.link && (
-                          <a href={p.link} target="_blank" rel="noopener noreferrer"
-                            className="w-8 h-8 rounded-lg bg-white/6 flex items-center justify-center hover:bg-white/12 transition-colors text-white/40 hover:text-white">
+                          <a href={p.link} aria-label={`Voir le projet ${p.title}`} target="_blank" rel="noopener noreferrer"
+                            className="w-8 h-8 rounded-lg bg-white/6 flex items-center justify-center hover:bg-white/12 transition-colors text-white/55 hover:text-white">
                             <ArrowUpRight className="w-4 h-4" />
                           </a>
                         )}
                       </div>
                     </div>
                     {p.description && (
-                      <p className="text-white/40 text-sm leading-relaxed mb-4">{p.description}</p>
+                      <p className="text-white/55 text-sm leading-relaxed mb-4">{p.description}</p>
                     )}
                     {p.technologies.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {p.technologies.map((t) => (
-                          <span key={t} className="px-2.5 py-1 rounded-md border border-white/8 text-white/40 text-xs font-medium">{t}</span>
+                          <span key={t} className="px-2.5 py-1 rounded-md border border-white/8 text-white/55 text-xs font-medium">{t}</span>
                         ))}
                       </div>
                     )}
@@ -175,7 +175,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <section className="relative z-10 border-t border-white/6 py-24">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div {...fade()} className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/55">
                 {sections.titles?.services || "Services"}
               </p>
               <h2 className="text-4xl font-bold text-white">Ce que je propose</h2>
@@ -185,7 +185,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
                 <motion.div key={s.id} {...fade(idx * 0.07)}
                   className="p-7 rounded-2xl border border-white/8 bg-white/3 hover:bg-white/5 hover:border-white/14 transition-all duration-300">
                   <h3 className="font-bold text-white text-lg mb-3">{s.title}</h3>
-                  {s.description && <p className="text-white/40 text-sm leading-relaxed mb-6">{s.description}</p>}
+                  {s.description && <p className="text-white/55 text-sm leading-relaxed mb-6">{s.description}</p>}
                   {s.price && (
                     <p className="text-2xl font-bold" style={{ color: primary }}>{s.price}</p>
                   )}
@@ -201,7 +201,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <section className="relative z-10 border-t border-white/6 py-24">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div {...fade()} className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/55">
                 {sections.titles?.skills || "Expertise"}
               </p>
               <h2 className="text-4xl font-bold text-white">Domaines de maîtrise</h2>
@@ -226,7 +226,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <section className="relative z-10 border-t border-white/6 py-24">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div {...fade()} className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/55">
                 {sections.titles?.experience || "Expérience"}
               </p>
               <h2 className="text-4xl font-bold text-white">Parcours</h2>
@@ -235,13 +235,13 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
               {experiences.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-12 py-8 border-b border-white/6 last:border-0">
-                  <p className="text-sm text-white/20 font-medium tabular-nums pt-0.5">
+                  <p className="text-sm text-white/55 font-medium tabular-nums pt-0.5">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className="font-bold text-white text-lg mb-1">{e.role}</h3>
                     <p className="font-semibold text-sm mb-3" style={{ color: primary }}>{e.company}</p>
-                    {e.description && <p className="text-white/40 text-sm leading-relaxed">{e.description}</p>}
+                    {e.description && <p className="text-white/55 text-sm leading-relaxed">{e.description}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -255,7 +255,7 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <section className="relative z-10 border-t border-white/6 py-24">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div {...fade()} className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/20">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-white/55">
                 {sections.titles?.education || "Formation"}
               </p>
               <h2 className="text-4xl font-bold text-white">Formation</h2>
@@ -264,13 +264,13 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
               {education.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-12 py-8 border-b border-white/6 last:border-0">
-                  <p className="text-sm text-white/20 font-medium tabular-nums pt-0.5">
+                  <p className="text-sm text-white/55 font-medium tabular-nums pt-0.5">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className="font-bold text-white text-lg mb-1">{e.degree}</h3>
                     <p className="font-semibold text-sm mb-1" style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className="text-white/30 text-sm">{e.field}</p>}
+                    {e.field && <p className="text-white/55 text-sm">{e.field}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -284,11 +284,11 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
         <section className="relative z-10 border-t border-white/6 py-24">
           <div className="max-w-3xl mx-auto px-6">
             <motion.div {...fade()}>
-              <h2 className="text-[50px] md:text-[65px] font-bold text-white leading-[0.95] tracking-tight mb-4">
+              <h2 className="text-4xl sm:text-[50px] md:text-[65px] font-bold text-white leading-[0.95] tracking-tight mb-4">
                 Construisons<br />
                 <span style={{ color: primary }}>ensemble.</span>
               </h2>
-              <p className="text-lg text-white/30 mb-10 leading-relaxed max-w-lg">
+              <p className="text-lg text-white/55 mb-10 leading-relaxed max-w-lg">
                 Toujours à la recherche de nouvelles opportunités et collaborations ambitieuses.
               </p>
               <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="dark" />
@@ -300,8 +300,8 @@ export function FounderTemplate({ user, portfolio, projects, skills, experiences
       {/* ── Footer ── */}
       <footer className="relative z-10 border-t border-white/6 py-8">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <p className="text-white/15 text-sm">© {new Date().getFullYear()} {user.name}</p>
-          <p className="text-white/10 text-xs">Portflow</p>
+          <p className="text-white/55 text-sm">© {new Date().getFullYear()} {user.name}</p>
+          <p className="text-white/55 text-xs">Portflow</p>
         </div>
       </footer>
     </div>

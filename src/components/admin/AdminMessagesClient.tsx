@@ -62,14 +62,14 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
         <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
           className="text-2xl font-bold text-white">Messages de contact</motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-          className="text-white/30 text-sm mt-1">
+          className="text-white/55 text-sm mt-1">
           {messages.length} message{messages.length > 1 ? "s" : ""} · {unreadCount} non lu{unreadCount > 1 ? "s" : ""}
         </motion.p>
       </div>
       {unreadCount > 0 && (
         <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
           onClick={markAllRead} disabled={pending}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/25 transition-all disabled:opacity-50">
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/10 text-white/55 hover:text-white hover:border-white/25 transition-all disabled:opacity-50">
           <CheckCheck className="w-3.5 h-3.5" />
           Tout marquer lu
         </motion.button>
@@ -85,7 +85,7 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
         ].map(k => (
           <div key={k.label} className="bg-white/3 border border-white/6 rounded-2xl p-4 text-center">
             <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
-            <p className="text-xs text-white/30 mt-0.5">{k.label}</p>
+            <p className="text-xs text-white/55 mt-0.5">{k.label}</p>
           </div>
         ))}
       </motion.div>
@@ -97,14 +97,14 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Rechercher un message..."
-            className="w-full bg-white/3 border border-white/8 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors" />
+            className="w-full bg-white/3 border border-white/8 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-indigo-500/50 transition-colors" />
         </div>
         {(["all", "unread"] as const).map(f => (
           <button key={f} onClick={() => setFilter(f)}
             className={cn("px-4 py-2 rounded-xl text-xs font-semibold border transition-all",
               filter === f
                 ? "bg-indigo-600/20 text-indigo-300 border-indigo-500/30"
-                : "text-white/40 border-white/8 hover:border-white/20 hover:text-white/70"
+                : "text-white/55 border-white/8 hover:border-white/20 hover:text-white/80"
             )}>
             {f === "all" ? "Tous" : "Non lus"}
           </button>
@@ -117,7 +117,7 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
         {filtered.length === 0 ? (
           <div className="py-16 text-center bg-white/3 border border-white/6 rounded-2xl">
             <Mail className="w-8 h-8 text-white/10 mx-auto mb-3" />
-            <p className="text-white/25 text-sm">Aucun message trouvé</p>
+            <p className="text-white/55 text-sm">Aucun message trouvé</p>
           </div>
         ) : filtered.map((m, i) => (
           <motion.div key={m.id}
@@ -145,7 +145,7 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-sm font-semibold text-white/80">{m.senderName}</span>
-                  <span className="text-xs text-white/30">{m.senderEmail}</span>
+                  <span className="text-xs text-white/55">{m.senderEmail}</span>
                   {!readIds.has(m.id) && (
                     <>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/20">
@@ -154,14 +154,14 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                       <button
                         type="button"
                         onClick={() => markRead(m.id)}
-                        className="relative z-10 text-[10px] font-semibold text-white/30 hover:text-indigo-300 px-2 py-0.5 rounded-lg hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all"
+                        className="relative z-10 text-[10px] font-semibold text-white/55 hover:text-indigo-300 px-2 py-0.5 rounded-lg hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all"
                       >
                         Marquer lu
                       </button>
                     </>
                   )}
                 </div>
-                <p className="text-xs text-white/40 truncate">{m.message}</p>
+                <p className="text-xs text-white/55 truncate">{m.message}</p>
                 <div className="flex items-center gap-3 mt-2">
                   {m.portfolioUsername && (
                     <a href={`/${m.portfolioUsername}`} target="_blank" rel="noopener noreferrer"
@@ -171,12 +171,12 @@ export function AdminMessagesClient({ messages }: { messages: AdminMessage[] }) 
                     </a>
                   )}
                   {m.ownerName && (
-                    <span className="flex items-center gap-1 text-[11px] text-white/25">
+                    <span className="flex items-center gap-1 text-[11px] text-white/55">
                       <User className="w-3 h-3" />
                       {m.ownerName}
                     </span>
                   )}
-                  <span className="text-[11px] text-white/20 ml-auto">
+                  <span className="text-[11px] text-white/55 ml-auto">
                     {formatDate(m.createdAt, "dd MMM yyyy · HH:mm")}
                   </span>
                 </div>

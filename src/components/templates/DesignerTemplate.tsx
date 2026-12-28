@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import type { PortfolioData } from "@/db/schema"
+import { readableTextOn } from "@/lib/color"
 import { ExternalLink, ArrowUpRight } from "lucide-react"
 import { ContactForm } from "@/components/portfolio/ContactForm"
 import Image from "@/components/ui/SafeImage"
@@ -20,6 +21,7 @@ const PROCESS_LABELS = ["Comprendre", "Explorer", "Concevoir", "Livrer"]
 
 export function DesignerTemplate({ user, portfolio, projects, skills, experiences, education, services }: PortfolioData) {
   const primary = portfolio.themeColor || "#8B5CF6"
+  const onPrimary = readableTextOn(primary)
   const sections = portfolio.sectionsVisible
 
   const grouped = skills.reduce<Record<string, typeof skills>>((acc, s) => {
@@ -38,19 +40,19 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
           <span className="font-extrabold text-black tracking-tight">{user.name}</span>
           <div className="hidden md:flex items-center gap-8">
             {sections.projects && projects.length > 0 && (
-              <a href="#travaux" className="text-sm font-medium text-black/40 hover:text-black transition-colors">Travaux</a>
+              <a href="#travaux" className="text-sm font-medium text-black/60 hover:text-black transition-colors">Travaux</a>
             )}
             {sections.skills && skills.length > 0 && (
-              <a href="#outils" className="text-sm font-medium text-black/40 hover:text-black transition-colors">Outils</a>
+              <a href="#outils" className="text-sm font-medium text-black/60 hover:text-black transition-colors">Outils</a>
             )}
             {sections.experience && experiences.length > 0 && (
-              <a href="#parcours" className="text-sm font-medium text-black/40 hover:text-black transition-colors">Parcours</a>
+              <a href="#parcours" className="text-sm font-medium text-black/60 hover:text-black transition-colors">Parcours</a>
             )}
           </div>
           {sections.contact && (
             <a href="#contact"
               className="px-4 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition-opacity"
-              style={{ backgroundColor: primary }}>
+              style={{ backgroundColor: primary, color: onPrimary }}>
               Me contacter
             </a>
           )}
@@ -63,13 +65,13 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
           <div className="lg:col-span-3">
             <motion.div {...fade(0.05)} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/5 mb-8">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-semibold text-black/50">Disponible</span>
+              <span className="text-xs font-semibold text-black/60">Disponible</span>
             </motion.div>
             <motion.h1 {...fade(0.1)} className="text-5xl md:text-6xl font-extrabold text-black leading-[1.05] tracking-tight mb-5">
               {user.name}
             </motion.h1>
             {user.profession && (
-              <motion.p {...fade(0.15)} className="text-xl font-medium text-black/40 mb-6">{user.profession}</motion.p>
+              <motion.p {...fade(0.15)} className="text-xl font-medium text-black/60 mb-6">{user.profession}</motion.p>
             )}
             {user.bio && (
               <motion.p {...fade(0.2)} className="text-base text-black/55 leading-relaxed max-w-lg mb-10">{user.bio}</motion.p>
@@ -77,7 +79,7 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
             <motion.div {...fade(0.25)} className="flex flex-wrap gap-3">
               <a href="#travaux"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: primary }}>
+                style={{ backgroundColor: primary, color: onPrimary }}>
                 Voir mes travaux <ArrowUpRight className="w-4 h-4" />
               </a>
               {sections.contact && (
@@ -98,7 +100,7 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
               </div>
             ) : (
               <div className="aspect-square rounded-3xl flex items-center justify-center text-6xl font-extrabold text-white mb-6"
-                style={{ backgroundColor: primary }}>
+                style={{ backgroundColor: primary, color: onPrimary }}>
                 {user.name?.charAt(0)}
               </div>
             )}
@@ -146,7 +148,7 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
                       <div className={`w-full flex items-center justify-center ${isFeatured ? "h-32" : "h-16"}`}
                         style={{ background: `linear-gradient(135deg, ${primary}18, ${primary}08)` }}>
                         <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-xl"
-                          style={{ backgroundColor: primary }}>
+                          style={{ backgroundColor: primary, color: onPrimary }}>
                           {p.title.charAt(0)}
                         </div>
                       </div>
@@ -155,14 +157,14 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <h3 className={`font-extrabold text-black ${isFeatured ? "text-xl" : "text-base"}`}>{p.title}</h3>
                         {p.link && (
-                          <a href={p.link} target="_blank" rel="noopener noreferrer"
-                            className="shrink-0 w-7 h-7 rounded-lg bg-black/6 flex items-center justify-center text-black/40 hover:bg-black/12 hover:text-black transition-all">
+                          <a href={p.link} aria-label={`Voir le projet ${p.title}`} target="_blank" rel="noopener noreferrer"
+                            className="shrink-0 w-7 h-7 rounded-lg bg-black/6 flex items-center justify-center text-black/60 hover:bg-black/12 hover:text-black transition-all">
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
                       </div>
                       {p.description && (
-                        <p className="text-black/50 text-sm leading-relaxed mb-4">{p.description}</p>
+                        <p className="text-black/60 text-sm leading-relaxed mb-4">{p.description}</p>
                       )}
                       {p.technologies.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
@@ -205,7 +207,7 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
                       <div key={s.id}>
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-sm font-semibold text-black">{s.name}</span>
-                          <span className="text-xs text-black/30 font-medium tabular-nums">{s.level}%</span>
+                          <span className="text-xs text-black/60 font-medium tabular-nums">{s.level}%</span>
                         </div>
                         <div className="h-1.5 bg-black/6 rounded-full overflow-hidden">
                           <motion.div
@@ -242,11 +244,11 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
                 <motion.div key={s.id} {...fade(idx * 0.07)}
                   className="p-7 rounded-2xl border border-black/5 bg-[#F7F7F5] hover:bg-white hover:shadow-lg hover:shadow-black/5 transition-all duration-300">
                   <div className="w-10 h-10 rounded-xl mb-5 flex items-center justify-center text-white font-bold"
-                    style={{ backgroundColor: primary }}>
+                    style={{ backgroundColor: primary, color: onPrimary }}>
                     {String(idx + 1).padStart(2, "0")}
                   </div>
                   <h3 className="font-bold text-black text-lg mb-3">{s.title}</h3>
-                  {s.description && <p className="text-black/50 text-sm leading-relaxed mb-5">{s.description}</p>}
+                  {s.description && <p className="text-black/60 text-sm leading-relaxed mb-5">{s.description}</p>}
                   {s.price && (
                     <p className="font-extrabold text-xl" style={{ color: primary }}>{s.price}</p>
                   )}
@@ -271,13 +273,13 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
               {experiences.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="group grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-10 py-8 border-b border-black/5 last:border-0">
-                  <p className="text-sm text-black/30 font-medium tabular-nums pt-1">
+                  <p className="text-sm text-black/60 font-medium tabular-nums pt-1">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className="font-extrabold text-black text-lg mb-1">{e.role}</h3>
                     <p className="font-semibold text-sm mb-3" style={{ color: primary }}>{e.company}</p>
-                    {e.description && <p className="text-black/50 text-sm leading-relaxed">{e.description}</p>}
+                    {e.description && <p className="text-black/60 text-sm leading-relaxed">{e.description}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -300,14 +302,14 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
               {education.map((e, idx) => (
                 <motion.div key={e.id} {...fade(idx * 0.06)}
                   className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-10 py-8 border-b border-black/5 last:border-0">
-                  <p className="text-sm text-black/30 font-medium tabular-nums pt-1">
+                  <p className="text-sm text-black/60 font-medium tabular-nums pt-1">
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                   <div>
                     <h3 className="font-extrabold text-black text-lg mb-1">{e.degree}</h3>
                     <p className="font-semibold text-sm mb-1" style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className="text-black/30 text-sm">{e.field}</p>}
-                    {e.description && <p className="text-black/50 text-sm leading-relaxed mt-2">{e.description}</p>}
+                    {e.field && <p className="text-black/60 text-sm">{e.field}</p>}
+                    {e.description && <p className="text-black/60 text-sm leading-relaxed mt-2">{e.description}</p>}
                   </div>
                 </motion.div>
               ))}
@@ -321,14 +323,14 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
         <section className="py-24">
           <div className="max-w-3xl mx-auto px-6">
             <motion.div {...fade()}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 text-sm font-medium text-black/40 mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 text-sm font-medium text-black/60 mb-8">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Disponible pour de nouveaux projets
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-black leading-[1.05] tracking-tight mb-3">
                 Créons quelque chose d&apos;exceptionnel
               </h2>
-              <p className="text-lg text-black/40 mb-10 leading-relaxed">
+              <p className="text-lg text-black/60 mb-10 leading-relaxed">
                 Partagez votre vision, je m&apos;occupe du reste.
               </p>
               <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="light" />
@@ -340,8 +342,8 @@ export function DesignerTemplate({ user, portfolio, projects, skills, experience
       {/* ── Footer ── */}
       <footer className="border-t border-black/5 py-8 bg-white">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-          <p className="text-black/30 text-sm">© {new Date().getFullYear()} {user.name}</p>
-          <p className="text-black/15 text-xs">Portflow</p>
+          <p className="text-black/60 text-sm">© {new Date().getFullYear()} {user.name}</p>
+          <p className="text-black/60 text-xs">Portflow</p>
         </div>
       </footer>
     </div>

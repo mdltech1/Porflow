@@ -14,7 +14,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
             <span className="font-bold text-white text-sm">Portflow</span>
           </Link>
           <Link href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors">
+            className="inline-flex items-center gap-1.5 text-sm text-white/55 hover:text-white/80 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Retour
           </Link>
@@ -27,7 +27,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
 
       <footer className="border-t border-white/6 py-8 mt-16">
         <div className="max-w-4xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Portflow</p>
           <div className="flex gap-6">
             {[
               { label: "Confidentialité", href: "/confidentialite" },
@@ -35,7 +35,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
               { label: "Mentions légales", href: "/mentions-legales" },
               { label: "Cookies", href: "/cookies" },
             ].map(l => (
-              <Link key={l.label} href={l.href} className="text-xs text-white/25 hover:text-white/60 transition-colors">
+              <Link key={l.label} href={l.href} className="text-xs text-white/55 hover:text-white/80 transition-colors">
                 {l.label}
               </Link>
             ))}

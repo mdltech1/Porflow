@@ -78,7 +78,7 @@ function TiltCard({ card, i }: { card: typeof FLOATING_CARDS[0]; i: number }) {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white text-sm font-semibold truncate">{card.role}</p>
-              <p className="text-white/40 text-xs truncate">{card.tag}</p>
+              <p className="text-white/55 text-xs truncate">{card.tag}</p>
             </div>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 shrink-0">
               Portflow
@@ -115,7 +115,7 @@ function StatItem({ value, label, animate }: { value: string; label: string; ani
       <p className="text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors">
         {animate !== undefined ? count : value}
       </p>
-      <p className="text-xs text-white/40 mt-1">{label}</p>
+      <p className="text-xs text-white/55 mt-1">{label}</p>
     </div>
   )
 }
@@ -183,7 +183,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 text-lg text-white/50 leading-relaxed max-w-lg"
+              className="mt-8 text-lg text-white/55 leading-relaxed max-w-lg"
             >
               Créez un portfolio qui se démarque en 5 minutes.
               Design premium, animations fluides, analytics intégrés.

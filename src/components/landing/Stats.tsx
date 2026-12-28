@@ -58,7 +58,7 @@ function StatCard({ stat, index }: { stat: typeof STATS[0]; index: number }) {
         <p className={`text-4xl font-bold ${stat.color}`}>
           {count}{stat.suffix}
         </p>
-        <p className="text-sm text-white/40 mt-1 font-medium">{stat.label}</p>
+        <p className="text-sm text-white/55 mt-1 font-medium">{stat.label}</p>
       </div>
     </motion.div>
   )
@@ -72,7 +72,7 @@ export function Stats() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center text-sm text-white/30 mb-10"
+          className="text-center text-sm text-white/55 mb-10"
         >
           Portflow en chiffres
         </motion.p>

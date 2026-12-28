@@ -92,12 +92,12 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-4">
         <div className="flex-1">
           <h1 className="text-xl sm:text-2xl font-bold text-white">
             Bonjour, {firstName} 👋
           </h1>
-          <p className="text-white/40 mt-1 text-sm">
+          <p className="text-white/55 mt-1 text-sm">
             {isComplete
               ? "Votre portfolio est complet et en ligne ✨"
               : `${completedCount}/${CHECKLIST.length} étapes complétées — continuez à enrichir votre profil`}
@@ -108,10 +108,10 @@ export default async function DashboardPage() {
             {portfolio.isPublished ? "● Publié" : "○ Brouillon"}
           </span>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/api/cv"
+          <a href="/api/cv" aria-label="Exporter le CV"
             className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
             <FileDown className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Exporter CV</span>
+            <span className="hidden sm:inline">Exporter le CV</span>
           </a>
           <Link href={portfolioUrl} target="_blank"
             className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 hover:bg-white/5 text-xs sm:text-sm transition-all">
@@ -131,7 +131,7 @@ export default async function DashboardPage() {
               <s.icon className={`w-4 h-4 ${s.color}`} />
             </div>
             <p className="text-xl font-bold text-white">{s.value.toLocaleString("fr-FR")}</p>
-            <p className="text-[11px] text-white/30 mt-0.5">{s.label}</p>
+            <p className="text-[11px] text-white/55 mt-0.5">{s.label}</p>
           </Link>
         ))}
       </div>
@@ -146,7 +146,7 @@ export default async function DashboardPage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="font-semibold text-white text-sm">Compléter votre portfolio</h2>
-                  <p className="text-xs text-white/30 mt-0.5">{completedCount} sur {CHECKLIST.length} étapes</p>
+                  <p className="text-xs text-white/55 mt-0.5">{completedCount} sur {CHECKLIST.length} étapes</p>
                 </div>
                 <span className="text-sm font-bold text-indigo-400">{completionPct}%</span>
               </div>
@@ -162,17 +162,17 @@ export default async function DashboardPage() {
               <div className="space-y-1">
                 {CHECKLIST.map((item) => (
                   <Link key={item.id} href={item.href}
-                    className={`flex items-center gap-3 p-3 rounded-xl transition-all group ${item.done ? "opacity-50" : "hover:bg-white/4"}`}>
+                    className={`flex items-center gap-3 p-3 rounded-xl transition-all group ${item.done ? "" : "hover:bg-white/4"}`}>
                     {item.done ? (
                       <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0" />
                     ) : (
                       <Circle className="w-4.5 h-4.5 text-white/20 shrink-0" />
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium ${item.done ? "line-through text-white/30" : "text-white/70"}`}>
+                      <p className={`text-sm font-medium ${item.done ? "line-through text-white/55" : "text-white/70"}`}>
                         {item.label}
                       </p>
-                      {!item.done && <p className="text-xs text-white/25">{item.desc}</p>}
+                      {!item.done && <p className="text-xs text-white/55">{item.desc}</p>}
                     </div>
                     {!item.done && (
                       <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -188,7 +188,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-semibold text-white text-sm">Projets récents</h2>
               <Link href="/dashboard/projects"
-                className="text-xs text-white/30 hover:text-white/60 transition-colors flex items-center gap-1">
+                className="text-xs text-white/55 hover:text-white/80 transition-colors flex items-center gap-1">
                 Voir tout <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
@@ -198,7 +198,7 @@ export default async function DashboardPage() {
                 <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-3">
                   <FolderKanban className="w-5 h-5 text-white/20" />
                 </div>
-                <p className="text-white/30 text-sm">Aucun projet pour le moment</p>
+                <p className="text-white/55 text-sm">Aucun projet pour le moment</p>
                 <Link href="/dashboard/projects"
                   className="mt-4 inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
                   <Plus className="w-3.5 h-3.5" /> Créer un projet
@@ -214,12 +214,12 @@ export default async function DashboardPage() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-white/80 truncate">{p.title}</p>
                       {p.technologies.length > 0 && (
-                        <p className="text-xs text-white/25 truncate">{p.technologies.slice(0, 3).join(" · ")}</p>
+                        <p className="text-xs text-white/55 truncate">{p.technologies.slice(0, 3).join(" · ")}</p>
                       )}
                     </div>
                     {p.link && (
-                      <a href={p.link} target="_blank" rel="noopener noreferrer"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-white/30 hover:text-white/60">
+                      <a href={p.link} aria-label={`Ouvrir ${p.title}`} target="_blank" rel="noopener noreferrer"
+                        className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity text-white/55 hover:text-white/80">
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -244,11 +244,11 @@ export default async function DashboardPage() {
               )}
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-white/80 truncate">{dbUser?.name ?? "—"}</p>
-                <p className="text-xs text-white/30 truncate">{dbUser?.profession ?? "Profession non renseignée"}</p>
+                <p className="text-xs text-white/55 truncate">{dbUser?.profession ?? "Profession non renseignée"}</p>
               </div>
             </div>
             <Link href="/dashboard/profile"
-              className="flex items-center justify-center gap-2 w-full py-2 rounded-xl border border-white/8 text-xs text-white/40 hover:text-white/70 hover:border-white/15 hover:bg-white/4 transition-all">
+              className="flex items-center justify-center gap-2 w-full py-2 rounded-xl border border-white/8 text-xs text-white/55 hover:text-white/80 hover:border-white/15 hover:bg-white/4 transition-all">
               <User className="w-3.5 h-3.5" />
               Modifier le profil
             </Link>
@@ -267,7 +267,7 @@ export default async function DashboardPage() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-white/80">{a.label}</p>
                   </div>
-                  <p className="text-xs text-white/30">{a.desc}</p>
+                  <p className="text-xs text-white/55">{a.desc}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all shrink-0" />
               </>

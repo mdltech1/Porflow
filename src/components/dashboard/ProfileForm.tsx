@@ -42,12 +42,12 @@ export function ProfileForm({ user }: { user: PublicUser }) {
       {/* Page header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white">Profil</h1>
-        <p className="text-white/40 text-sm mt-1">Votre identité visible sur votre portfolio</p>
+        <p className="text-white/55 text-sm mt-1">Votre identité visible sur votre portfolio</p>
       </div>
 
       {/* Avatar */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
-        <p className="text-sm font-semibold text-white/50 mb-4">Photo de profil</p>
+        <p className="text-sm font-semibold text-white/55 mb-4">Photo de profil</p>
         <ImageUpload
           value={image ?? ""}
           onChange={(url) => form.setValue("image", url)}
@@ -59,14 +59,14 @@ export function ProfileForm({ user }: { user: PublicUser }) {
 
       {/* Info */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-5">
-        <p className="text-sm font-semibold text-white/50">Informations</p>
+        <p className="text-sm font-semibold text-white/55">Informations</p>
 
         <div className="space-y-1.5">
-          <Label htmlFor="profileform-nom-complet" className="text-white/40 text-xs">Nom complet *</Label>
+          <Label htmlFor="profileform-nom-complet" className="text-white/55 text-xs">Nom complet *</Label>
           <Input id="profileform-nom-complet"
             placeholder="Jean Dupont"
             {...form.register("name")}
-            className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500"
+            className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500"
           />
           {form.formState.errors.name && (
             <p className="text-xs text-red-400">{form.formState.errors.name.message}</p>
@@ -74,25 +74,25 @@ export function ProfileForm({ user }: { user: PublicUser }) {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="profileform-profession" className="text-white/40 text-xs">Profession</Label>
+          <Label htmlFor="profileform-profession" className="text-white/55 text-xs">Profession</Label>
           <Input id="profileform-profession"
             placeholder="Développeur Full-Stack"
             {...form.register("profession")}
-            className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500"
+            className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500"
           />
         </div>
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="profileform-bio" className="text-white/40 text-xs">Bio</Label>
-            <span className="text-xs text-white/20">{bio?.length ?? 0}/500</span>
+            <Label htmlFor="profileform-bio" className="text-white/55 text-xs">Bio</Label>
+            <span className="text-xs text-white/55">{bio?.length ?? 0}/500</span>
           </div>
           <Textarea id="profileform-bio"
             placeholder="Présentez-vous en quelques mots..."
             rows={4}
             maxLength={500}
             {...form.register("bio")}
-            className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none"
+            className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 resize-none"
           />
         </div>
       </div>

@@ -69,7 +69,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews }: Props) {
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-          className="text-white/30 text-sm mt-1">
+          className="text-white/55 text-sm mt-1">
           {formatDate(new Date(), "EEEE d MMMM yyyy")}
         </motion.p>
       </div>
@@ -85,8 +85,8 @@ export function AdminOverview({ stats, recentSignups, dailyViews }: Props) {
               <s.icon className={`w-4 h-4 ${s.color}`} />
             </div>
             <p className="text-2xl font-bold text-white tracking-tight">{s.value}</p>
-            <p className="text-xs text-white/40 mt-0.5 font-medium">{s.label}</p>
-            <p className="text-xs text-white/20 mt-2">{s.sub}</p>
+            <p className="text-xs text-white/55 mt-0.5 font-medium">{s.label}</p>
+            <p className="text-xs text-white/55 mt-2">{s.sub}</p>
           </motion.div>
         ))}
       </div>
@@ -145,7 +145,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews }: Props) {
               </AreaChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-44 flex items-center justify-center text-white/20 text-sm">
+            <div className="h-44 flex items-center justify-center text-white/55 text-sm">
               Aucune visite enregistrée
             </div>
           )}
@@ -168,7 +168,7 @@ export function AdminOverview({ stats, recentSignups, dailyViews }: Props) {
         </div>
         <div className="divide-y divide-white/4">
           {recentSignups.length === 0 ? (
-            <div className="py-12 text-center text-white/20 text-sm">Aucun utilisateur</div>
+            <div className="py-12 text-center text-white/55 text-sm">Aucun utilisateur</div>
           ) : recentSignups.slice(0, 6).map((u, i) => {
             return (
               <motion.div key={u.id}
@@ -182,9 +182,9 @@ export function AdminOverview({ stats, recentSignups, dailyViews }: Props) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-white/80 truncate">{u.name ?? "—"}</p>
-                  <p className="text-xs text-white/25 truncate">{u.email}</p>
+                  <p className="text-xs text-white/55 truncate">{u.email}</p>
                 </div>
-                <span className="text-xs text-white/20 shrink-0 w-14 text-right">
+                <span className="text-xs text-white/55 shrink-0 w-14 text-right">
                   {formatDate(u.createdAt, "dd MMM")}
                 </span>
               </motion.div>

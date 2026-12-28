@@ -54,16 +54,16 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
 
       {/* ── Header ── */}
       <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
-        <div className="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex items-center justify-between gap-4">
           <span className={`${playfair.className} text-white font-semibold tracking-tight`}>{user.name}</span>
           <nav className="flex items-center gap-8">
             {sections.projects && projects.length > 0 && (
-              <a href="#galerie" className={`${inter.className} text-xs font-medium text-white/70 hover:text-white transition-colors uppercase tracking-widest`}>
+              <a href="#galerie" className={`${inter.className} hidden sm:block text-xs font-medium text-white/70 hover:text-white transition-colors uppercase tracking-widest`}>
                 Galerie
               </a>
             )}
             {sections.skills && skills.length > 0 && (
-              <a href="#specialites" className={`${inter.className} text-xs font-medium text-white/70 hover:text-white transition-colors uppercase tracking-widest`}>
+              <a href="#specialites" className={`${inter.className} hidden sm:block text-xs font-medium text-white/70 hover:text-white transition-colors uppercase tracking-widest`}>
                 Spécialités
               </a>
             )}
@@ -108,7 +108,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
             initial={{ opacity: 0, letterSpacing: "0.5em" }}
             animate={{ opacity: 1, letterSpacing: "0.3em" }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/40 mb-8`}>
+            className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55 mb-8`}>
             Portfolio · {user.profession ?? "Photographe"}
           </motion.p>
           <motion.h1
@@ -123,7 +123,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className={`${inter.className} text-base text-white/50 max-w-md mx-auto leading-relaxed font-light`}>
+              className={`${inter.className} text-base text-white/55 max-w-md mx-auto leading-relaxed font-light`}>
               {user.bio}
             </motion.p>
           )}
@@ -135,7 +135,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-[9px] font-medium uppercase tracking-[0.3em] text-white/25">Défiler</span>
+          <span className="text-[9px] font-medium uppercase tracking-[0.3em] text-white/55">Défiler</span>
           <motion.div
             animate={{ scaleY: [1, 0.4, 1], opacity: [0.3, 0.7, 0.3] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
@@ -147,7 +147,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
       {sections.projects && projectsWithImages.length > 0 && (
         <section id="galerie" className="py-6 px-6">
           <div className="max-w-7xl mx-auto">
-            <motion.p {...fade()} className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20 text-center mb-8`}>
+            <motion.p {...fade()} className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55 text-center mb-8`}>
               {sections.titles?.projects || "Galerie"}
             </motion.p>
 
@@ -169,7 +169,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
                       className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     />
                     {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-500 flex items-end p-5 opacity-0 group-hover:opacity-100">
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-500 flex items-end p-5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
                       <div>
                         <p className={`${playfair.className} text-white font-medium text-lg`}>{p.title}</p>
                         {p.technologies.length > 0 && (
@@ -203,12 +203,12 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
                 <div>
                   <h3 className={`${playfair.className} text-xl font-medium text-white`}>{p.title}</h3>
                   {p.description && (
-                    <p className={`${inter.className} text-white/40 text-sm mt-1`}>{p.description}</p>
+                    <p className={`${inter.className} text-white/55 text-sm mt-1`}>{p.description}</p>
                   )}
                 </div>
                 {p.link && (
-                  <a href={p.link} target="_blank" rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/30 hover:text-white hover:border-white/30 transition-all ml-6 shrink-0">
+                  <a href={p.link} aria-label={`Voir le projet ${p.title}`} target="_blank" rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/55 hover:text-white hover:border-white/30 transition-all ml-6 shrink-0">
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 )}
@@ -228,7 +228,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
               </motion.div>
             )}
             <div>
-              <motion.p {...fade(0.1)} className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20 mb-6`}>
+              <motion.p {...fade(0.1)} className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55 mb-6`}>
                 À propos
               </motion.p>
               <motion.h2 {...fade(0.15)} className={`${playfair.className} text-4xl font-medium text-white mb-6 leading-snug`}>
@@ -239,7 +239,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
                   {user.profession}
                 </motion.p>
               )}
-              <motion.p {...fade(0.25)} className={`${inter.className} text-white/50 leading-relaxed font-light`}>
+              <motion.p {...fade(0.25)} className={`${inter.className} text-white/55 leading-relaxed font-light`}>
                 {user.bio}
               </motion.p>
             </div>
@@ -252,7 +252,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
         <section id="specialites" className="py-24 px-6 border-t border-white/8">
           <div className="max-w-4xl mx-auto">
             <motion.div {...fade()} className="flex items-center gap-6 mb-12">
-              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20`}>
+              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55`}>
                 {sections.titles?.skills || "Spécialités"}
               </p>
               <div className="flex-1 h-px bg-white/8" />
@@ -275,7 +275,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
         <section className="py-24 px-6 border-t border-white/8">
           <div className="max-w-4xl mx-auto">
             <motion.div {...fade()} className="flex items-center gap-6 mb-12">
-              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20`}>
+              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55`}>
                 {sections.titles?.experience || "Expérience"}
               </p>
               <div className="flex-1 h-px bg-white/8" />
@@ -288,10 +288,10 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
                     <h3 className={`${playfair.className} text-xl font-medium text-white mb-0.5`}>{e.role}</h3>
                     <p className={`${inter.className} text-sm font-medium`} style={{ color: primary }}>{e.company}</p>
                     {e.description && (
-                      <p className={`${inter.className} text-white/40 text-sm leading-relaxed mt-3 font-light`}>{e.description}</p>
+                      <p className={`${inter.className} text-white/55 text-sm leading-relaxed mt-3 font-light`}>{e.description}</p>
                     )}
                   </div>
-                  <p className={`${inter.className} text-sm text-white/20 font-light tabular-nums shrink-0`}>
+                  <p className={`${inter.className} text-sm text-white/55 font-light tabular-nums shrink-0`}>
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                 </motion.div>
@@ -306,7 +306,7 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
         <section className="py-24 px-6 border-t border-white/8">
           <div className="max-w-4xl mx-auto">
             <motion.div {...fade()} className="flex items-center gap-6 mb-12">
-              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20`}>
+              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55`}>
                 {sections.titles?.education || "Formation"}
               </p>
               <div className="flex-1 h-px bg-white/8" />
@@ -318,9 +318,9 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
                   <div className="flex-1">
                     <h3 className={`${playfair.className} text-xl font-medium text-white mb-0.5`}>{e.degree}</h3>
                     <p className={`${inter.className} text-sm font-medium`} style={{ color: primary }}>{e.school}</p>
-                    {e.field && <p className={`${inter.className} text-white/30 text-xs mt-1 font-light`}>{e.field}</p>}
+                    {e.field && <p className={`${inter.className} text-white/55 text-xs mt-1 font-light`}>{e.field}</p>}
                   </div>
-                  <p className={`${inter.className} text-sm text-white/20 font-light tabular-nums shrink-0`}>
+                  <p className={`${inter.className} text-sm text-white/55 font-light tabular-nums shrink-0`}>
                     {e.startDate} — {e.endDate ?? "Présent"}
                   </p>
                 </motion.div>
@@ -335,13 +335,13 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
         <section id="contact" className="py-32 px-6 border-t border-white/8">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div {...fade()}>
-              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/20 mb-10`}>
+              <p className={`${inter.className} text-[10px] font-medium uppercase tracking-[0.4em] text-white/55 mb-10`}>
                 Collaboration
               </p>
-              <h2 className={`${playfair.className} text-6xl md:text-7xl font-medium text-white leading-[0.95] italic mb-8`}>
+              <h2 className={`${playfair.className} text-5xl sm:text-6xl md:text-7xl font-medium text-white leading-[0.95] italic mb-8`}>
                 Travaillons<br />ensemble
               </h2>
-              <p className={`${inter.className} text-white/40 text-base leading-relaxed mb-12 max-w-md mx-auto font-light`}>
+              <p className={`${inter.className} text-white/55 text-base leading-relaxed mb-12 max-w-md mx-auto font-light`}>
                 Chaque projet est une histoire à raconter. Parlons de la vôtre.
               </p>
               <ContactForm portfolioId={portfolio.id} primaryColor={primary} theme="dark" />
@@ -353,8 +353,8 @@ export function PhotographerTemplate({ user, portfolio, projects, skills, experi
       {/* ── Footer ── */}
       <footer className="border-t border-white/6 py-8 px-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <span className={`${playfair.className} text-white/20 text-sm`}>{user.name}</span>
-          <span className={`${inter.className} text-white/10 text-xs`}>© {new Date().getFullYear()}</span>
+          <span className={`${playfair.className} text-white/55 text-sm`}>{user.name}</span>
+          <span className={`${inter.className} text-white/55 text-xs`}>© {new Date().getFullYear()}</span>
         </div>
       </footer>
     </div>

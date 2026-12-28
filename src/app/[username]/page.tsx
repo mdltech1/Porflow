@@ -65,13 +65,14 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   return (
     <div className="relative">
+      <aside aria-label="Portflow">
         <Link
           href="/"
           target="_blank"
           rel="noopener noreferrer"
           className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/75 backdrop-blur-md border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-all shadow-lg"
         >
-          <span className="text-white/40">Créé avec</span>
+          <span className="text-white/55">Créé avec</span>
           <span className="flex items-center gap-1.5">
             <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="32" height="32" rx="8" fill="url(#pg)"/>
@@ -86,11 +87,12 @@ export default async function PublicPortfolioPage({ params }: Props) {
             <span className="text-white font-bold tracking-tight">Portflow</span>
           </span>
         </Link>
+      </aside>
       {isOwner && (
         <div className={`sticky top-0 z-50 border-b backdrop-blur ${data.portfolio.isPublished ? "bg-black/60 border-white/10" : "bg-amber-500/10 border-amber-500/20"}`}>
           <div className="max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
             {data.portfolio.isPublished ? (
-              <div className="flex items-center gap-1.5 text-white/50 text-xs">
+              <div className="flex items-center gap-1.5 text-white/55 text-xs">
                 <Eye className="w-3.5 h-3.5" />
                 Vue publique
               </div>
@@ -103,7 +105,7 @@ export default async function PublicPortfolioPage({ params }: Props) {
             )}
             <div className="flex items-center gap-3">
               <Link href="/dashboard/design"
-                className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/80 font-medium transition-colors">
+                className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/80 font-medium transition-colors">
                 <Pencil className="w-3.5 h-3.5" />
                 Modifier
               </Link>
@@ -123,7 +125,9 @@ export default async function PublicPortfolioPage({ params }: Props) {
           </div>
         </div>
       )}
-      <PortfolioTemplate data={data} />
+      <main>
+        <PortfolioTemplate data={data} />
+      </main>
     </div>
   )
 }

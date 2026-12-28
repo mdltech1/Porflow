@@ -43,7 +43,7 @@ export default function SignupPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] flex items-center justify-center p-4 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0A0A0F] flex items-center justify-center p-4 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
@@ -61,7 +61,7 @@ export default function SignupPage() {
             </div>
             <span className="font-bold text-white text-xl tracking-tight">Portflow</span>
           </Link>
-          <p className="text-white/30 text-sm mt-3">Créez votre portfolio en 5 minutes</p>
+          <p className="text-white/55 text-sm mt-3">Créez votre portfolio en 5 minutes</p>
         </div>
 
         <div className="bg-white/3 border border-white/8 rounded-2xl p-7 shadow-2xl">
@@ -94,39 +94,39 @@ export default function SignupPage() {
 
           <div className="flex items-center gap-3 mb-5">
             <div className="flex-1 h-px bg-white/8" />
-            <span className="text-xs text-white/20">ou</span>
+            <span className="text-xs text-white/55">ou</span>
             <div className="flex-1 h-px bg-white/8" />
           </div>
 
           <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="signup-nom-complet" className="text-white/40 text-xs">Nom complet</Label>
+              <Label htmlFor="signup-nom-complet" className="text-white/55 text-xs">Nom complet</Label>
               <Input id="signup-nom-complet" placeholder="Jean Dupont" {...form.register("name")}
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10" />
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 h-10" />
               {form.formState.errors.name && <p className="text-xs text-red-400">{form.formState.errors.name.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="signup-email" className="text-white/40 text-xs">Email</Label>
+              <Label htmlFor="signup-email" className="text-white/55 text-xs">Email</Label>
               <Input id="signup-email" type="email" placeholder="vous@exemple.com" {...form.register("email")}
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10" />
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 h-10" />
               {form.formState.errors.email && <p className="text-xs text-red-400">{form.formState.errors.email.message}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="signup-mot-de-passe" className="text-white/40 text-xs">Mot de passe</Label>
+              <Label htmlFor="signup-mot-de-passe" className="text-white/55 text-xs">Mot de passe</Label>
               <div className="relative">
                 <Input id="signup-mot-de-passe" type={showPassword ? "text" : "password"} placeholder="••••••••" {...form.register("password")}
-                  className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 h-10 pr-10" />
+                  className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 h-10 pr-10" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Afficher ou masquer le mot de passe"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50 transition-colors">
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 text-white/55 hover:text-white/80 transition-colors">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {password.length > 0 && (
                 <div className="flex gap-3 pt-0.5">
                   {checks.map((c) => (
-                    <span key={c.label} className={`flex items-center gap-1 text-[10px] transition-colors ${c.ok ? "text-emerald-400" : "text-white/25"}`}>
+                    <span key={c.label} className={`flex items-center gap-1 text-[10px] transition-colors ${c.ok ? "text-emerald-400" : "text-white/55"}`}>
                       <Check className="w-3 h-3" />{c.label}
                     </span>
                   ))}
@@ -142,13 +142,13 @@ export default function SignupPage() {
           </form>
         </div>
 
-        <p className="text-center text-sm text-white/25 mt-6">
+        <p className="text-center text-sm text-white/55 mt-6">
           Déjà un compte ?{" "}
           <Link href="/login" className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
             Se connecter
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   )
 }

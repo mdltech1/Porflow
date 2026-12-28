@@ -33,7 +33,7 @@ export default function CookiesPage() {
       <div className="mb-12">
         <p className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Portflow</p>
         <h1 className="text-3xl font-black text-white mb-3">Politique de cookies</h1>
-        <p className="text-white/40 text-sm">Dernière mise à jour : 12 mars 2026</p>
+        <p className="text-white/55 text-sm">Dernière mise à jour : 12 mars 2026</p>
       </div>
 
       <Section title="Qu'est-ce qu'un cookie ?">
@@ -43,9 +43,9 @@ export default function CookiesPage() {
       <Section title="Cookies utilisés par Portflow">
         <p>Portflow utilise uniquement des cookies essentiels au fonctionnement du service. Nous n&apos;utilisons pas de cookies publicitaires ou de tracking tiers.</p>
 
-        <div className="mt-4 overflow-hidden rounded-xl border border-white/8">
+        <div role="region" aria-label="Liste des cookies" tabIndex={0} className="mt-4 overflow-x-auto rounded-xl border border-white/8">
           {/* Header */}
-          <div className="grid grid-cols-[1.5fr_2fr_1fr_1fr_1fr] gap-3 px-4 py-3 bg-white/3 border-b border-white/6 text-[10px] font-bold uppercase tracking-widest text-white/25">
+          <div className="min-w-140 grid grid-cols-[1.5fr_2fr_1fr_1fr_1fr] gap-3 px-4 py-3 bg-white/3 border-b border-white/6 text-[10px] font-bold uppercase tracking-widest text-white/55">
             <span>Nom</span>
             <span>Finalité</span>
             <span>Type</span>
@@ -53,12 +53,12 @@ export default function CookiesPage() {
             <span>Fournisseur</span>
           </div>
           {COOKIES.map((c, i) => (
-            <div key={i} className="grid grid-cols-[1.5fr_2fr_1fr_1fr_1fr] gap-3 px-4 py-3.5 border-b border-white/4 last:border-0 hover:bg-white/2 transition-colors">
-              <span className="text-xs font-mono text-indigo-400 truncate">{c.name}</span>
-              <span className="text-xs text-white/50">{c.purpose}</span>
+            <div key={i} className="min-w-140 grid grid-cols-[1.5fr_2fr_1fr_1fr_1fr] gap-3 px-4 py-3.5 border-b border-white/4 last:border-0 hover:bg-white/2 transition-colors">
+              <span className="text-xs font-mono text-indigo-400 break-words">{c.name}</span>
+              <span className="text-xs text-white/55">{c.purpose}</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 w-fit h-fit">{c.type}</span>
-              <span className="text-xs text-white/40">{c.duration}</span>
-              <span className="text-xs text-white/40">{c.provider}</span>
+              <span className="text-xs text-white/55">{c.duration}</span>
+              <span className="text-xs text-white/55">{c.provider}</span>
             </div>
           ))}
         </div>
@@ -84,7 +84,7 @@ export default function CookiesPage() {
       </Section>
 
       <Section title="Contact">
-        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">WhatsApp</a></p>
+        <p>Pour toute question : <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">WhatsApp</a></p>
       </Section>
     </article>
   )
@@ -94,7 +94,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-4 pb-2 border-b border-white/6">{title}</h2>
-      <div className="space-y-3 text-white/50 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
+      <div className="space-y-3 text-white/55 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_strong]:text-white/70 [&_strong]:font-semibold">
         {children}
       </div>
     </section>

@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         }}
       />
       <div className="md:ml-64 min-h-screen">
-        <main className="pt-14 md:pt-0 p-4 sm:p-6 md:p-8 max-w-6xl">
+        <main className="p-4 pt-20 sm:p-6 sm:pt-20 md:p-8 max-w-6xl">
           {children}
         </main>
       </div>

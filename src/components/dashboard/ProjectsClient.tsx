@@ -34,7 +34,7 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
   return (
     <div ref={setNodeRef} style={style}>
       <div className="group flex items-center gap-4 p-4 bg-white/3 border border-white/6 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-all">
-        <button className="cursor-grab active:cursor-grabbing text-white/20 hover:text-white/40 transition-colors" {...attributes} {...listeners} aria-label="Réordonner">
+        <button className="touch-none cursor-grab active:cursor-grabbing text-white/55 hover:text-white/80 transition-colors" {...attributes} {...listeners} aria-label="Réordonner">
           <GripVertical className="w-4 h-4" />
         </button>
 
@@ -50,32 +50,32 @@ function SortableCard({ project, onEdit, onDelete }: { project: Project; onEdit:
 
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-white/80 truncate">{project.title}</p>
-          {project.description && <p className="text-xs text-white/30 truncate mt-0.5">{project.description}</p>}
+          {project.description && <p className="text-xs text-white/55 truncate mt-0.5">{project.description}</p>}
           {project.technologies.length > 0 && (
             <div className="flex flex-wrap gap-1 mt-1.5">
               {project.technologies.slice(0, 4).map((t) => (
                 <span key={t} className="text-[10px] px-1.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-md">{t}</span>
               ))}
               {project.technologies.length > 4 && (
-                <span className="text-[10px] px-1.5 py-0.5 bg-white/5 text-white/30 rounded-md">+{project.technologies.length - 4}</span>
+                <span className="text-[10px] px-1.5 py-0.5 bg-white/5 text-white/55 rounded-md">+{project.technologies.length - 4}</span>
               )}
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity shrink-0">
           {project.link && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all">
+            <a href={project.link} aria-label={`Ouvrir ${project.title}`} target="_blank" rel="noopener noreferrer"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/55 hover:text-white/80 hover:bg-white/5 transition-all">
               <ExternalLink className="w-4 h-4" />
             </a>
           )}
           <button onClick={() => onEdit(project)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/5 transition-all" aria-label="Modifier">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/55 hover:text-white/80 hover:bg-white/5 transition-all" aria-label="Modifier">
             <Pencil className="w-4 h-4" />
           </button>
           <button onClick={() => onDelete(project.id)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer">
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/55 hover:text-red-400 hover:bg-red-500/5 transition-all" aria-label="Supprimer">
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
@@ -160,15 +160,15 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white">Projets</h1>
             {projects.length > 0 && (
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/40 ml-2">{projects.length}</span>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/8 text-white/55 ml-2">{projects.length}</span>
             )}
           </div>
-          <p className="text-white/40 text-sm mt-1">Gérez et organisez vos projets</p>
+          <p className="text-white/55 text-sm mt-1">Gérez et organisez vos projets</p>
         </div>
         <button onClick={openCreate}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] shrink-0">
@@ -185,14 +185,14 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
             placeholder="Rechercher un projet..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/20 outline-none focus:border-white/20 transition-colors"
+            className="w-full pl-9 pr-4 py-2.5 bg-white/4 border border-white/8 rounded-xl text-sm text-white placeholder:text-white/50 outline-none focus:border-white/20 transition-colors"
           />
         </div>
       )}
 
       {isSearching ? (
         filteredProjects.length === 0 ? (
-          <div className="text-center py-12 text-white/30 text-sm">
+          <div className="text-center py-12 text-white/55 text-sm">
             Aucun projet ne correspond à &quot;{searchQuery}&quot;
           </div>
         ) : (
@@ -206,7 +206,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
         projects.length === 0 ? (
           <div className="bg-white/3 border border-white/6 rounded-2xl py-20 text-center">
             <ImageIcon className="w-10 h-10 text-white/10 mx-auto mb-3" />
-            <p className="text-white/30 text-sm">Aucun projet pour le moment</p>
+            <p className="text-white/55 text-sm">Aucun projet pour le moment</p>
             <button onClick={openCreate}
               className="mt-4 inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
               <Plus className="w-4 h-4" /> Créer mon premier projet
@@ -226,7 +226,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
             {hasMore && (
               <button
                 onClick={() => setShowAll(true)}
-                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/55 hover:text-white/80 hover:border-white/12 hover:bg-white/3 transition-all"
               >
                 Afficher {hiddenCount} de plus
               </button>
@@ -234,7 +234,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
             {showAll && projects.length > LIMIT && (
               <button
                 onClick={() => setShowAll(false)}
-                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/30 hover:text-white/60 hover:border-white/12 hover:bg-white/3 transition-all"
+                className="w-full py-3 rounded-xl border border-white/6 text-sm text-white/55 hover:text-white/80 hover:border-white/12 hover:bg-white/3 transition-all"
               >
                 Réduire
               </button>
@@ -245,23 +245,23 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
 
       {/* Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-[#111118] border border-white/10 text-white w-full max-w-lg mx-4 sm:mx-auto">
+        <DialogContent className="bg-[#111118] border border-white/10 text-white w-[calc(100%-2rem)] max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">{editingProject ? "Modifier le projet" : "Nouveau projet"}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label htmlFor="projectsclient-titre" className="text-white/40 text-xs">Titre *</Label>
+              <Label htmlFor="projectsclient-titre" className="text-white/55 text-xs">Titre *</Label>
               <Input id="projectsclient-titre" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Mon super projet"
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="projectsclient-description" className="text-white/40 text-xs">Description</Label>
+              <Label htmlFor="projectsclient-description" className="text-white/55 text-xs">Description</Label>
               <Textarea id="projectsclient-description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Décrivez votre projet..." rows={3}
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500 resize-none" />
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500 resize-none" />
             </div>
             <ImageUpload
               value={form.imageUrl}
@@ -271,20 +271,20 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
               aspectRatio="video"
             />
             <div className="space-y-1.5">
-              <Label htmlFor="projectsclient-lien-du-projet" className="text-white/40 text-xs">Lien du projet</Label>
+              <Label htmlFor="projectsclient-lien-du-projet" className="text-white/55 text-xs">Lien du projet</Label>
               <Input id="projectsclient-lien-du-projet" value={form.link} onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
                 placeholder="https://github.com/..."
-                className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
+                className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="projectsclient-technologies" className="text-white/40 text-xs">Technologies</Label>
+              <Label htmlFor="projectsclient-technologies" className="text-white/55 text-xs">Technologies</Label>
               <div className="flex gap-2">
                 <Input id="projectsclient-technologies" value={techInput} onChange={(e) => setTechInput(e.target.value)}
                   placeholder="React, TypeScript..."
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addTech())}
-                  className="bg-white/5 border-white/8 text-white placeholder:text-white/20 focus-visible:ring-indigo-500" />
-                <button type="button" onClick={addTech}
-                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all shrink-0">
+                  className="bg-white/5 border-white/8 text-white placeholder:text-white/50 focus-visible:ring-indigo-500" />
+                <button type="button" aria-label="Ajouter la technologie" onClick={addTech}
+                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center text-white/55 hover:text-white hover:bg-white/10 transition-all shrink-0">
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
@@ -305,7 +305,7 @@ export function ProjectsClient({ initialProjects }: { initialProjects: Project[]
 
           <DialogFooter>
             <button onClick={() => setDialogOpen(false)}
-              className="px-4 py-2 rounded-xl border border-white/10 text-white/50 hover:text-white text-sm transition-all">
+              className="px-4 py-2 rounded-xl border border-white/10 text-white/55 hover:text-white text-sm transition-all">
               Annuler
             </button>
             <button onClick={handleSubmit} disabled={isPending || !form.title}

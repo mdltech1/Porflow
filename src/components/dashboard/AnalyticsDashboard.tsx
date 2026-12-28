@@ -27,7 +27,7 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white">Analytics</h1>
-          <p className="text-white/40 text-sm mt-1">Suivez les visites de votre portfolio</p>
+          <p className="text-white/55 text-sm mt-1">Suivez les visites de votre portfolio</p>
         </div>
       </div>
       {/* Stats */}
@@ -42,7 +42,7 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
               <s.icon className={`w-4 h-4 ${s.color}`} />
             </div>
             <p className="text-2xl font-bold text-white">{s.value}</p>
-            <p className="text-xs text-white/30 mt-1">{s.label}</p>
+            <p className="text-xs text-white/55 mt-1">{s.label}</p>
           </div>
         ))}
       </div>
@@ -53,8 +53,8 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
         {totalVisits === 0 ? (
           <div className="h-48 flex flex-col items-center justify-center text-center">
             <Eye className="w-8 h-8 text-white/10 mb-3" />
-            <p className="text-white/30 text-sm">Aucune visite pour le moment</p>
-            <p className="text-white/20 text-xs mt-1">Partagez votre portfolio pour commencer !</p>
+            <p className="text-white/55 text-sm">Aucune visite pour le moment</p>
+            <p className="text-white/55 text-xs mt-1">Partagez votre portfolio pour commencer !</p>
           </div>
         ) : (
           <ChartContainer config={chartConfig} className="h-48 w-full">
@@ -79,17 +79,17 @@ export function AnalyticsDashboard({ visits, countries }: Props) {
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6">
         <p className="text-sm font-semibold text-white/60 mb-5">Top pays</p>
         {countries.length === 0 ? (
-          <p className="text-white/20 text-sm">Aucune donnée disponible</p>
+          <p className="text-white/55 text-sm">Aucune donnée disponible</p>
         ) : (
           <ul className="space-y-3">
             {countries.map((c, i) => (
               <li key={c.country} className="flex items-center gap-3">
-                <span className="text-xs text-white/20 w-4 text-right">{i + 1}</span>
+                <span className="text-xs text-white/55 w-4 text-right">{i + 1}</span>
                 <span className="text-sm text-white/60 w-20 sm:w-28 truncate">{c.country}</span>
                 <div className="flex-1 bg-white/5 rounded-full h-1.5 overflow-hidden">
                   <div className="bg-indigo-500 h-1.5 rounded-full transition-all" style={{ width: `${(c.visits / maxCountry) * 100}%` }} />
                 </div>
-                <span className="text-xs text-white/30 w-6 text-right">{c.visits}</span>
+                <span className="text-xs text-white/55 w-6 text-right">{c.visits}</span>
               </li>
             ))}
           </ul>

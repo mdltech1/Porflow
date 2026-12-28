@@ -81,7 +81,7 @@ export default function BlogPage() {
             </div>
             <span className="font-bold text-white text-sm">Portflow</span>
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/55 hover:text-white/80 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Retour
           </Link>
@@ -96,24 +96,24 @@ export default function BlogPage() {
             Blog
           </div>
           <h1 className="text-4xl font-black text-white mb-3">Conseils, guides & actualités</h1>
-          <p className="text-white/40">Tout ce que vous devez savoir pour créer un portfolio qui se démarque.</p>
+          <p className="text-white/55">Tout ce que vous devez savoir pour créer un portfolio qui se démarque.</p>
         </div>
 
         {/* Featured post */}
         <div className="mb-10 p-7 bg-white/3 border border-white/8 rounded-2xl hover:bg-white/4 hover:border-white/12 transition-all group cursor-pointer">
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <span className={`text-[10px] font-bold px-2.5 py-1 rounded-lg ${featured.tagColor}`}>{featured.tag}</span>
-            <span className="text-xs text-white/20">Article vedette</span>
+            <span className="text-xs text-white/55">Article vedette</span>
           </div>
           <h2 className="text-2xl font-black text-white mb-3 group-hover:text-indigo-300 transition-colors">{featured.title}</h2>
-          <p className="text-white/40 leading-relaxed mb-5">{featured.excerpt}</p>
+          <p className="text-white/55 leading-relaxed mb-5">{featured.excerpt}</p>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-bold">{featured.author.avatar}</div>
-              <span className="text-sm text-white/40">{featured.author.name}</span>
-              <span className="text-white/15">·</span>
-              <span className="text-xs text-white/30">{featured.date}</span>
-              <div className="flex items-center gap-1 text-xs text-white/25">
+              <span className="text-sm text-white/55">{featured.author.name}</span>
+              <span className="text-white/55">·</span>
+              <span className="text-xs text-white/55">{featured.date}</span>
+              <div className="flex items-center gap-1 text-xs text-white/55">
                 <Clock className="w-3 h-3" />
                 {featured.readTime}
               </div>
@@ -132,11 +132,11 @@ export default function BlogPage() {
                 <span className={`text-[10px] font-bold px-2.5 py-1 rounded-lg ${post.tagColor}`}>{post.tag}</span>
               </div>
               <h3 className="text-sm font-bold text-white/80 mb-2 leading-snug group-hover:text-white transition-colors flex-1">{post.title}</h3>
-              <p className="text-xs text-white/35 leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
+              <p className="text-xs text-white/55 leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
               <div className="flex items-center gap-2 mt-auto pt-4 border-t border-white/5">
                 <div className="w-5 h-5 rounded-full bg-indigo-600 flex items-center justify-center text-white text-[8px] font-bold">{post.author.avatar}</div>
-                <span className="text-xs text-white/30">{post.date}</span>
-                <div className="ml-auto flex items-center gap-1 text-xs text-white/20">
+                <span className="text-xs text-white/55">{post.date}</span>
+                <div className="ml-auto flex items-center gap-1 text-xs text-white/55">
                   <Clock className="w-3 h-3" />
                   {post.readTime}
                 </div>
@@ -149,12 +149,12 @@ export default function BlogPage() {
         <div className="mt-14 p-8 bg-indigo-600/8 border border-indigo-500/20 rounded-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Newsletter</p>
           <h3 className="text-xl font-black text-white mb-2">Restez informé des nouveautés</h3>
-          <p className="text-white/40 text-sm mb-6">Conseils, nouvelles fonctionnalités et guides — directement dans votre boîte mail.</p>
+          <p className="text-white/55 text-sm mb-6">Conseils, nouvelles fonctionnalités et guides — directement dans votre boîte mail.</p>
           <div className="flex gap-3 max-w-sm mx-auto">
             <input
               type="email"
               placeholder="votre@email.com"
-              className="flex-1 bg-white/5 border border-white/8 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-indigo-500/50 transition-colors"
+              className="flex-1 bg-white/5 border border-white/8 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-indigo-500/50 transition-colors"
             />
             <button className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shrink-0">
               S&apos;abonner
@@ -165,14 +165,14 @@ export default function BlogPage() {
 
       <footer className="border-t border-white/6 py-8 mt-8">
         <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} Portflow</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Portflow</p>
           <div className="flex gap-6">
             {[
               { label: "Confidentialité", href: "/confidentialite" },
               { label: "CGU", href: "/cgu" },
               { label: "Mentions légales", href: "/mentions-legales" },
             ].map(l => (
-              <Link key={l.label} href={l.href} className="text-xs text-white/25 hover:text-white/60 transition-colors">{l.label}</Link>
+              <Link key={l.label} href={l.href} className="text-xs text-white/55 hover:text-white/80 transition-colors">{l.label}</Link>
             ))}
           </div>
         </div>
